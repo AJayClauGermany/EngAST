@@ -1,0 +1,120 @@
+"""Public entry point: parse(text) -> Document."""
+import functools
+
+from .lexer import sentences, tokenize
+from .lexicon import Lexicon
+from .parser import Parser
+from .speech import SOFT, Speech
+from .tree import Node, word_dict
+
+VERSION = "0.1"
+# what clean() removes by default; hedges carry meaning, so they stay
+DROP = frozenset({"filled_pause", "cutoff", "repetition", "repair", "editing_term", "retraction", "discourse_marker"})
+
+
+@functools.lru_cache(maxsize=1)
+def _engine():
+    lx = Lexicon()
+    return lx, Speech(lx.sets), Parser(lx)
+
+
+class Document(Node):
+    def __init__(self, text, toks, sents, marks):
+        super().__init__("Document", children=sents)
+        self.text, self.all_tokens, self.marks = text, toks, marks
+
+    def source(self, node):
+        """Exact source text under a node, disfluencies included."""
+        return self.text[node.start:node.end]
+
+    def clean(self, drop=DROP, certain_only=False):
+        """The text without the chosen kinds of mark. Spacing and capitals are repaired."""
+        out, prev = [], None
+        gone = lambda t: t.mark and t.mark.kind in drop and (t.mark.certain or not certain_only)
+        for s in self._sentence_tokens:
+            kept = [t for t in s if not gone(t)]
+            if not any(t.kind != "punct" for t in kept):
+                continue
+            started = False
+            for t in kept:
+                if prev is None:
+                    gap = ""
+                else:
+                    gap = self.text[prev.end:t.start] if prev.i + 1 == t.i else self._gap(prev, t)
+                if not started and t.kind == "punct" and t.text in SOFT | {";", ":"}:
+                    continue
+                text = t.text
+                if not started and t.i != s[0].i and t.kind == "word":
+                    lead = next(x for x in s if x.kind == "word")
+                    if lead.text[:1].isupper():
+                        text = text[:1].upper() + text[1:]
+                started = started or t.kind != "punct"
+                out.append(gap + text)
+                prev = t
+        return "".join(out)
+
+    def _gap(self, a, b):
+        between = self.text[a.end:b.start]
+        if b.kind == "punct" and b.text[0] in ".,;:!?)":
+            return ""
+        if "\n" in between:
+            return "\n\n" if "\n\n" in between else "\n"
+        glued = self.text[b.start - 1:b.start] not in (" ", "\n", "\t") and b.norm[:1] in ("'", "n") and "'" in b.norm
+        return "" if glued else " "
+
+    def issues(self):
+        """Where the tree should not be trusted blindly: (code, start, end, message)."""
+        out = []
+        for s in self.children:
+            for n in s.walk():
+                if n.type == "Clause" and n.role == "main":
+                    if n.attrs["mood"] == "fragment":
+                        out.append(("fragment", n.start, n.end, "no predicate found"))
+                    if n.attrs.get("joined_by") == "implicit":
+                        out.append(("run-on", n.start, n.end, "two clauses with nothing joining them"))
+                if n.type == "Clause":
+                    for a, b in zip(n.children, n.children[1:]):
+                        if isinstance(a, Node) and isinstance(b, Node) and a.type == "NounPhrase" and \
+                                a.role in ("object", "complement") and b.type == "PrepPhrase":
+                            out.append(("attachment", b.start, b.end,
+                                        f'"{b.words()}" may describe the verb or "{a.words()}"; attached to the verb'))
+                for t in n.children:
+                    if not isinstance(t, Node) and n.roles.get(t.i) == "loose":
+                        out.append(("loose", t.start, t.end, f'"{t.text}" fits no rule here'))
+                    elif not isinstance(t, Node) and not t.known:
+                        out.append(("guessed-word", t.start, t.end, f'"{t.text}" is not in the dictionary, read as {t.pos}'))
+        return sorted(set(out), key=lambda x: (x[1], x[0]))
+
+    def to_dict(self):
+        return {
+            "type": "Document", "version": VERSION, "span": [0, len(self.text)],
+            "children": [s.to_dict() for s in self.children],
+            "tokens": [dict(word_dict(t), why=t.rule) for t in self.all_tokens],
+            "marks": [dict(kind=m.kind, tokens=m.tokens, rule=m.rule, certain=m.certain,
+                           **({"repair": m.repair} if m.repair else {})) for m in self.marks],
+            "issues": [dict(code=c, span=[a, b], message=msg) for c, a, b, msg in self.issues()],
+        }
+
+
+def parse(text, speech=True):
+    """Parse any English text. Never fails: what is not understood is kept and flagged.
+
+    speech=False turns off disfluency marking, for edited prose.
+    """
+    lx, sp, ps = _engine()
+    toks = tokenize(text, lx.sets["abbrev"])
+    sents, marks = sentences(text, toks), []
+    fluent = lambda s: [t for t in s if not (t.mark and t.mark.trivia)]
+    previous = []
+    for s in sents:
+        lx.tag(s)
+        if speech:
+            marks += sp.lexical(s)
+            lx.tag(fluent(s))
+            marks += sp.grammatical(s, previous)
+            lx.tag(fluent(s))
+        previous = s
+    nodes = [ps.sentence(f) for s in sents if (f := fluent(s)) and any(t.kind != "punct" for t in f)]
+    doc = Document(text, toks, nodes, sorted(marks, key=lambda m: m.tokens))
+    doc._sentence_tokens = sents
+    return doc

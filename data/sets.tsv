@@ -1,0 +1,32 @@
+# Named word lists used by the rule files as $name. Matched on the lower-cased token.
+be	be am is are was were been being 'm 're ai
+have	have has had having 've
+do	do does did
+modal	can ca could will wo would shall sha should may might must ought 'll 'd
+subjpron	i we he she they
+objpron	me us him them
+poss	my your his her its our their whose
+wh	what which who whom whose when where why how whatever whichever whoever whenever wherever
+relpron	that which who whom whose
+art	the a an
+dem	this that these those
+degree	very too so quite rather pretty really extremely fairly almost more most less least as
+numword	zero one two three four five six seven eight nine ten eleven twelve twenty thirty forty fifty hundred thousand million
+weekday	monday tuesday wednesday thursday friday saturday sunday
+month	january february march april may june july august september october november december
+timenoun	today tomorrow yesterday tonight morning afternoon evening night week month year day time hour minute moment monday tuesday wednesday thursday friday saturday sunday weekend noon midnight
+# verbs whose object is commonly a whole clause (by lemma)
+clausal	think know say tell believe hope guess suppose mean feel see hear find show suggest ensure assume realize notice remember forget decide wish bet swear claim agree understand imagine figure expect explain confirm verify check note
+# verbs that take a complement rather than an object (by lemma)
+linking	be seem become appear look sound feel remain stay get smell taste
+# verbs that take two objects (by lemma)
+ditransitive	give send tell show offer ask teach buy bring lend pay make get hand sell owe write read pass promise grant leave find call cost save wish
+# verbs that take a bare infinitive or participle after their object (by lemma)
+bareinf	let make help see hear watch have feel
+abbrev	mr. mrs. ms. dr. prof. st. vs. etc. e.g. i.e. no. inc. ltd. co. corp. jr. sr. u.s. u.k. a.m. p.m. jan. feb. mar. apr. jun. jul. aug. sep. sept. oct. nov. dec. fig. approx. dept. est. min. max.
+# particles that join their verb even before an object ("pick up the box")
+tightparticle	up out off down away back
+# verbs that also take on/in/over as a particle before an object ("turn on the light")
+looseparticle	turn switch take carry try bring hand fill log
+# words that open a clause and so promise a verb
+opener	if when whenever while until unless because although though whereas before after once since where

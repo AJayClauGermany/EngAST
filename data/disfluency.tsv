@@ -1,0 +1,80 @@
+# kind<TAB>phrase<TAB>strength
+# filled_pause  never carries meaning in running speech
+filled_pause	uh
+filled_pause	um
+filled_pause	uhm
+filled_pause	umm
+filled_pause	uhh
+filled_pause	er
+filled_pause	erm
+filled_pause	mm
+filled_pause	hmm
+filled_pause	hm
+filled_pause	mhm
+# editing_term  announces a correction. strong: always; weak: only next to a like-for-like swap
+editing_term	no wait	strong
+editing_term	no no wait	strong
+editing_term	wait no	strong
+editing_term	oh wait	strong
+editing_term	i mean	weak
+editing_term	or rather	strong
+editing_term	make that	strong
+editing_term	i meant	strong
+editing_term	i should say	strong
+editing_term	correction	weak
+editing_term	actually no	strong
+editing_term	sorry	weak
+editing_term	no sorry	strong
+editing_term	excuse me	weak
+editing_term	actually	weak
+editing_term	wait	weak
+editing_term	no	weak
+# retraction  withdraws everything said since the last sentence break
+retraction	scratch that
+retraction	strike that
+retraction	no scratch that
+retraction	actually scratch that
+# discourse_marker  filler only in certain positions; see speech.py
+discourse_marker	you know
+discourse_marker	i mean
+discourse_marker	like
+discourse_marker	you see
+discourse_marker	you know what i mean
+discourse_marker	well	initial
+discourse_marker	okay so	initial
+discourse_marker	ok so	initial
+discourse_marker	so yeah	initial
+discourse_marker	anyway	initial
+# hedge  kept in the grammar, only labelled
+hedge	kind of
+hedge	sort of
+hedge	basically
+hedge	literally
+hedge	honestly
+hedge	obviously
+hedge	i guess
+# double  legitimate doubled words, never a stutter
+double	very
+double	really
+double	so
+double	no
+double	yes
+double	yeah
+double	bye
+double	ha
+double	that
+double	had
+double	many
+double	long
+double	far
+double	way
+double	much
+double	well
+double	knock
+double	blah
+double	her
+double	okay
+double	now
+double	never
+double	please
+double	wow

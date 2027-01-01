@@ -1,0 +1,337 @@
+# Closed-class words, by hand. word<TAB>readings, most likely first.
+# reading = POS[.form][:lemma]   POS tags are Universal Dependencies UPOS.
+the	DET
+a	DET
+an	DET
+this	DET PRON
+that	PRON SCONJ DET
+these	DET PRON
+those	DET PRON
+every	DET
+each	DET
+either	DET CCONJ ADV
+neither	DET CCONJ
+some	DET PRON
+any	DET PRON
+no	DET INTJ ADV
+all	DET PRON ADV
+both	DET CCONJ PRON
+another	DET PRON
+such	ADJ DET
+half	NOUN DET ADV
+what	PRON DET
+which	PRON DET
+whichever	DET PRON
+whatever	PRON DET
+whose	PRON
+who	PRON
+whom	PRON
+whoever	PRON
+i	PRON
+me	PRON:i
+my	PRON
+mine	PRON NOUN
+myself	PRON
+we	PRON
+us	PRON:we
+our	PRON
+ours	PRON
+ourselves	PRON
+you	PRON
+your	PRON
+yours	PRON
+yourself	PRON
+yourselves	PRON
+he	PRON
+him	PRON:he
+his	PRON
+himself	PRON
+she	PRON
+her	PRON
+hers	PRON
+herself	PRON
+it	PRON
+its	PRON
+itself	PRON
+they	PRON
+them	PRON:they
+their	PRON
+theirs	PRON
+themselves	PRON
+one	NUM NOUN PRON
+ones	NOUN.pl:one
+someone	PRON
+somebody	PRON
+something	PRON
+anyone	PRON
+anybody	PRON
+anything	PRON
+everyone	PRON
+everybody	PRON
+everything	PRON
+nobody	PRON
+nothing	PRON
+none	NOUN
+there	ADV PRON
+here	ADV
+be	AUX.base:be
+am	AUX.pres:be
+is	AUX.pres:be
+are	AUX.pres:be
+was	AUX.past:be
+were	AUX.past:be
+been	AUX.part:be
+being	AUX.ing:be NOUN
+have	VERB.base:have AUX.base:have
+has	VERB.pres:have AUX.pres:have
+had	VERB.past:have AUX.past:have VERB.part:have
+having	VERB.ing:have AUX.ing:have
+do	AUX.base:do VERB.base:do
+does	AUX.pres:do VERB.pres:do
+did	AUX.past:do VERB.past:do
+done	VERB.part:do ADJ
+doing	VERB.ing:do
+can	AUX.modal NOUN
+ca	AUX.modal:can
+could	AUX.modal
+will	AUX.modal NOUN
+wo	AUX.modal:will
+would	AUX.modal
+shall	AUX.modal
+sha	AUX.modal:shall
+should	AUX.modal
+may	AUX.modal
+might	AUX.modal NOUN
+must	AUX.modal
+ought	AUX.modal
+ai	AUX.pres:be
+'m	AUX.pres:be
+'re	AUX.pres:be
+'ve	AUX.base:have
+'ll	AUX.modal:will
+'d	AUX.modal:would AUX.past:have
+'s	PART AUX.pres:be AUX.pres:have
+'	PART PUNCT
+not	PART
+n't	PART:not
+to	PART ADP
+of	ADP
+in	ADP ADV
+on	ADP ADV
+at	ADP
+by	ADP ADV
+for	ADP SCONJ
+from	ADP
+with	ADP
+without	ADP SCONJ
+into	ADP
+onto	ADP
+upon	ADP
+about	ADP ADV
+above	ADP ADV
+across	ADP ADV
+after	ADP SCONJ
+against	ADP
+along	ADP
+among	ADP
+amongst	ADP
+around	ADP ADV
+as	SCONJ ADP ADV
+before	ADP SCONJ ADV
+behind	ADP ADV
+below	ADP ADV
+beneath	ADP
+beside	ADP
+besides	ADP ADV
+between	ADP
+beyond	ADP
+despite	ADP
+down	ADP ADV
+during	ADP
+except	ADP SCONJ
+inside	ADP ADV NOUN
+like	ADP VERB.base SCONJ
+likes	VERB.pres:like NOUN.pl:like
+near	ADP ADJ
+off	ADP ADV
+opposite	ADJ ADP NOUN
+out	ADP ADV
+outside	ADP ADV NOUN
+over	ADP ADV
+past	ADJ ADP NOUN
+per	ADP
+since	SCONJ ADP
+through	ADP
+throughout	ADP
+till	SCONJ ADP
+toward	ADP
+towards	ADP
+under	ADP
+underneath	ADP
+unlike	ADP
+until	SCONJ ADP
+up	ADP ADV
+via	ADP
+including	ADP
+regarding	ADP
+concerning	ADP
+versus	ADP
+vs	ADP
+within	ADP
+than	ADP SCONJ
+and	CCONJ
+or	CCONJ
+but	CCONJ
+nor	CCONJ
+&	CCONJ
+plus	CCONJ ADP NOUN
+yet	ADV CCONJ
+so	ADV SCONJ
+if	SCONJ
+because	SCONJ
+cuz	SCONJ:because
+although	SCONJ
+though	SCONJ ADV
+unless	SCONJ
+while	SCONJ NOUN
+whilst	SCONJ
+whereas	SCONJ
+whether	SCONJ
+once	ADV SCONJ
+when	ADV
+whenever	ADV
+where	ADV
+wherever	ADV
+why	ADV
+how	ADV
+however	ADV
+then	ADV
+now	ADV
+very	ADV ADJ
+too	ADV
+also	ADV
+just	ADV ADJ
+only	ADV ADJ
+even	ADV ADJ
+still	ADV ADJ
+again	ADV
+never	ADV
+always	ADV
+often	ADV
+maybe	ADV
+perhaps	ADV
+quite	ADV
+rather	ADV
+almost	ADV
+already	ADV
+soon	ADV
+ever	ADV
+else	ADJ
+away	ADV
+back	ADV NOUN ADJ VERB.base
+today	NOUN
+tomorrow	NOUN
+yesterday	NOUN
+tonight	NOUN
+more	ADJ ADV
+most	ADJ ADV
+less	ADJ ADV
+least	ADJ ADV
+much	ADJ ADV
+many	ADJ
+few	ADJ
+little	ADJ
+several	ADJ
+own	ADJ VERB.base
+other	ADJ
+others	NOUN.pl:other
+same	ADJ
+enough	ADJ ADV
+well	ADV INTJ ADJ NOUN
+okay	INTJ ADJ
+ok	INTJ ADJ
+yes	INTJ
+yeah	INTJ
+yep	INTJ
+yup	INTJ
+nope	INTJ
+nah	INTJ
+oh	INTJ
+ah	INTJ
+wow	INTJ
+hey	INTJ
+hi	INTJ
+hello	INTJ
+please	INTJ
+thanks	NOUN.pl:thank
+sorry	ADJ INTJ
+alright	INTJ ADV ADJ
+bye	INTJ
+goodbye	INTJ NOUN
+gosh	INTJ
+huh	INTJ
+gon	VERB.ing:go
+wan	VERB.base:want
+got	VERB.past:get VERB.part:get AUX
+ta	PART:to
+na	PART:to
+let	VERB.base VERB.past VERB.part
+zero	NUM
+two	NUM
+three	NUM
+four	NUM
+five	NUM
+six	NUM
+seven	NUM
+eight	NUM
+nine	NUM
+ten	NUM
+eleven	NUM
+twelve	NUM
+thirteen	NUM
+fourteen	NUM
+fifteen	NUM
+sixteen	NUM
+seventeen	NUM
+eighteen	NUM
+nineteen	NUM
+twenty	NUM
+thirty	NUM
+forty	NUM
+fifty	NUM
+sixty	NUM
+seventy	NUM
+eighty	NUM
+ninety	NUM
+hundred	NUM
+thousand	NUM
+million	NUM
+billion	NUM
+first	ADJ ADV
+second	ADJ NOUN
+third	ADJ
+last	ADJ VERB.base
+next	ADJ ADV
+lol	INTJ
+haha	INTJ
+hahaha	INTJ
+yuck	INTJ
+aye	INTJ
+eh	INTJ
+pls	INTJ
+congrats	INTJ
+yay	INTJ
+ugh	INTJ
+whoa	INTJ
+oops	INTJ
+uh	INTJ
+um	INTJ
+er	INTJ
+erm	INTJ
+hmm	INTJ
+mm	INTJ
+uhm	INTJ
+umm	INTJ
+mhm	INTJ
+aha	INTJ
+forward	ADV ADJ

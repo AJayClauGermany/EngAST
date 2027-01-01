@@ -1,0 +1,378 @@
+{
+ "text": "i went to the store i bought some milk",
+ "clean": "i went to the store i bought some milk",
+ "tree": {
+  "type": "Document",
+  "version": "0.1",
+  "span": [
+   0,
+   38
+  ],
+  "children": [
+   {
+    "type": "Sentence",
+    "span": [
+     0,
+     38
+    ],
+    "kind": "declarative",
+    "children": [
+     {
+      "type": "Clause",
+      "role": "main",
+      "span": [
+       0,
+       19
+      ],
+      "mood": "declarative",
+      "children": [
+       {
+        "type": "NounPhrase",
+        "role": "subject",
+        "span": [
+         0,
+         1
+        ],
+        "head": "i",
+        "head_token": 0,
+        "pronoun": true,
+        "children": [
+         {
+          "type": "Word",
+          "role": "head",
+          "span": [
+           0,
+           1
+          ],
+          "text": "i",
+          "token": 0,
+          "pos": "PRON",
+          "lemma": "i"
+         }
+        ]
+       },
+       {
+        "type": "VerbPhrase",
+        "role": "predicate",
+        "span": [
+         2,
+         6
+        ],
+        "head": "go",
+        "head_token": 1,
+        "form": "finite",
+        "tense": "past",
+        "children": [
+         {
+          "type": "Word",
+          "role": "head",
+          "span": [
+           2,
+           6
+          ],
+          "text": "went",
+          "token": 1,
+          "pos": "VERB",
+          "lemma": "go",
+          "form": "past"
+         }
+        ]
+       },
+       {
+        "type": "PrepPhrase",
+        "role": "modifier",
+        "span": [
+         7,
+         19
+        ],
+        "preposition": "to",
+        "head": "store",
+        "head_token": 4,
+        "children": [
+         {
+          "type": "Word",
+          "role": "preposition",
+          "span": [
+           7,
+           9
+          ],
+          "text": "to",
+          "token": 2,
+          "pos": "ADP",
+          "lemma": "to"
+         },
+         {
+          "type": "NounPhrase",
+          "role": "object",
+          "span": [
+           10,
+           19
+          ],
+          "head": "store",
+          "head_token": 4,
+          "number": "singular",
+          "definite": true,
+          "children": [
+           {
+            "type": "Word",
+            "role": "determiner",
+            "span": [
+             10,
+             13
+            ],
+            "text": "the",
+            "token": 3,
+            "pos": "DET",
+            "lemma": "the"
+           },
+           {
+            "type": "Word",
+            "role": "head",
+            "span": [
+             14,
+             19
+            ],
+            "text": "store",
+            "token": 4,
+            "pos": "NOUN",
+            "lemma": "store",
+            "form": "sg"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "Clause",
+      "role": "main",
+      "span": [
+       20,
+       38
+      ],
+      "mood": "declarative",
+      "joined_by": "implicit",
+      "children": [
+       {
+        "type": "NounPhrase",
+        "role": "subject",
+        "span": [
+         20,
+         21
+        ],
+        "head": "i",
+        "head_token": 5,
+        "pronoun": true,
+        "children": [
+         {
+          "type": "Word",
+          "role": "head",
+          "span": [
+           20,
+           21
+          ],
+          "text": "i",
+          "token": 5,
+          "pos": "PRON",
+          "lemma": "i"
+         }
+        ]
+       },
+       {
+        "type": "VerbPhrase",
+        "role": "predicate",
+        "span": [
+         22,
+         28
+        ],
+        "head": "buy",
+        "head_token": 6,
+        "form": "finite",
+        "tense": "past",
+        "children": [
+         {
+          "type": "Word",
+          "role": "head",
+          "span": [
+           22,
+           28
+          ],
+          "text": "bought",
+          "token": 6,
+          "pos": "VERB",
+          "lemma": "buy",
+          "form": "past"
+         }
+        ]
+       },
+       {
+        "type": "NounPhrase",
+        "role": "object",
+        "span": [
+         29,
+         38
+        ],
+        "head": "milk",
+        "head_token": 8,
+        "number": "singular",
+        "children": [
+         {
+          "type": "Word",
+          "role": "determiner",
+          "span": [
+           29,
+           33
+          ],
+          "text": "some",
+          "token": 7,
+          "pos": "DET",
+          "lemma": "some"
+         },
+         {
+          "type": "Word",
+          "role": "head",
+          "span": [
+           34,
+           38
+          ],
+          "text": "milk",
+          "token": 8,
+          "pos": "NOUN",
+          "lemma": "milk",
+          "form": "sg"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "tokens": [
+   {
+    "type": "Word",
+    "span": [
+     0,
+     1
+    ],
+    "text": "i",
+    "token": 0,
+    "pos": "PRON",
+    "lemma": "i",
+    "why": "closed"
+   },
+   {
+    "type": "Word",
+    "span": [
+     2,
+     6
+    ],
+    "text": "went",
+    "token": 1,
+    "pos": "VERB",
+    "lemma": "go",
+    "form": "past",
+    "why": "dictionary"
+   },
+   {
+    "type": "Word",
+    "span": [
+     7,
+     9
+    ],
+    "text": "to",
+    "token": 2,
+    "pos": "ADP",
+    "lemma": "to",
+    "why": "to-prep"
+   },
+   {
+    "type": "Word",
+    "span": [
+     10,
+     13
+    ],
+    "text": "the",
+    "token": 3,
+    "pos": "DET",
+    "lemma": "the",
+    "why": "closed"
+   },
+   {
+    "type": "Word",
+    "span": [
+     14,
+     19
+    ],
+    "text": "store",
+    "token": 4,
+    "pos": "NOUN",
+    "lemma": "store",
+    "form": "sg",
+    "why": "her-verb"
+   },
+   {
+    "type": "Word",
+    "span": [
+     20,
+     21
+    ],
+    "text": "i",
+    "token": 5,
+    "pos": "PRON",
+    "lemma": "i",
+    "why": "closed"
+   },
+   {
+    "type": "Word",
+    "span": [
+     22,
+     28
+    ],
+    "text": "bought",
+    "token": 6,
+    "pos": "VERB",
+    "lemma": "buy",
+    "form": "past",
+    "why": "pron-past"
+   },
+   {
+    "type": "Word",
+    "span": [
+     29,
+     33
+    ],
+    "text": "some",
+    "token": 7,
+    "pos": "DET",
+    "lemma": "some",
+    "why": "closed"
+   },
+   {
+    "type": "Word",
+    "span": [
+     34,
+     38
+    ],
+    "text": "milk",
+    "token": 8,
+    "pos": "NOUN",
+    "lemma": "milk",
+    "form": "sg",
+    "why": "her-verb"
+   }
+  ],
+  "marks": [],
+  "issues": [
+   {
+    "code": "run-on",
+    "span": [
+     20,
+     38
+    ],
+    "message": "two clauses with nothing joining them"
+   }
+  ]
+ }
+}

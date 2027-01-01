@@ -1,0 +1,22 @@
+"""Rewrite the expected trees. Review the diff: every change is a behaviour change."""
+import json
+import pathlib
+import sys
+
+HERE = pathlib.Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent / "prototype"))
+from engast import parse
+
+CASES = {
+    "requirement": "When the user clicks the save button, the system shall store the file and send an email.",
+    "dictation": "So um I think we should, uh, send the the report to John, I mean Mary, by Friday.",
+    "question": "What will the new customers see when they log in?",
+    "relative": "The book that I bought yesterday is on the table.",
+    "imperative": "Turn off the lights and let me know if the alarm rings.",
+    "run-on": "i went to the store i bought some milk",
+    "retraction": "Send it to Bob. Scratch that. Send it to Alice tomorrow.",
+}
+for name, text in CASES.items():
+    doc = parse(text)
+    (HERE / f"{name}.json").write_text(json.dumps(
+        {"text": text, "clean": doc.clean(), "tree": doc.to_dict()}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")

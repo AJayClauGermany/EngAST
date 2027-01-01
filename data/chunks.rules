@@ -1,0 +1,56 @@
+# Phrase patterns, tried at each position; the longest match wins, ties go to the
+# first listed (Abney-style finite-state chunking).
+#
+#   symbol NAME test...  first line whose tests all match names the token (as tagger.rules)
+#   chunk NAME pattern   a regular expression over symbols: ? * + | ( )
+#   let NAME pattern     a reusable piece of pattern
+
+symbol TO     "to"|"ta"|"na" PART
+symbol NEG    "not"|"n't"|"never"
+symbol POSS   PART
+symbol MODAL  $modal AUX
+symbol AUX    AUX
+symbol VING   VERB.ing
+symbol VEN    VERB.part
+symbol VFIN   VERB
+symbol ART    $art
+symbol PREDET "all"|"both"|"half" DET|NOUN
+symbol PPOSS  $poss PRON
+symbol DEM    "some"|"any"|"all"|"both"|"each"|"either"|"neither"|"another" DET
+symbol WHDET  $wh DET
+symbol DET    DET
+symbol WH     $wh
+symbol PRON   PRON
+symbol NUM    NUM
+symbol ADJ    ADJ
+symbol DAY    "today"|"tomorrow"|"yesterday"|"tonight" NOUN
+symbol NOUN   NOUN|PROPN|X|SYM
+symbol ADV    ADV
+symbol ADP    ADP
+symbol SUB    SCONJ
+symbol CC     CCONJ
+symbol COMMA  ","
+symbol INTJ   INTJ
+symbol PUNCT  PUNCT
+
+let MOD   ( ADV? ADJ ( COMMA? CC? ADJ )* | NUM | VEN | VING )
+let HEAD  ( MOD* NOUN+ ( NUM NOUN+ )? NUM? )
+let SPEC  ( PREDET? ( ART | DET | DEM | PPOSS | WHDET ) | PREDET )
+
+chunk NP  SPEC ADV? HEAD ( POSS ADV? HEAD )*
+chunk NP  ( ( ADV? ADJ ( COMMA? CC? ADJ )* | ADV? NUM | VEN )* NOUN+ NUM? ) ( POSS ADV? HEAD )*
+chunk NP  SPEC ADV? ( ADJ | NUM )+
+chunk NP  ADV? NUM+
+chunk NP  DAY ( NOUN | POSS HEAD )?
+chunk NP  PREDET PRON
+chunk NP  PRON ADJ?
+chunk NP  DEM | DET | PPOSS | PREDET | WHDET
+chunk VP  ( TO | NEG TO ) ADV* ( AUX ( ADV | NEG )* )* ( VFIN | VEN | VING )
+chunk VP  ( TO | NEG TO ) ADV* AUX
+chunk VP  ( MODAL | AUX ) ( MODAL | AUX | NEG | ADV )* ( VFIN | VEN | VING )
+chunk VP  ( MODAL | AUX ) ( ( NEG | ADV )* AUX )* NEG?
+chunk VP  NEG? ( VFIN | VEN | VING ) NEG?
+chunk TO  TO
+chunk AP  ( ADV | NEG )* ADJ ( COMMA? CC? ADV* ADJ )*
+chunk ADVP ( ADV | NEG )+
+chunk WH  WH

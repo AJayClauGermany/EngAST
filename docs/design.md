@@ -102,8 +102,12 @@ version, which is the best argument for keeping it.
 The Rust core counts bytes and converts when it writes JSON, so each language can get positions
 in its own unit.
 
+The JavaScript package is the Rust core compiled to WebAssembly. Text goes in and the JSON comes
+out, so there is no second set of objects to keep in step, and nothing for the caller to free.
+Its types are generated from `conformance/format.schema.json`.
+
 Not done yet:
 
-- Packages for JavaScript (WebAssembly), Python and C on top of the Rust core.
+- Packages for Python and C on top of the Rust core.
 - Moving speech, splitting and clause rules into rule files, so that no grammar lives in code.
   Until then each such rule exists twice.

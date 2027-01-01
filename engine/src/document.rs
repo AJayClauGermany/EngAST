@@ -261,8 +261,9 @@ impl Document {
         self.clean_where(|m| DROP.contains(&m.kind))
     }
 
-    /// The text without the words of the marks that `drop` picks.
-    pub fn clean_where(&self, drop: impl Fn(&Mark) -> bool) -> String {
+    /// The text without the words of the marks that `drop` picks. It is asked about each of
+    /// [`marks`](Document::marks) once, in order.
+    pub fn clean_where(&self, drop: impl FnMut(&Mark) -> bool) -> String {
         let gone: Vec<bool> = self.marks.iter().map(drop).collect();
         let gone = |i: &usize| self.tokens[*i].mark.is_some_and(|m| gone[m]);
         let mut out = String::with_capacity(self.text.len());

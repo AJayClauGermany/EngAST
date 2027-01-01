@@ -12,6 +12,9 @@ keywords = ["english", "nlp", "parser", "ast", "transcript"]
 # The rules and word lists in data/ are compiled in, so the crate lives at the repository root.
 include = ["/data", "/engine", "/conformance", "/LICENSE"]
 
+[workspace]
+members = ["js/wasm"]
+
 [lib]
 path = "engine/src/lib.rs"
 

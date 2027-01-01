@@ -331,3 +331,6 @@ He's the one who broke it.	declarative[main[subject(He) predicate('s) complement
 Just leave it on the desk.	imperative[main[modifier(Just) predicate(leave) object(it) modifier(on the desk)]]
 I can't wait to see you.	declarative[main[subject(I) predicate(can't wait) infinitive[predicate(to see) object(you)]]]
 It's too cold to swim.	declarative[main[subject(It) predicate('s) complement(too cold) infinitive[predicate(to swim)]]]
+😀 So I think we should go.	declarative[main[modifier(So) subject(I) predicate(think) complement[subject(we) predicate(should go)]]]
+- So we stayed home.	declarative[main[modifier(So) subject(we) predicate(stayed) modifier(home)]]
+It rained, so we stayed home.	declarative[main[subject(It) predicate(rained) result[subject(we) predicate(stayed) modifier(home)]]]

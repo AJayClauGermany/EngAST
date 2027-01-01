@@ -22,11 +22,12 @@ Sentence  mood=imperative
 
 What you do with the tree is up to you. EngAST does not execute or interpret it.
 
-There are two engines with the same rules and the same output:
+There are two engines with the same rules and the same output, and a JavaScript package:
 
 | | Use it for | Speed on one core |
 |---|---|---|
 | **Rust** (`engine/`) | your own projects | about 230,000 tokens a second |
+| **JavaScript** (`js/`) | Node and browsers: the Rust engine as WebAssembly | about 75,000 tokens a second |
 | **Python** (`prototype/`) | trying out rule changes | about 3,800 tokens a second |
 
 ## Try it in Rust
@@ -54,6 +55,26 @@ echo "Send it to John, I mean Mary, by Friday." | cargo run --release -- clean
 ```
 
 More in [engine/README.md](engine/README.md).
+
+## Try it in JavaScript
+
+Not on npm yet. Building it needs Rust with the `wasm32-unknown-unknown` target:
+
+```bash
+cd js && npm install && npm run build
+```
+
+```js
+import { child, parse } from "engast";
+
+const doc = parse("Send it to John, I mean Mary, by Friday.");
+doc.clean();                                        // "Send it to Mary by Friday."
+const [main] = doc.find({ type: "Clause", role: "main" });
+child(main, "predicate").head;                      // "send"
+```
+
+It works in Node, Vite, webpack and plain browsers, and comes with TypeScript types. More in
+[js/README.md](js/README.md).
 
 ## Try it in Python
 
@@ -166,9 +187,10 @@ something in about one web sentence in 70, often a real typo or a real "Well,".
 |---|---|
 | `data/` | The language itself: word lists, tagging rules, phrase patterns, clause markers. Shared by every implementation. |
 | `engine/` | Rust engine: library and command line |
+| `js/` | JavaScript package, built on the Rust engine |
 | `prototype/` | Python engine, for trying ideas quickly |
 | `prototype/engast/dialects/` | EARS and Gherkin readers, built on the tree |
-| `conformance/` | Input and exact expected output, for checking another implementation. `everyday.txt` lists 333 plain sentences with their structure |
+| `conformance/` | Input and exact expected output, for checking another implementation. `everyday.txt` lists 336 plain sentences with their structure |
 | `eval/` | Scoring on treebanks and speech corpora |
 | `docs/format.md` | The tree format: every type, role and attribute, and what may change |
 | `docs/design.md` | How it works, known limits |

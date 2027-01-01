@@ -49,7 +49,8 @@ counted, because languages index strings differently:
 | `utf8` | Rust, Go, C |
 
 A library returns its own language's unit. JSON can be asked for in any of them
-(`to_dict("utf16")` in Python, `to_json(OffsetUnit::Utf16)` in Rust). The conformance files use `codepoint`. A node's span runs from its first
+(`to_dict("utf16")` in Python, `to_json(OffsetUnit::Utf16)` in Rust; the JavaScript package
+always uses `utf16`). The conformance files use `codepoint`. A node's span runs from its first
 word to its last, so it can include hidden words in between.
 
 ## Nodes

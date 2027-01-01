@@ -560,8 +560,9 @@ impl Parser<'_> {
             }
         }
         let (role, n, strict) = best?;
-        // "So I went": nothing for it to be the result of
-        let result_of_nothing = role == Role::Result && at == 0;
+        // "So I went", "- So I went": nothing for it to be the result of
+        let nothing = |&x: &Item| matches!(self.sym(x), "PUNCT" | "COMMA");
+        let result_of_nothing = role == Role::Result && self.items[..at].iter().all(nothing);
         (!result_of_nothing && (!strict || self.opens_clause(at + n))).then_some((role, n))
     }
 

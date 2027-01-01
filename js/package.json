@@ -1,0 +1,36 @@
+{
+  "name": "engast",
+  "version": "0.1.0",
+  "description": "English text in, syntax tree out. Deterministic rules and word lists, no model.",
+  "keywords": ["english", "nlp", "parser", "ast", "transcript", "speech-to-text"],
+  "license": "EPL-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AJayClauGermany/EngAST.git",
+    "directory": "js"
+  },
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./lib/index.d.ts",
+      "node": "./lib/node.js",
+      "default": "./lib/web.js"
+    },
+    "./load": {
+      "types": "./lib/core.d.ts",
+      "default": "./lib/core.js"
+    },
+    "./engast.wasm": "./lib/engast.wasm"
+  },
+  "files": ["lib", "NOTICE"],
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test test/engast.test.mjs && npm run types",
+    "types": "tsc --noEmit --strict --target es2022 --lib es2023,dom --module nodenext test/types.ts",
+    "prepack": "npm run build"
+  },
+  "devDependencies": {
+    "typescript": "^6.0.0"
+  }
+}

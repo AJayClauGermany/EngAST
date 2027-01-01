@@ -325,8 +325,8 @@ class Parser:
             hit = self.markers.get(tuple(words))
             if hit:
                 best = hit[0], n, hit[1]
-        if best and best[0] == "result" and at == 0:
-            return None                     # "So I went": nothing for it to be the result of
+        if best and best[0] == "result" and all(sym(x) in ("PUNCT", "COMMA") for x in self.items[:at]):
+            return None                     # "So I went", "- So I went": nothing for it to be the result of
         if best and best[2] and not self._opens_clause(at + best[1]):
             return None
         return best and best[:2]

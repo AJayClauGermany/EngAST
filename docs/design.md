@@ -3,7 +3,7 @@
 ## Pipeline
 
 ```
-text -> lexer -> tagger -> speech -> tagger again -> chunker -> clause parser -> Document
+text -> lexer -> tagger -> speech -> splitter -> tagger again -> chunker -> clause parser -> Document
 ```
 
 | Stage | Does | Rules live in |
@@ -11,6 +11,7 @@ text -> lexer -> tagger -> speech -> tagger again -> chunker -> clause parser ->
 | Lexer | Splits words, punctuation, contractions (`don't` = `do` + `n't`) and sentences. Keeps offsets. | `lexer.py` |
 | Tagger | Lists every class a word could have, then rules strike out the impossible ones | `closed.tsv`, `lexicon.tsv`, `irregular.tsv`, `tagger.rules` |
 | Speech | Marks fillers, repeats, corrections and retractions | `disfluency.tsv`, `speech.py` |
+| Splitter | Finds sentence ends, only in text that has no punctuation | `sets.tsv`, `split.py` |
 | Chunker | Groups words into simple phrases; longest match wins | `chunks.rules` |
 | Clause parser | One left-to-right pass that gives phrases a role and nests clauses | `markers.tsv`, `phrasal.tsv`, `parser.py` |
 
@@ -85,7 +86,7 @@ ones that matter show up in `issues()`.
 | "saw the man **with the telescope**" | attaches to the verb, and reports `attachment` |
 | "the roof **of the house**" | `of` always attaches to the noun before it |
 | "A because B **and** C" | C starts a new main clause |
-| two clauses with nothing between them | split, and reports `run-on` |
+| two clauses with nothing between them | split, and reports `run-on`. In text with no punctuation they become two sentences, and the second has a `split` attribute naming the rule |
 | word in no list | class guessed from its ending, and reports `guessed-word` |
 | no main verb | `fragment` |
 
@@ -105,7 +106,10 @@ handles lines and keywords, and parses each step as English.
 - With "X or Y", the rules cannot tell a correction from a choice, so both stay.
 - A correction that refers back to an earlier word is swapped in where it was said, not
   where it belongs: "in the 19th century, sorry, Ottoman society".
-- Cleaning transcripts with no punctuation is scored; splitting them into sentences is not.
+- In text with no punctuation, about two thirds of sentence ends are missed, so sentences come
+  out long. A subject with its own verb has to follow, so fragments are never split off.
+- Splitting is all or nothing per passage: one comma or full stop turns it off for the stretch
+  up to the next sentence end.
 - Objects are the weakest grammatical role, mostly because of verb or noun confusion.
 - Pronouns are not resolved, and meaning is not represented: "bank" is just a noun.
 - Newspaper-style headlines and text with every word capitalised tag poorly.

@@ -114,7 +114,7 @@ class SpeechLayer(unittest.TestCase):
                      "We need pre- and post-war data.", "I actually like it.", "No, I am sorry about that.",
                      "If you push it, it will break.", "We have no desk, no chair, no help.", "It went on and on and on.",
                      "We met face to face to talk.", "All of the above terms apply.", "I would like more detail.",
-                     "He did it all as well.", "Did he forget that he already has one?", "Great service- high class.",
+                     "He did it all as well.", "Did he forget that he already has one?", "bland food no spices", "Great service- high class.",
                      "I know how well you know the answer.", "No data is lost.", "There is no reason to wait for me.",
                      "do you know if she left", "i like two of them", "that's how i do it", "it was a long long day"):
             self.clean(text, text)
@@ -131,6 +131,33 @@ class SpeechLayer(unittest.TestCase):
 
     def test_speech_can_be_off(self):
         self.assertEqual(parse("The the.", speech=False).marks, [])
+
+
+class Splitting(unittest.TestCase):
+    """Sentence ends in text that has no punctuation."""
+
+    def split(self, *want):
+        doc = parse(" ".join(want))
+        self.assertEqual([doc.source(s) for s in doc.children], list(want))
+
+    def test_split(self):
+        self.split("i went to the store", "i bought some milk")
+        self.split("we talked about the budget", "it's too high")
+        self.split("she called me yesterday", "what do you think")
+        self.split("we should ship it", "but i need more time")
+        self.split("i finished the report", "then i went home")
+        self.split("that sounds good", "okay let's do it")
+
+    def test_kept_whole(self):
+        for text in ("i think we should go", "the milk i bought was sour", "if it rains we stay home",
+                     "the steps they took to fix it worked", "i know what he did", "she is taller than i am",
+                     "why don't you call him", "the way i see it he is right", "he said that she left",
+                     "whatever you need i can get", "i like the one you bought", "yeah i do", "no it's okay",
+                     "what kind of car do you drive", "i came and i saw"):
+            self.split(text)
+
+    def test_punctuated_text_is_not_split_further(self):
+        self.assertEqual(len(parse("I came, I saw, I conquered.").children), 1)
 
 
 class Dialects(unittest.TestCase):

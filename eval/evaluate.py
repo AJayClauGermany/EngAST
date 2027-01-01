@@ -2,6 +2,7 @@
 
     python3 eval/evaluate.py en_gum-dev            scores
     python3 eval/evaluate.py en_gum-train/4        scores on every 4th sentence
+    python3 eval/evaluate.py raw-en_gum-dev        the same text with punctuation and capitals removed
     python3 eval/evaluate.py en_gum-dev pos        word-class confusions
     python3 eval/evaluate.py en_gum-dev subject    misses and false hits, also: object like reparandum
 
@@ -18,7 +19,7 @@ import pathlib
 import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "prototype"))
-from conllu import read
+from conllu import raw, read
 from engast import Node, parse
 
 TOOK_BACK = {"repair", "repetition", "cutoff"}
@@ -60,7 +61,8 @@ def main(name, show=None):
         s[2] += len(gold)
 
     corpus, _, every = name.partition("/")
-    for text, words in itertools.islice(read(corpus), 0, None, int(every or 1)):
+    items = raw(read(corpus[4:])) if corpus.startswith("raw-") else read(corpus)
+    for text, words in itertools.islice(items, 0, None, int(every or 1)):
         doc = parse(text)
         sents += 1
         toks = {(t.start, t.end): t for t in doc.all_tokens}

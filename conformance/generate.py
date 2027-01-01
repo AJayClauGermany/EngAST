@@ -14,6 +14,7 @@ CASES = {
     "relative": "The book that I bought yesterday is on the table.",
     "imperative": "Turn off the lights and let me know if the alarm rings.",
     "run-on": "i went to the store i bought some milk",
+    "no-punctuation": "if it rains we stay home the milk i bought was sour what do you think",
     "phone-call": "yeah well you know it's it's like i was i was telling her the the other day um we can't wait",
     "question-restart": "Where did, no sorry, when did the Normans settle in Italy?",
     "retraction": "Send it to Bob. Scratch that. Send it to Alice tomorrow.",

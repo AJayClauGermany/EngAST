@@ -154,8 +154,9 @@ class Speech:
                 last, then = group[-1], live[n + 2 * size] if n + 2 * size < len(live) else None
                 if "and" in (unit[0], unit[-1]) and any(w in self.sets["andon"] for w in unit):
                     continue                                # "on and on and on"
-                if comma and n and then is not None and then.pos in ("AUX", "VERB") and (
+                if n and then is not None and then.pos in ("AUX", "VERB") and (
                         live[n - 1].pos in ("VERB", "ADP") and (last.pos in ("NOUN", "PROPN") or unit[-1] in ("it", "you"))
+                        and live[n - 1].lemma not in self.sets["clausal"]
                         or unit[0] == "and" and last.pos in ("NOUN", "PROPN")):
                     continue                                # "if you push it, it will break"
                 if size == 1 and open_class and (gap or group[0].pos == "PROPN"):
@@ -233,7 +234,7 @@ class Speech:
     def _cues(self, toks, live):
         """Runs of editing terms: (start, end, strength, is a retraction)."""
         base, hits = toks[0].i if toks else 0, list(self._phrases(live, "editing_term"))
-        hits = [(a, b, int(s)) for a, b, s in hits if not self._literal_cue(live, a, b)]
+        hits = [(a, b, int(s)) for a, b, s in hits if not self._literal_cue(live, a, b, toks)]
         runs = []
         for a, b, s in hits:
             if runs and runs[-1][1] == a:
@@ -266,7 +267,7 @@ class Speech:
                     (paused or unfinished) and not any(r[0] <= n <= r[1] for r in runs):
                 yield n, n, 0, False
 
-    def _literal_cue(self, live, a, b):
+    def _literal_cue(self, live, a, b, toks):
         words = [t.norm for t in live[a:b]]
         prev, nxt = live[a - 1] if a else None, live[b] if b < len(live) else None
         if len(words) == 2 and words[1] == "that" and words[0] in ("make", "forget"):
@@ -275,6 +276,9 @@ class Speech:
             return True
         if words == ["no"] and nxt is not None and nxt.norm in self.sets["wh"]:
             return False
+        if words == ["no"] and nxt is not None and nxt.pos in ("NOUN", "ADJ") and toks[-1].kind != "punct" and \
+                not any(t.text in {",", ";", ":"} for t in toks):
+            return True                             # "bland food no spices", punctuation stripped
         if words == ["no"] and prev is not None and live[a].i - prev.i > 1 and nxt is not None and \
                 nxt.i - live[a].i == 1 and nxt.pos in ("NOUN", "PROPN", "ADJ", "VERB", "ADV", "NUM"):
             return not (nxt.pos == prev.pos == "PROPN")     # "no desk, no chair, no help"
@@ -429,11 +433,6 @@ class Speech:
             if y.pos == "ADP" and a < n and live[a].pos != "ADP":
                 a = n
             return a, n + 1, "article-without-noun", False
-        # "the pollutants the main pollutants": same noun, better described
-        if x.pos == "NOUN" and n and live[n - 1].norm in art and y.norm in art:
-            again = next((k for k in range(n + 3, min(n + 5, len(live))) if live[k].norm == x.norm), None)
-            if again and all(t.pos in ("ADJ", "NOUN", "VERB", "ADV", "NUM") for t in live[n + 2:again]):
-                return n - 1, n + 1, "described-again", False
         return None
 
     def _unfinished(self, prev, part, pair):

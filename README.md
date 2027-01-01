@@ -100,6 +100,26 @@ contains a deliberate correction, 41% of 3,630 held-out questions come out word 
 as the human version. Many of the others are fine but worded differently, because the
 humans also rephrased.
 
+### Splitting text that has no punctuation
+
+Raw speech recognition output often has no sentence ends. EngAST starts a new sentence
+where the words so far can stand alone and the next ones start a new statement. Scored on
+text whose punctuation was removed first:
+
+| | Splits at real punctuation | Sentence ends found | Both, before this step |
+|---|---|---|---|
+| Phone calls | 74.8% | 34.5% | 44.1% / 15.1% |
+| Spoken genres of GUM | 81.1% | 32.0% | 44.0% / 12.2% |
+| Web text | 77.3% | 22.4% | 40.4% / 12.4% |
+| Meetings, never used for tuning | 74.1% | 31.4% | 42.0% / 6.3% |
+
+It prefers too few splits to wrong ones, so two thirds of sentence ends are still missed.
+Many of those are a lone "yeah" or "okay", or sentences that open with "and". If your
+recogniser can add punctuation, keep it on: subjects score 82% F1 on GUM test with
+punctuation and 77% without.
+
+### Edited prose
+
 On edited prose use `parse(text, speech=False)`. With cleaning left on, it marks
 something in about one web sentence in 70, often a real typo or a real "Well,".
 
@@ -127,6 +147,10 @@ eval/fetch.sh && python3 eval/evaluate.py en_gum-dev
 
 ```bash
 python3 eval/evaluate_speech.py
+```
+
+```bash
+python3 eval/evaluate_splits.py
 ```
 
 After a deliberate behaviour change, run `python3 conformance/generate.py` and review the diff.

@@ -5,6 +5,7 @@ from .lexer import sentences, tokenize
 from .lexicon import Lexicon
 from .parser import Parser
 from .speech import SOFT, Speech
+from .split import Splitter
 from .tree import Node, word_dict
 
 VERSION = "0.1"
@@ -15,7 +16,7 @@ DROP = frozenset({"filled_pause", "cutoff", "repetition", "repair", "editing_ter
 @functools.lru_cache(maxsize=1)
 def _engine():
     lx = Lexicon()
-    return lx, Speech(lx), Parser(lx)
+    return lx, Speech(lx), Splitter(lx), Parser(lx)
 
 
 class Document(Node):
@@ -66,6 +67,8 @@ class Document(Node):
         """Where the tree should not be trusted blindly: (code, start, end, message)."""
         out = []
         for s in self.children:
+            if "split" in s.attrs:
+                out.append(("run-on", s.start, s.end, "no punctuation before this sentence; split by rule"))
             for n in s.walk():
                 if n.type == "Clause" and n.role == "main":
                     if n.attrs["mood"] == "fragment":
@@ -96,12 +99,16 @@ class Document(Node):
         }
 
 
+def _unpunctuated(toks):
+    return not any(t.kind == "punct" and t.text in {".", "!", "?", ",", ";", ":"} for t in toks)
+
+
 def parse(text, speech=True):
     """Parse any English text. Never fails: what is not understood is kept and flagged.
 
     speech=False turns off disfluency marking, for edited prose.
     """
-    lx, sp, ps = _engine()
+    lx, sp, cut, ps = _engine()
     toks = tokenize(text, lx.sets["abbrev"])
     sents, marks = sentences(text, toks), []
     fluent = lambda s: [t for t in s if not (t.mark and t.mark.trivia)]
@@ -114,7 +121,16 @@ def parse(text, speech=True):
             marks += sp.grammatical(s, previous)
             lx.tag(fluent(s))
         previous = s
-    nodes = [ps.sentence(f) for s in sents if (f := fluent(s)) and any(t.kind != "punct" for t in f)]
+    pieces = [piece for s in sents for piece in (cut.split(s) if speech and _unpunctuated(s) else [(s, "")])]
+    nodes = []
+    for s, rule in pieces:
+        f = fluent(s)
+        if any(t.kind != "punct" for t in f):
+            if len(f) < len(s) or rule or len(pieces) > len(sents):
+                lx.tag(f)
+            nodes.append(ps.sentence(f))
+            if rule:
+                nodes[-1].attrs["split"] = rule
     doc = Document(text, toks, nodes, sorted(marks, key=lambda m: m.tokens))
-    doc._sentence_tokens = sents
+    doc._sentence_tokens = [s for s, _ in pieces]
     return doc

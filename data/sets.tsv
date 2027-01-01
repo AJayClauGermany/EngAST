@@ -46,3 +46,19 @@ adjprep	like past on off in above over under outside inside down up through foll
 andon	on over again more up down round around out through
 # words that may follow a contracted verb in a dropped start ("it's just, I ...")
 midverb	just really probably basically actually still also always never not n't very a the
+# -- sentence splitting, for text with no punctuation
+# words that open a new statement by themselves
+opening	yeah yes yep okay ok alright oh uh-huh huh wow thanks hello hi hey bye goodbye gosh gee
+# adverbs that belong to the clause after them ("then I went")
+fronted	no otherwise then now maybe actually sometimes usually basically obviously unfortunately hopefully anyway also first finally plus
+# words that promise a second, main clause when a statement starts with them
+fronting	if when whenever while until unless although though whereas before after once since as what whatever whoever wherever whichever however
+# words no statement ends on, because they lead into the next clause
+leadsin	cause because besides like than especially unless until if when while whether although as every the more less think
+# verbs that need an object, so without one the object came earlier: "the steps they took" (by lemma)
+needsobject	have get make take do want need see like love buy find call use give bring face put say mean own build enjoy prefer hear hate pick choose create carry hold keep send raise cover discuss develop receive offer present describe mention provide
+# adjectives that take a clause ("sure it works")
+clausaladj	sure glad afraid sorry happy surprised amazed
+# nouns and pronouns usually followed by a clause about them ("the way I see it")
+relhead	way time reason thing kind place day one year
+headpron	everything anything nothing something everyone anyone someone everybody anybody somebody all one

@@ -3,7 +3,8 @@
  "clean": "The book that I bought yesterday is on the table.",
  "tree": {
   "type": "Document",
-  "version": "0.1",
+  "format": 1,
+  "offset_unit": "codepoint",
   "span": [
    0,
    49
@@ -15,7 +16,7 @@
      0,
      49
     ],
-    "kind": "declarative",
+    "mood": "declarative",
     "children": [
      {
       "type": "Clause",
@@ -41,27 +42,14 @@
          {
           "type": "Word",
           "role": "determiner",
-          "span": [
-           0,
-           3
-          ],
-          "text": "The",
           "token": 0,
-          "pos": "DET",
-          "lemma": "the"
+          "text": "The"
          },
          {
           "type": "Word",
           "role": "head",
-          "span": [
-           4,
-           8
-          ],
-          "text": "book",
           "token": 1,
-          "pos": "NOUN",
-          "lemma": "book",
-          "form": "sg"
+          "text": "book"
          },
          {
           "type": "Clause",
@@ -76,14 +64,8 @@
            {
             "type": "Word",
             "role": "marker",
-            "span": [
-             9,
-             13
-            ],
-            "text": "that",
             "token": 2,
-            "pos": "SCONJ",
-            "lemma": "that"
+            "text": "that"
            },
            {
             "type": "NounPhrase",
@@ -99,14 +81,8 @@
              {
               "type": "Word",
               "role": "head",
-              "span": [
-               14,
-               15
-              ],
-              "text": "I",
               "token": 3,
-              "pos": "PRON",
-              "lemma": "i"
+              "text": "I"
              }
             ]
            },
@@ -125,15 +101,8 @@
              {
               "type": "Word",
               "role": "head",
-              "span": [
-               16,
-               22
-              ],
-              "text": "bought",
               "token": 4,
-              "pos": "VERB",
-              "lemma": "buy",
-              "form": "past"
+              "text": "bought"
              }
             ]
            },
@@ -151,15 +120,8 @@
              {
               "type": "Word",
               "role": "head",
-              "span": [
-               23,
-               32
-              ],
-              "text": "yesterday",
               "token": 5,
-              "pos": "NOUN",
-              "lemma": "yesterday",
-              "form": "sg"
+              "text": "yesterday"
              }
             ]
            }
@@ -182,15 +144,8 @@
          {
           "type": "Word",
           "role": "head",
-          "span": [
-           33,
-           35
-          ],
-          "text": "is",
           "token": 6,
-          "pos": "AUX",
-          "lemma": "be",
-          "form": "pres"
+          "text": "is"
          }
         ]
        },
@@ -208,14 +163,8 @@
          {
           "type": "Word",
           "role": "preposition",
-          "span": [
-           36,
-           38
-          ],
-          "text": "on",
           "token": 7,
-          "pos": "ADP",
-          "lemma": "on"
+          "text": "on"
          },
          {
           "type": "NounPhrase",
@@ -232,27 +181,14 @@
            {
             "type": "Word",
             "role": "determiner",
-            "span": [
-             39,
-             42
-            ],
-            "text": "the",
             "token": 8,
-            "pos": "DET",
-            "lemma": "the"
+            "text": "the"
            },
            {
             "type": "Word",
             "role": "head",
-            "span": [
-             43,
-             48
-            ],
-            "text": "table",
             "token": 9,
-            "pos": "NOUN",
-            "lemma": "table",
-            "form": "sg"
+            "text": "table"
            }
           ]
          }
@@ -260,12 +196,8 @@
        },
        {
         "type": "Punct",
-        "span": [
-         48,
-         49
-        ],
-        "text": ".",
-        "token": 10
+        "token": 10,
+        "text": "."
        }
       ]
      }
@@ -274,139 +206,121 @@
   ],
   "tokens": [
    {
-    "type": "Word",
+    "text": "The",
     "span": [
      0,
      3
     ],
-    "text": "The",
-    "token": 0,
     "pos": "DET",
     "lemma": "the",
-    "why": "closed"
+    "rule": "closed"
    },
    {
-    "type": "Word",
+    "text": "book",
     "span": [
      4,
      8
     ],
-    "text": "book",
-    "token": 1,
     "pos": "NOUN",
     "lemma": "book",
-    "form": "sg",
-    "why": "her-verb"
+    "number": "singular",
+    "rule": "her-verb"
    },
    {
-    "type": "Word",
+    "text": "that",
     "span": [
      9,
      13
     ],
-    "text": "that",
-    "token": 2,
     "pos": "SCONJ",
     "lemma": "that",
-    "why": "that-comp"
+    "rule": "that-comp"
    },
    {
-    "type": "Word",
+    "text": "I",
     "span": [
      14,
      15
     ],
-    "text": "I",
-    "token": 3,
     "pos": "PRON",
     "lemma": "i",
-    "why": "closed"
+    "rule": "closed"
    },
    {
-    "type": "Word",
+    "text": "bought",
     "span": [
      16,
      22
     ],
-    "text": "bought",
-    "token": 4,
     "pos": "VERB",
     "lemma": "buy",
-    "form": "past",
-    "why": "pron-past"
+    "form": "finite",
+    "tense": "past",
+    "rule": "pron-past"
    },
    {
-    "type": "Word",
+    "text": "yesterday",
     "span": [
      23,
      32
     ],
-    "text": "yesterday",
-    "token": 5,
     "pos": "NOUN",
     "lemma": "yesterday",
-    "form": "sg",
-    "why": "closed"
+    "number": "singular",
+    "rule": "closed"
    },
    {
-    "type": "Word",
+    "text": "is",
     "span": [
      33,
      35
     ],
-    "text": "is",
-    "token": 6,
     "pos": "AUX",
     "lemma": "be",
-    "form": "pres",
-    "why": "closed"
+    "form": "finite",
+    "tense": "present",
+    "rule": "closed"
    },
    {
-    "type": "Word",
+    "text": "on",
     "span": [
      36,
      38
     ],
-    "text": "on",
-    "token": 7,
     "pos": "ADP",
     "lemma": "on",
-    "why": "adp-rest"
+    "rule": "adp-rest"
    },
    {
-    "type": "Word",
+    "text": "the",
     "span": [
      39,
      42
     ],
-    "text": "the",
-    "token": 8,
     "pos": "DET",
     "lemma": "the",
-    "why": "closed"
+    "rule": "closed"
    },
    {
-    "type": "Word",
+    "text": "table",
     "span": [
      43,
      48
     ],
-    "text": "table",
-    "token": 9,
     "pos": "NOUN",
     "lemma": "table",
-    "form": "sg",
-    "why": "her-verb"
+    "number": "singular",
+    "rule": "her-verb"
    },
    {
-    "type": "Punct",
+    "text": ".",
     "span": [
      48,
      49
     ],
-    "text": ".",
-    "token": 10,
-    "why": "punct"
+    "pos": "PUNCT",
+    "lemma": ".",
+    "rule": "punct"
    }
   ],
   "marks": [],

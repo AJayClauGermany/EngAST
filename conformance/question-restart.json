@@ -3,7 +3,8 @@
  "clean": "When did the Normans settle in Italy?",
  "tree": {
   "type": "Document",
-  "version": "0.1",
+  "format": 1,
+  "offset_unit": "codepoint",
   "span": [
    0,
    58
@@ -15,7 +16,7 @@
      21,
      58
     ],
-    "kind": "interrogative",
+    "mood": "interrogative",
     "children": [
      {
       "type": "Clause",
@@ -40,14 +41,9 @@
         "children": [
          {
           "type": "Word",
-          "span": [
-           21,
-           25
-          ],
-          "text": "when",
+          "role": "head",
           "token": 6,
-          "pos": "ADV",
-          "lemma": "when"
+          "text": "when"
          }
         ]
        },
@@ -66,15 +62,8 @@
          {
           "type": "Word",
           "role": "head",
-          "span": [
-           26,
-           29
-          ],
-          "text": "did",
           "token": 7,
-          "pos": "AUX",
-          "lemma": "do",
-          "form": "past"
+          "text": "did"
          }
         ]
        },
@@ -92,26 +81,14 @@
          {
           "type": "Word",
           "role": "determiner",
-          "span": [
-           30,
-           33
-          ],
-          "text": "the",
           "token": 8,
-          "pos": "DET",
-          "lemma": "the"
+          "text": "the"
          },
          {
           "type": "Word",
           "role": "head",
-          "span": [
-           34,
-           41
-          ],
-          "text": "Normans",
           "token": 9,
-          "pos": "PROPN",
-          "lemma": "Normans"
+          "text": "Normans"
          }
         ]
        },
@@ -130,15 +107,8 @@
          {
           "type": "Word",
           "role": "head",
-          "span": [
-           42,
-           48
-          ],
-          "text": "settle",
           "token": 10,
-          "pos": "VERB",
-          "lemma": "settle",
-          "form": "base"
+          "text": "settle"
          }
         ]
        },
@@ -156,14 +126,8 @@
          {
           "type": "Word",
           "role": "preposition",
-          "span": [
-           49,
-           51
-          ],
-          "text": "in",
           "token": 11,
-          "pos": "ADP",
-          "lemma": "in"
+          "text": "in"
          },
          {
           "type": "NounPhrase",
@@ -178,14 +142,8 @@
            {
             "type": "Word",
             "role": "head",
-            "span": [
-             52,
-             57
-            ],
-            "text": "Italy",
             "token": 12,
-            "pos": "PROPN",
-            "lemma": "Italy"
+            "text": "Italy"
            }
           ]
          }
@@ -193,12 +151,8 @@
        },
        {
         "type": "Punct",
-        "span": [
-         57,
-         58
-        ],
-        "text": "?",
-        "token": 13
+        "token": 13,
+        "text": "?"
        }
       ]
      }
@@ -207,169 +161,149 @@
   ],
   "tokens": [
    {
-    "type": "Word",
+    "text": "Where",
     "span": [
      0,
      5
     ],
-    "text": "Where",
-    "token": 0,
     "pos": "ADV",
     "lemma": "where",
-    "why": "closed"
+    "rule": "closed"
    },
    {
-    "type": "Word",
+    "text": "did",
     "span": [
      6,
      9
     ],
-    "text": "did",
-    "token": 1,
     "pos": "VERB",
     "lemma": "do",
-    "form": "past",
-    "why": "do-main"
+    "form": "finite",
+    "tense": "past",
+    "rule": "do-main"
    },
    {
-    "type": "Punct",
+    "text": ",",
     "span": [
      9,
      10
     ],
-    "text": ",",
-    "token": 2,
-    "why": "punct"
+    "pos": "PUNCT",
+    "lemma": ",",
+    "rule": "punct"
    },
    {
-    "type": "Word",
+    "text": "no",
     "span": [
      11,
      13
     ],
-    "text": "no",
-    "token": 3,
     "pos": "DET",
     "lemma": "no",
-    "why": "no-det"
+    "rule": "no-det"
    },
    {
-    "type": "Word",
+    "text": "sorry",
     "span": [
      14,
      19
     ],
-    "text": "sorry",
-    "token": 4,
     "pos": "ADJ",
     "lemma": "sorry",
-    "why": "closed"
+    "rule": "closed"
    },
    {
-    "type": "Punct",
+    "text": ",",
     "span": [
      19,
      20
     ],
-    "text": ",",
-    "token": 5,
-    "why": "punct"
+    "pos": "PUNCT",
+    "lemma": ",",
+    "rule": "punct"
    },
    {
-    "type": "Word",
+    "text": "when",
     "span": [
      21,
      25
     ],
-    "text": "when",
-    "token": 6,
     "pos": "ADV",
     "lemma": "when",
-    "why": "closed"
+    "rule": "closed"
    },
    {
-    "type": "Word",
+    "text": "did",
     "span": [
      26,
      29
     ],
-    "text": "did",
-    "token": 7,
     "pos": "AUX",
     "lemma": "do",
-    "form": "past",
-    "why": "do-aux-np"
+    "form": "finite",
+    "tense": "past",
+    "rule": "do-aux-np"
    },
    {
-    "type": "Word",
+    "text": "the",
     "span": [
      30,
      33
     ],
-    "text": "the",
-    "token": 8,
     "pos": "DET",
     "lemma": "the",
-    "why": "closed"
+    "rule": "closed"
    },
    {
-    "type": "Word",
+    "text": "Normans",
     "span": [
      34,
      41
     ],
-    "text": "Normans",
-    "token": 9,
     "pos": "PROPN",
     "lemma": "Normans",
-    "why": "capital"
+    "rule": "capital"
    },
    {
-    "type": "Word",
+    "text": "settle",
     "span": [
      42,
      48
     ],
-    "text": "settle",
-    "token": 10,
     "pos": "VERB",
     "lemma": "settle",
     "form": "base",
-    "why": "inv-np"
+    "rule": "inv-np"
    },
    {
-    "type": "Word",
+    "text": "in",
     "span": [
      49,
      51
     ],
-    "text": "in",
-    "token": 11,
     "pos": "ADP",
     "lemma": "in",
-    "why": "adp-rest"
+    "rule": "adp-rest"
    },
    {
-    "type": "Word",
+    "text": "Italy",
     "span": [
      52,
      57
     ],
-    "text": "Italy",
-    "token": 12,
     "pos": "PROPN",
     "lemma": "Italy",
-    "why": "capital"
+    "rule": "capital"
    },
    {
-    "type": "Punct",
+    "text": "?",
     "span": [
      57,
      58
     ],
-    "text": "?",
-    "token": 13,
-    "why": "punct"
+    "pos": "PUNCT",
+    "lemma": "?",
+    "rule": "punct"
    }
   ],
   "marks": [
@@ -380,12 +314,12 @@
      1,
      2
     ],
-    "rule": "announced-correction",
-    "certain": true,
-    "repair": [
+    "replaced_by": [
      6,
      7
-    ]
+    ],
+    "certain": true,
+    "rule": "announced-correction"
    },
    {
     "kind": "editing_term",
@@ -394,8 +328,8 @@
      4,
      5
     ],
-    "rule": "editing-term",
-    "certain": true
+    "certain": true,
+    "rule": "editing-term"
    }
   ],
   "issues": []

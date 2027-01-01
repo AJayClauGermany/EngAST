@@ -1,14 +1,15 @@
 """Public entry point: parse(text) -> Document."""
 import functools
+import itertools
 
 from .lexer import sentences, tokenize
 from .lexicon import Lexicon
 from .parser import Parser
 from .speech import SOFT, Speech
 from .split import Splitter
-from .tree import Node, word_dict
+from .tree import Node, details
 
-VERSION = "0.1"
+FORMAT = 1          # of to_dict(); docs/format.md says what may change without raising it
 # what clean() removes by default; hedges carry meaning, so they stay
 DROP = frozenset({"filled_pause", "cutoff", "repetition", "repair", "editing_term", "retraction", "discourse_marker"})
 
@@ -67,35 +68,43 @@ class Document(Node):
         """Where the tree should not be trusted blindly: (code, start, end, message)."""
         out = []
         for s in self.children:
-            if "split" in s.attrs:
-                out.append(("run-on", s.start, s.end, "no punctuation before this sentence; split by rule"))
+            if "split_rule" in s.attrs:
+                out.append(("run_on", s.start, s.end, "no punctuation before this sentence; split by rule"))
             for n in s.walk():
                 if n.type == "Clause" and n.role == "main":
                     if n.attrs["mood"] == "fragment":
                         out.append(("fragment", n.start, n.end, "no predicate found"))
-                    if n.attrs.get("joined_by") == "implicit":
-                        out.append(("run-on", n.start, n.end, "two clauses with nothing joining them"))
+                    if n.attrs.get("run_on"):
+                        out.append(("run_on", n.start, n.end, "two clauses with nothing joining them"))
                 if n.type == "Clause":
                     for a, b in zip(n.children, n.children[1:]):
                         if isinstance(a, Node) and isinstance(b, Node) and a.type == "NounPhrase" and \
                                 a.role in ("object", "complement") and b.type == "PrepPhrase":
                             out.append(("attachment", b.start, b.end,
                                         f'"{b.words()}" may describe the verb or "{a.words()}"; attached to the verb'))
+                if n.role == "loose":
+                    out.append(("loose", n.start, n.end, f'"{n.words()}" fits no rule here'))
                 for t in n.children:
                     if not isinstance(t, Node) and n.roles.get(t.i) == "loose":
                         out.append(("loose", t.start, t.end, f'"{t.text}" fits no rule here'))
                     elif not isinstance(t, Node) and not t.known:
-                        out.append(("guessed-word", t.start, t.end, f'"{t.text}" is not in the dictionary, read as {t.pos}'))
+                        out.append(("guessed_word", t.start, t.end, f'"{t.text}" is not in the dictionary, read as {t.pos}'))
         return sorted(set(out), key=lambda x: (x[1], x[0]))
 
-    def to_dict(self):
+    def to_dict(self, offset_unit="codepoint"):
+        """Plain JSON data, as described in docs/format.md. Offsets count code points, as Python
+        does; ask for "utf16" when the reader is JavaScript or Java, "utf8" for Rust, Go or C."""
+        at = lambda n: n
+        if offset_unit != "codepoint":
+            width = {"utf8": lambda c: len(c.encode("utf-8", "surrogatepass")), "utf16": lambda c: 1 + (ord(c) > 0xFFFF)}[offset_unit]
+            at = list(itertools.accumulate(map(width, self.text), initial=0)).__getitem__
         return {
-            "type": "Document", "version": VERSION, "span": [0, len(self.text)],
-            "children": [s.to_dict() for s in self.children],
-            "tokens": [dict(word_dict(t), why=t.rule) for t in self.all_tokens],
-            "marks": [dict(kind=m.kind, tokens=m.tokens, rule=m.rule, certain=m.certain,
-                           **({"repair": m.repair} if m.repair else {})) for m in self.marks],
-            "issues": [dict(code=c, span=[a, b], message=msg) for c, a, b, msg in self.issues()],
+            "type": "Document", "format": FORMAT, "offset_unit": offset_unit, "span": [0, at(len(self.text))],
+            "children": [s.to_dict(at) for s in self.children],
+            "tokens": [details(t, at) for t in self.all_tokens],
+            "marks": [dict(kind=m.kind, tokens=m.tokens, **({"replaced_by": m.replaced_by} if m.replaced_by else {}),
+                           certain=m.certain, rule=m.rule) for m in self.marks],
+            "issues": [dict(code=c, span=[at(a), at(b)], message=msg) for c, a, b, msg in self.issues()],
         }
 
 
@@ -130,7 +139,7 @@ def parse(text, speech=True):
                 lx.tag(f)
             nodes.append(ps.sentence(f))
             if rule:
-                nodes[-1].attrs["split"] = rule
+                nodes[-1].attrs["split_rule"] = rule
     doc = Document(text, toks, nodes, sorted(marks, key=lambda m: m.tokens))
     doc._sentence_tokens = [s for s, _ in pieces]
     return doc

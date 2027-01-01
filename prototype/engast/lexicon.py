@@ -117,7 +117,7 @@ class Lexicon:
                        if all((r.pos, r.form) != (q.pos, q.form) for q in rs)]
             return rs, "closed"
         scored = [(n, Reading(r.pos, r.lemma, r.form)) for r in self.irregular.get(w, ())
-                  for n in [1 + (self.has(r.lemma, r.pos) or 0)]]
+                  for n in [(self.has(r.lemma, r.pos) or 0) + (-1 if r.lemma == w else 1)]]   # "run": base form first
         irregular_verbs = {r.lemma for _, r in scored if r.pos == "VERB"}
         for pos, n in self.open.get(w, ()):
             form = {"VERB": "base", "NOUN": "sg"}.get(pos, "")

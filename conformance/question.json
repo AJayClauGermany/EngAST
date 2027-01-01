@@ -3,7 +3,8 @@
  "clean": "What will the new customers see when they log in?",
  "tree": {
   "type": "Document",
-  "version": "0.1",
+  "format": 1,
+  "offset_unit": "codepoint",
   "span": [
    0,
    49
@@ -15,7 +16,7 @@
      0,
      49
     ],
-    "kind": "interrogative",
+    "mood": "interrogative",
     "children": [
      {
       "type": "Clause",
@@ -40,14 +41,9 @@
         "children": [
          {
           "type": "Word",
-          "span": [
-           0,
-           4
-          ],
-          "text": "What",
+          "role": "head",
           "token": 0,
-          "pos": "PRON",
-          "lemma": "what"
+          "text": "What"
          }
         ]
        },
@@ -67,15 +63,8 @@
          {
           "type": "Word",
           "role": "head",
-          "span": [
-           5,
-           9
-          ],
-          "text": "will",
           "token": 1,
-          "pos": "AUX",
-          "lemma": "will",
-          "form": "modal"
+          "text": "will"
          }
         ]
        },
@@ -94,39 +83,20 @@
          {
           "type": "Word",
           "role": "determiner",
-          "span": [
-           10,
-           13
-          ],
-          "text": "the",
           "token": 2,
-          "pos": "DET",
-          "lemma": "the"
+          "text": "the"
          },
          {
           "type": "Word",
           "role": "modifier",
-          "span": [
-           14,
-           17
-          ],
-          "text": "new",
           "token": 3,
-          "pos": "ADJ",
-          "lemma": "new"
+          "text": "new"
          },
          {
           "type": "Word",
           "role": "head",
-          "span": [
-           18,
-           27
-          ],
-          "text": "customers",
           "token": 4,
-          "pos": "NOUN",
-          "lemma": "customer",
-          "form": "pl"
+          "text": "customers"
          }
         ]
        },
@@ -146,15 +116,8 @@
          {
           "type": "Word",
           "role": "head",
-          "span": [
-           28,
-           31
-          ],
-          "text": "see",
           "token": 5,
-          "pos": "VERB",
-          "lemma": "see",
-          "form": "base"
+          "text": "see"
          }
         ]
        },
@@ -171,14 +134,8 @@
          {
           "type": "Word",
           "role": "marker",
-          "span": [
-           32,
-           36
-          ],
-          "text": "when",
           "token": 6,
-          "pos": "ADV",
-          "lemma": "when"
+          "text": "when"
          },
          {
           "type": "NounPhrase",
@@ -194,14 +151,8 @@
            {
             "type": "Word",
             "role": "head",
-            "span": [
-             37,
-             41
-            ],
-            "text": "they",
             "token": 7,
-            "pos": "PRON",
-            "lemma": "they"
+            "text": "they"
            }
           ]
          },
@@ -214,34 +165,21 @@
           ],
           "head": "log",
           "head_token": 8,
-          "form": "base",
+          "form": "finite",
           "tense": "present",
           "particle": "in",
           "children": [
            {
             "type": "Word",
             "role": "head",
-            "span": [
-             42,
-             45
-            ],
-            "text": "log",
             "token": 8,
-            "pos": "VERB",
-            "lemma": "log",
-            "form": "base"
+            "text": "log"
            },
            {
             "type": "Word",
             "role": "particle",
-            "span": [
-             46,
-             48
-            ],
-            "text": "in",
             "token": 9,
-            "pos": "ADV",
-            "lemma": "in"
+            "text": "in"
            }
           ]
          }
@@ -249,12 +187,8 @@
        },
        {
         "type": "Punct",
-        "span": [
-         48,
-         49
-        ],
-        "text": "?",
-        "token": 10
+        "token": 10,
+        "text": "?"
        }
       ]
      }
@@ -263,138 +197,118 @@
   ],
   "tokens": [
    {
-    "type": "Word",
+    "text": "What",
     "span": [
      0,
      4
     ],
-    "text": "What",
-    "token": 0,
     "pos": "PRON",
     "lemma": "what",
-    "why": "closed"
+    "rule": "closed"
    },
    {
-    "type": "Word",
+    "text": "will",
     "span": [
      5,
      9
     ],
-    "text": "will",
-    "token": 1,
     "pos": "AUX",
     "lemma": "will",
     "form": "modal",
-    "why": "can-modal"
+    "rule": "can-modal"
    },
    {
-    "type": "Word",
+    "text": "the",
     "span": [
      10,
      13
     ],
-    "text": "the",
-    "token": 2,
     "pos": "DET",
     "lemma": "the",
-    "why": "closed"
+    "rule": "closed"
    },
    {
-    "type": "Word",
+    "text": "new",
     "span": [
      14,
      17
     ],
-    "text": "new",
-    "token": 3,
     "pos": "ADJ",
     "lemma": "new",
-    "why": "adj-before-n"
+    "rule": "adj-before-n"
    },
    {
-    "type": "Word",
+    "text": "customers",
     "span": [
      18,
      27
     ],
-    "text": "customers",
-    "token": 4,
     "pos": "NOUN",
     "lemma": "customer",
-    "form": "pl",
-    "why": "dictionary"
+    "number": "plural",
+    "rule": "dictionary"
    },
    {
-    "type": "Word",
+    "text": "see",
     "span": [
      28,
      31
     ],
-    "text": "see",
-    "token": 5,
     "pos": "VERB",
     "lemma": "see",
     "form": "base",
-    "why": "inv-np"
+    "rule": "inv-np"
    },
    {
-    "type": "Word",
+    "text": "when",
     "span": [
      32,
      36
     ],
-    "text": "when",
-    "token": 6,
     "pos": "ADV",
     "lemma": "when",
-    "why": "closed"
+    "rule": "closed"
    },
    {
-    "type": "Word",
+    "text": "they",
     "span": [
      37,
      41
     ],
-    "text": "they",
-    "token": 7,
     "pos": "PRON",
     "lemma": "they",
-    "why": "closed"
+    "rule": "closed"
    },
    {
-    "type": "Word",
+    "text": "log",
     "span": [
      42,
      45
     ],
-    "text": "log",
-    "token": 8,
     "pos": "VERB",
     "lemma": "log",
     "form": "base",
-    "why": "subj-verb"
+    "rule": "subj-verb"
    },
    {
-    "type": "Word",
+    "text": "in",
     "span": [
      46,
      48
     ],
-    "text": "in",
-    "token": 9,
     "pos": "ADV",
     "lemma": "in",
-    "why": "adv-final"
+    "rule": "adv-final"
    },
    {
-    "type": "Punct",
+    "text": "?",
     "span": [
      48,
      49
     ],
-    "text": "?",
-    "token": 10,
-    "why": "punct"
+    "pos": "PUNCT",
+    "lemma": "?",
+    "rule": "punct"
    }
   ],
   "marks": [],

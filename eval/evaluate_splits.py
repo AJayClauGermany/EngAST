@@ -85,7 +85,7 @@ def strip(words):
 
 def splits(doc):
     """{offset where a sentence starts: rule}"""
-    return {next(s.tokens()).start: s.attrs.get("split", "") for s in doc.children}
+    return {next(s.tokens()).start: s.attrs.get("split_rule", "") for s in doc.children}
 
 
 def score(words):

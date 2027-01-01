@@ -6,7 +6,7 @@ word class and every filler mark names the rule or word list behind it.
 
 ```
 $ echo "If the alarm rings, uh, close the the door." | python3 -m engast tree
-Sentence  kind=imperative
+Sentence  mood=imperative
   Clause [main]  mood=imperative
     Clause [condition]  mood=declarative marker=if
       SCONJ [marker]  "If"
@@ -48,7 +48,7 @@ doc.clean()                          # fluent text, fillers and corrections remo
 doc.clean(drop={"filled_pause"})     # only um and uh
 doc.clean(certain_only=True)         # leave anything the rules were unsure of
 doc.issues()                         # where not to trust the tree
-doc.to_dict()                        # plain JSON
+doc.to_dict()                        # plain JSON; to_dict("utf16") for JavaScript positions
 ```
 
 ## What you can rely on
@@ -108,9 +108,9 @@ text whose punctuation was removed first:
 
 | | Splits at real punctuation | Sentence ends found | Both, before this step |
 |---|---|---|---|
-| Phone calls | 74.8% | 34.5% | 44.1% / 15.1% |
-| Spoken genres of GUM | 81.1% | 32.0% | 44.0% / 12.2% |
-| Web text | 77.3% | 22.4% | 40.4% / 12.4% |
+| Phone calls | 74.8% | 34.7% | 44.1% / 15.1% |
+| Spoken genres of GUM | 80.8% | 31.8% | 44.0% / 12.2% |
+| Web text | 77.1% | 22.4% | 40.4% / 12.4% |
 | Meetings, never used for tuning | 74.1% | 31.4% | 42.0% / 6.3% |
 
 It prefers too few splits to wrong ones, so two thirds of sentence ends are still missed.
@@ -132,7 +132,8 @@ something in about one web sentence in 70, often a real typo or a real "Well,".
 | `prototype/engast/dialects/` | EARS and Gherkin readers, built on the tree |
 | `conformance/` | Input and exact expected output, for checking another implementation |
 | `eval/` | Scoring on treebanks and speech corpora |
-| `docs/design.md` | How it works, the tree format, known limits |
+| `docs/format.md` | The tree format: every type, role and attribute, and what may change |
+| `docs/design.md` | How it works, known limits |
 | `docs/research.md` | What was borrowed from linguistics and other projects, and other use cases |
 
 ## Working on it

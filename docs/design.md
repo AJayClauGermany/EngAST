@@ -25,44 +25,15 @@ noun or name costs little, because its neighbours already say what it is.
 grammar. Fillers and corrected words get the same treatment, so "we uh need the the um report"
 and "we need the report" give the same tree, and the marks still say what was hidden.
 
-**Rules are data.** An engine in another language loads the same files. Today the clause parser
-and speech rules are still code, so a port has to translate those two.
+**Rules are data.** An engine in another language loads the same files. Today the clause
+parser, speech and splitting rules are still code, so a port has to translate those.
 
 ## The tree
 
-Every node has `type`, `role` (its job in the parent), `span` (character offsets) and `children`.
+[format.md](format.md) defines the output: node types, roles, attributes, marks and issues,
+and what may change later. `conformance/format.schema.json` is the same for machines.
 
-| Type | Roles it takes | Attributes |
-|---|---|---|
-| `Sentence` | `content` inside a quote | `kind`: declarative, interrogative, imperative, fragment |
-| `Clause` | `main`, `condition`, `time`, `place`, `reason`, `purpose`, `result`, `concession`, `contrast`, `comparison`, `manner`, `exception`, `complement`, `relative`, `infinitive`, `gerund`, `participle`, `subject` | `mood`, `marker`, `negated`, `joined_by`, `shared_subject`, `inverted` |
-| `NounPhrase` | `subject`, `object`, `indirect-object`, `complement`, `modifier`, `topic`, `expletive`, `apposition`, `conjunct` | `head`, `number`, `definite`, `pronoun`, `coordination`, `question` |
-| `VerbPhrase` | `predicate`, `auxiliary` | `head`, `form`, `tense`, `aspect`, `voice`, `modal`, `negated`, `particle` |
-| `PrepPhrase` | `modifier` | `preposition`, `head` |
-| `AdjPhrase`, `AdvPhrase` | `complement`, `modifier` | `head` |
-| `ParticlePhrase` | `particle` | `head` |
-| `Quote` | as `NounPhrase` | `head`; holds its own `Sentence` |
-| `Word`, `Punct` | `head`, `determiner`, `marker`, `coordinator`, `negation`, `loose` ... | `text`, `token`, `pos`, `lemma`, `form` |
-
-`head_token` and `token` index into the document's `tokens` list, which also holds the marked
-words and, under `why`, the rule or word list that settled each word's class. Word classes are
-the 17 Universal Dependencies tags.
-
-## Marks
-
-| Kind | Example |
-|---|---|
-| `filled_pause` | um, uh |
-| `cutoff` | `th-` the boss |
-| `repetition` | the the |
-| `repair` | words that were replaced; `repair` lists what replaced them |
-| `abandoned` | a start that was dropped for something else: "the, we saw it". Hidden from the grammar, kept by `clean()` because its words may be the only mention |
-| `editing_term` | no wait, I mean |
-| `retraction` | scratch that |
-| `discourse_marker` | , you know, / , like, |
-| `hedge` | sort of, basically. Labelled only: kept in the tree and by `clean()` |
-
-`certain` is false when a mark depends on context that can mislead.
+## Corrections
 
 How corrections are found:
 
@@ -86,8 +57,8 @@ ones that matter show up in `issues()`.
 | "saw the man **with the telescope**" | attaches to the verb, and reports `attachment` |
 | "the roof **of the house**" | `of` always attaches to the noun before it |
 | "A because B **and** C" | C starts a new main clause |
-| two clauses with nothing between them | split, and reports `run-on`. In text with no punctuation they become two sentences, and the second has a `split` attribute naming the rule |
-| word in no list | class guessed from its ending, and reports `guessed-word` |
+| two clauses with nothing between them | split, and reports `run_on`. In text with no punctuation they become two sentences, and the second has a `split_rule` attribute naming the rule |
+| word in no list | class guessed from its ending, and reports `guessed_word` |
 | no main verb | `fragment` |
 
 A sentence with no issues is the nearest thing to "valid EngAST". A tool that wants
@@ -119,8 +90,8 @@ handles lines and keywords, and parses each step as English.
 Proposed: Rust, as one dependency-free core that builds for native, WebAssembly, Python and C.
 The conformance files define "done", and the treebank scores should match.
 
-Settle first, because changing them later breaks users:
+The tree format is settled as version 1. Each language gets positions in its own unit, and the
+Rust core converts from its internal bytes.
 
-1. Node types, roles and attribute names above.
-2. Whether offsets count Unicode code points (now) or bytes/UTF-16 units.
-3. Whether speech rules move into the rule files, so that no grammar lives in code.
+Still open: whether speech, splitting and clause rules move into the rule files, so that no
+grammar lives in code. Until then a port has to translate them.

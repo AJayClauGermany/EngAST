@@ -30,6 +30,16 @@ class Token:
     def lemma(self): return self.readings[0].lemma
     @property
     def form(self): return self.readings[0].form
+    @property
+    def features(self): return FEATURES.get(self.form, {})      # the form, in the words the tree uses
+
+
+FEATURES = {
+    "sg": {"number": "singular"}, "pl": {"number": "plural"},
+    "base": {"form": "base"}, "pres": {"form": "finite", "tense": "present"}, "past": {"form": "finite", "tense": "past"},
+    "part": {"form": "participle"}, "ing": {"form": "gerund"}, "modal": {"form": "modal"},
+    "cmp": {"degree": "comparative"}, "sup": {"degree": "superlative"}, "ord": {"degree": "ordinal"},
+}
 
 
 _TOKEN = re.compile(r"""

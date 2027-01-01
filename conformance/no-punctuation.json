@@ -3,7 +3,8 @@
  "clean": "if it rains we stay home the milk i bought was sour what do you think",
  "tree": {
   "type": "Document",
-  "version": "0.1",
+  "format": 1,
+  "offset_unit": "codepoint",
   "span": [
    0,
    69
@@ -15,7 +16,7 @@
      0,
      24
     ],
-    "kind": "fragment",
+    "mood": "fragment",
     "children": [
      {
       "type": "Clause",
@@ -39,14 +40,8 @@
          {
           "type": "Word",
           "role": "marker",
-          "span": [
-           0,
-           2
-          ],
-          "text": "if",
           "token": 0,
-          "pos": "SCONJ",
-          "lemma": "if"
+          "text": "if"
          },
          {
           "type": "NounPhrase",
@@ -62,14 +57,8 @@
            {
             "type": "Word",
             "role": "head",
-            "span": [
-             3,
-             5
-            ],
-            "text": "it",
             "token": 1,
-            "pos": "PRON",
-            "lemma": "it"
+            "text": "it"
            }
           ]
          },
@@ -88,15 +77,8 @@
            {
             "type": "Word",
             "role": "head",
-            "span": [
-             6,
-             11
-            ],
-            "text": "rains",
             "token": 2,
-            "pos": "VERB",
-            "lemma": "rain",
-            "form": "pres"
+            "text": "rains"
            }
           ]
          },
@@ -123,14 +105,8 @@
              {
               "type": "Word",
               "role": "head",
-              "span": [
-               12,
-               14
-              ],
-              "text": "we",
               "token": 3,
-              "pos": "PRON",
-              "lemma": "we"
+              "text": "we"
              }
             ]
            },
@@ -143,21 +119,14 @@
             ],
             "head": "stay",
             "head_token": 4,
-            "form": "base",
+            "form": "finite",
             "tense": "present",
             "children": [
              {
               "type": "Word",
               "role": "head",
-              "span": [
-               15,
-               19
-              ],
-              "text": "stay",
               "token": 4,
-              "pos": "VERB",
-              "lemma": "stay",
-              "form": "base"
+              "text": "stay"
              }
             ]
            },
@@ -175,15 +144,8 @@
              {
               "type": "Word",
               "role": "head",
-              "span": [
-               20,
-               24
-              ],
-              "text": "home",
               "token": 5,
-              "pos": "NOUN",
-              "lemma": "home",
-              "form": "sg"
+              "text": "home"
              }
             ]
            }
@@ -201,8 +163,8 @@
      25,
      51
     ],
-    "kind": "declarative",
-    "split": "new-subject",
+    "mood": "declarative",
+    "split_rule": "new-subject",
     "children": [
      {
       "type": "Clause",
@@ -228,27 +190,14 @@
          {
           "type": "Word",
           "role": "determiner",
-          "span": [
-           25,
-           28
-          ],
-          "text": "the",
           "token": 6,
-          "pos": "DET",
-          "lemma": "the"
+          "text": "the"
          },
          {
           "type": "Word",
           "role": "head",
-          "span": [
-           29,
-           33
-          ],
-          "text": "milk",
           "token": 7,
-          "pos": "NOUN",
-          "lemma": "milk",
-          "form": "sg"
+          "text": "milk"
          },
          {
           "type": "Clause",
@@ -273,14 +222,8 @@
              {
               "type": "Word",
               "role": "head",
-              "span": [
-               34,
-               35
-              ],
-              "text": "i",
               "token": 8,
-              "pos": "PRON",
-              "lemma": "i"
+              "text": "i"
              }
             ]
            },
@@ -299,15 +242,8 @@
              {
               "type": "Word",
               "role": "head",
-              "span": [
-               36,
-               42
-              ],
-              "text": "bought",
               "token": 9,
-              "pos": "VERB",
-              "lemma": "buy",
-              "form": "past"
+              "text": "bought"
              }
             ]
            }
@@ -330,15 +266,8 @@
          {
           "type": "Word",
           "role": "head",
-          "span": [
-           43,
-           46
-          ],
-          "text": "was",
           "token": 10,
-          "pos": "AUX",
-          "lemma": "be",
-          "form": "past"
+          "text": "was"
          }
         ]
        },
@@ -355,14 +284,8 @@
          {
           "type": "Word",
           "role": "head",
-          "span": [
-           47,
-           51
-          ],
-          "text": "sour",
           "token": 11,
-          "pos": "ADJ",
-          "lemma": "sour"
+          "text": "sour"
          }
         ]
        }
@@ -376,8 +299,8 @@
      52,
      69
     ],
-    "kind": "interrogative",
-    "split": "new-question",
+    "mood": "interrogative",
+    "split_rule": "new-question",
     "children": [
      {
       "type": "Clause",
@@ -402,14 +325,9 @@
         "children": [
          {
           "type": "Word",
-          "span": [
-           52,
-           56
-          ],
-          "text": "what",
+          "role": "head",
           "token": 12,
-          "pos": "PRON",
-          "lemma": "what"
+          "text": "what"
          }
         ]
        },
@@ -428,15 +346,8 @@
          {
           "type": "Word",
           "role": "head",
-          "span": [
-           57,
-           59
-          ],
-          "text": "do",
           "token": 13,
-          "pos": "AUX",
-          "lemma": "do",
-          "form": "base"
+          "text": "do"
          }
         ]
        },
@@ -454,14 +365,8 @@
          {
           "type": "Word",
           "role": "head",
-          "span": [
-           60,
-           63
-          ],
-          "text": "you",
           "token": 14,
-          "pos": "PRON",
-          "lemma": "you"
+          "text": "you"
          }
         ]
        },
@@ -480,15 +385,8 @@
          {
           "type": "Word",
           "role": "head",
-          "span": [
-           64,
-           69
-          ],
-          "text": "think",
           "token": 15,
-          "pos": "VERB",
-          "lemma": "think",
-          "form": "base"
+          "text": "think"
          }
         ]
        }
@@ -499,204 +397,175 @@
   ],
   "tokens": [
    {
-    "type": "Word",
+    "text": "if",
     "span": [
      0,
      2
     ],
-    "text": "if",
-    "token": 0,
     "pos": "SCONJ",
     "lemma": "if",
-    "why": "closed"
+    "rule": "closed"
    },
    {
-    "type": "Word",
+    "text": "it",
     "span": [
      3,
      5
     ],
-    "text": "it",
-    "token": 1,
     "pos": "PRON",
     "lemma": "it",
-    "why": "closed"
+    "rule": "closed"
    },
    {
-    "type": "Word",
+    "text": "rains",
     "span": [
      6,
      11
     ],
-    "text": "rains",
-    "token": 2,
     "pos": "VERB",
     "lemma": "rain",
-    "form": "pres",
-    "why": "subj-verb-you"
+    "form": "finite",
+    "tense": "present",
+    "rule": "subj-verb-you"
    },
    {
-    "type": "Word",
+    "text": "we",
     "span": [
      12,
      14
     ],
-    "text": "we",
-    "token": 3,
     "pos": "PRON",
     "lemma": "we",
-    "why": "closed"
+    "rule": "closed"
    },
    {
-    "type": "Word",
+    "text": "stay",
     "span": [
      15,
      19
     ],
-    "text": "stay",
-    "token": 4,
     "pos": "VERB",
     "lemma": "stay",
     "form": "base",
-    "why": "subj-verb"
+    "rule": "subj-verb"
    },
    {
-    "type": "Word",
+    "text": "home",
     "span": [
      20,
      24
     ],
-    "text": "home",
-    "token": 5,
     "pos": "NOUN",
     "lemma": "home",
-    "form": "sg",
-    "why": "verb-verb"
+    "number": "singular",
+    "rule": "verb-verb"
    },
    {
-    "type": "Word",
+    "text": "the",
     "span": [
      25,
      28
     ],
-    "text": "the",
-    "token": 6,
     "pos": "DET",
     "lemma": "the",
-    "why": "closed"
+    "rule": "closed"
    },
    {
-    "type": "Word",
+    "text": "milk",
     "span": [
      29,
      33
     ],
-    "text": "milk",
-    "token": 7,
     "pos": "NOUN",
     "lemma": "milk",
-    "form": "sg",
-    "why": "her-verb"
+    "number": "singular",
+    "rule": "her-verb"
    },
    {
-    "type": "Word",
+    "text": "i",
     "span": [
      34,
      35
     ],
-    "text": "i",
-    "token": 8,
     "pos": "PRON",
     "lemma": "i",
-    "why": "closed"
+    "rule": "closed"
    },
    {
-    "type": "Word",
+    "text": "bought",
     "span": [
      36,
      42
     ],
-    "text": "bought",
-    "token": 9,
     "pos": "VERB",
     "lemma": "buy",
-    "form": "past",
-    "why": "pron-past"
+    "form": "finite",
+    "tense": "past",
+    "rule": "pron-past"
    },
    {
-    "type": "Word",
+    "text": "was",
     "span": [
      43,
      46
     ],
-    "text": "was",
-    "token": 10,
     "pos": "AUX",
     "lemma": "be",
-    "form": "past",
-    "why": "closed"
+    "form": "finite",
+    "tense": "past",
+    "rule": "closed"
    },
    {
-    "type": "Word",
+    "text": "sour",
     "span": [
      47,
      51
     ],
-    "text": "sour",
-    "token": 11,
     "pos": "ADJ",
     "lemma": "sour",
-    "why": "be-part-adj"
+    "rule": "be-part-adj"
    },
    {
-    "type": "Word",
+    "text": "what",
     "span": [
      52,
      56
     ],
-    "text": "what",
-    "token": 12,
     "pos": "PRON",
     "lemma": "what",
-    "why": "closed"
+    "rule": "closed"
    },
    {
-    "type": "Word",
+    "text": "do",
     "span": [
      57,
      59
     ],
-    "text": "do",
-    "token": 13,
     "pos": "AUX",
     "lemma": "do",
     "form": "base",
-    "why": "do-aux-inv"
+    "rule": "do-aux-inv"
    },
    {
-    "type": "Word",
+    "text": "you",
     "span": [
      60,
      63
     ],
-    "text": "you",
-    "token": 14,
     "pos": "PRON",
     "lemma": "you",
-    "why": "closed"
+    "rule": "closed"
    },
    {
-    "type": "Word",
+    "text": "think",
     "span": [
      64,
      69
     ],
-    "text": "think",
-    "token": 15,
     "pos": "VERB",
     "lemma": "think",
     "form": "base",
-    "why": "do-inv"
+    "rule": "do-inv"
    }
   ],
   "marks": [],
@@ -710,7 +579,7 @@
     "message": "no predicate found"
    },
    {
-    "code": "run-on",
+    "code": "run_on",
     "span": [
      25,
      51
@@ -718,7 +587,7 @@
     "message": "no punctuation before this sentence; split by rule"
    },
    {
-    "code": "run-on",
+    "code": "run_on",
     "span": [
      52,
      69

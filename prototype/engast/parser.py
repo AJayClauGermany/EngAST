@@ -77,10 +77,12 @@ class Parser:
         elif head.form in ("sg", "pl"):
             n.attrs["number"] = {"sg": "singular", "pl": "plural"}[head.form]
         for t, s in zip(n.children, names):
+            if t.pos == "PUNCT":
+                continue
             n.roles[t.i] = "head" if t is head else {
                 "ART": "determiner", "DET": "determiner", "DEM": "determiner", "PREDET": "determiner",
                 "WHDET": "determiner", "PPOSS": "possessor", "POSS": "possessive", "NUM": "quantity",
-                "CC": "coordinator", "COMMA": ""}.get(s, "modifier")
+                "CC": "coordinator"}.get(s, "modifier")
         if n.children[0].norm in self.sets["art"]:
             n.attrs["definite"] = n.children[0].norm == "the"
 
@@ -88,10 +90,13 @@ class Parser:
         head = [t for t in n.children if t.pos == "ADJ"][-1]
         n.attrs.update(head=head.lemma, head_token=head.i)
         n.roles = {t.i: "head" if t is head else "negation" if s == "NEG" else "modifier"
-                   for t, s in zip(n.children, names)}
+                   for t, s in zip(n.children, names) if t.pos != "PUNCT"}
 
     def _advp(self, n, names):
-        n.attrs.update(head=n.children[-1].lemma, head_token=n.children[-1].i)
+        head = n.children[-1]
+        n.attrs.update(head=head.lemma, head_token=head.i)
+        n.roles = {t.i: "head" if t is head else "negation" if t.norm in ("not", "n't") else "modifier"
+                   for t in n.children if t.pos != "PUNCT"}
 
     def _vp(self, n, names):
         verbs = [t for t, s in zip(n.children, names) if s in ("MODAL", "AUX", "VFIN", "VEN", "VING")]
@@ -117,7 +122,7 @@ class Parser:
         if "be" in aux and head.form == "ing":
             aspects.append("progressive")
         if aspects:
-            a["aspect"] = "-".join(aspects)
+            a["aspect"] = "_".join(aspects)
         if "be" in aux and head.form == "part":
             a["voice"] = "passive"
         if "NEG" in names:
@@ -186,7 +191,8 @@ class Parser:
                         if isinstance(p, Node):
                             p.role = "conjunct"
                         else:
-                            node.roles[p.i] = "coordinator" if p.pos == "CCONJ" else ""
+                            if p.pos == "CCONJ":
+                                node.roles[p.i] = "coordinator"
                     node.attrs.update(head=x.head, head_token=x.attrs["head_token"], coordination=cc)
                     out.append(node)
                     k = j
@@ -262,27 +268,34 @@ class Parser:
         while self.p < len(self.items):
             before = self.p
             c = self._clause("main")
-            if joiner is not None:
+            if joiner == "":
+                c.attrs["run_on"] = True
+            elif joiner is not None:
                 c.attrs["joined_by"] = joiner
                 main = next((m for m in reversed(s.children) if isinstance(m, Node)), None)
                 if "predicate" in roles(c) and "subject" not in roles(c) and main is not None and \
                         main.attrs["mood"] != "imperative":
                     c.attrs["mood"] = main.attrs["mood"]
                     c.attrs["shared_subject"] = True
+                    first, verb = main.child("predicate"), c.child("predicate")
+                    if verb.attrs["form"] == "base" and first is not None and not main.child("auxiliary") and \
+                            first.attrs["form"] == "finite" and "modal" not in first.attrs:
+                        verb.attrs.update(form="finite", tense="present")     # "I cook and eat"
             s.children.append(c)
-            joiner = "implicit"
+            joiner = ""
             while self.p < len(self.items) and sym(self.items[self.p]) in ("COMMA", "PUNCT", "CC"):
                 t = self.items[self.p]
                 s.children.append(t)
                 if t.pos == "CCONJ":
                     joiner = t.norm
-                elif joiner == "implicit":
+                    s.roles[t.i] = "coordinator"
+                elif joiner == "":
                     joiner = t.text
                 self.p += 1
             assert self.p > before
         moods = [c.attrs["mood"] for c in s.children if isinstance(c, Node)]
         final = next((t.text for t in reversed(toks) if t.kind == "punct" and t.text[0] in ".!?"), "")
-        s.attrs["kind"] = "interrogative" if "?" in final else \
+        s.attrs["mood"] = "interrogative" if "?" in final else \
             next((m for m in moods if m != "fragment"), "fragment")
         return s
 
@@ -411,6 +424,8 @@ class Parser:
                 if pred is not None and self._coordinates(self.p + 1):
                     break
                 conj = next((k.role for k in reversed(c.children) if isinstance(k, Node)), None)
+                if conj not in ("subject", "object", "complement", "modifier", "apposition", "topic"):
+                    conj = conj and "loose"         # "he left and the dog": nothing there to join
                 self._take(c, "coordinator")
                 continue
 
@@ -569,7 +584,7 @@ class Parser:
                     obj = self._take(c, "complement")
                 elif obj is not None and obj.role == "object" and c.children[-1] is obj and \
                         pred.head in self.sets["ditransitive"]:
-                    obj.role = "indirect-object"
+                    obj.role = "indirect_object"
                     obj = self._take(c, "object")
                 elif obj is not None:
                     self._take(c, "apposition" if isinstance(c.children[-1], Token) else "modifier")
@@ -612,8 +627,14 @@ class Parser:
             for k in c.children:
                 if isinstance(k, Node) and k.role == "object" and k.attrs.get("question"):
                     k.role = "complement"       # "what is the time"
-        if pred is not None and pred.attrs.get("negated"):
-            c.attrs["negated"] = True
+        for v in (pred, aux):
+            if v is not None and v.attrs.pop("negated", False):
+                c.attrs["negated"] = True
+        if pred is not None and pred.attrs["form"] == "base":
+            if subj is not None and c.role != "infinitive":
+                pred.attrs["form"] = "finite"           # "they run": looks like the base form, but is not
+            else:
+                pred.attrs.pop("tense", None)
 
     def _coordinates(self, k):
         """Does a new clause (or a second verb for the same subject) start at item k?"""
@@ -669,7 +690,8 @@ def finite(vp):
 
 
 def loose(tok, type_, role):
-    return Node(type_, role, [tok], {"head": tok.lemma, "head_token": tok.i}, "PRT" if role == "particle" else "", {tok.i: "head"})
+    return Node(type_, role, [tok], {"head": tok.lemma, "head_token": tok.i}, "PRT" if role == "particle" else "",
+                roles={tok.i: "head"})
 
 
 def roles(c):

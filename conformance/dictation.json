@@ -3,7 +3,8 @@
  "clean": "So I think we should send the report to Mary by Friday.",
  "tree": {
   "type": "Document",
-  "version": "0.1",
+  "format": 1,
+  "offset_unit": "codepoint",
   "span": [
    0,
    81
@@ -15,7 +16,7 @@
      0,
      81
     ],
-    "kind": "declarative",
+    "mood": "declarative",
     "children": [
      {
       "type": "Clause",
@@ -38,14 +39,9 @@
         "children": [
          {
           "type": "Word",
-          "span": [
-           0,
-           2
-          ],
-          "text": "So",
+          "role": "head",
           "token": 0,
-          "pos": "ADV",
-          "lemma": "so"
+          "text": "So"
          }
         ]
        },
@@ -63,14 +59,8 @@
          {
           "type": "Word",
           "role": "head",
-          "span": [
-           6,
-           7
-          ],
-          "text": "I",
           "token": 2,
-          "pos": "PRON",
-          "lemma": "i"
+          "text": "I"
          }
         ]
        },
@@ -83,21 +73,14 @@
         ],
         "head": "think",
         "head_token": 3,
-        "form": "base",
+        "form": "finite",
         "tense": "present",
         "children": [
          {
           "type": "Word",
           "role": "head",
-          "span": [
-           8,
-           13
-          ],
-          "text": "think",
           "token": 3,
-          "pos": "VERB",
-          "lemma": "think",
-          "form": "base"
+          "text": "think"
          }
         ]
        },
@@ -124,14 +107,8 @@
            {
             "type": "Word",
             "role": "head",
-            "span": [
-             14,
-             16
-            ],
-            "text": "we",
             "token": 4,
-            "pos": "PRON",
-            "lemma": "we"
+            "text": "we"
            }
           ]
          },
@@ -151,28 +128,14 @@
            {
             "type": "Word",
             "role": "modal",
-            "span": [
-             17,
-             23
-            ],
-            "text": "should",
             "token": 5,
-            "pos": "AUX",
-            "lemma": "should",
-            "form": "modal"
+            "text": "should"
            },
            {
             "type": "Word",
             "role": "head",
-            "span": [
-             29,
-             33
-            ],
-            "text": "send",
             "token": 9,
-            "pos": "VERB",
-            "lemma": "send",
-            "form": "base"
+            "text": "send"
            }
           ]
          },
@@ -191,27 +154,14 @@
            {
             "type": "Word",
             "role": "determiner",
-            "span": [
-             38,
-             41
-            ],
-            "text": "the",
             "token": 11,
-            "pos": "DET",
-            "lemma": "the"
+            "text": "the"
            },
            {
             "type": "Word",
             "role": "head",
-            "span": [
-             42,
-             48
-            ],
-            "text": "report",
             "token": 12,
-            "pos": "NOUN",
-            "lemma": "report",
-            "form": "sg"
+            "text": "report"
            }
           ]
          },
@@ -229,14 +179,8 @@
            {
             "type": "Word",
             "role": "preposition",
-            "span": [
-             49,
-             51
-            ],
-            "text": "to",
             "token": 13,
-            "pos": "ADP",
-            "lemma": "to"
+            "text": "to"
            },
            {
             "type": "NounPhrase",
@@ -251,14 +195,8 @@
              {
               "type": "Word",
               "role": "head",
-              "span": [
-               65,
-               69
-              ],
-              "text": "Mary",
               "token": 18,
-              "pos": "PROPN",
-              "lemma": "Mary"
+              "text": "Mary"
              }
             ]
            }
@@ -278,14 +216,8 @@
            {
             "type": "Word",
             "role": "preposition",
-            "span": [
-             71,
-             73
-            ],
-            "text": "by",
             "token": 20,
-            "pos": "ADP",
-            "lemma": "by"
+            "text": "by"
            },
            {
             "type": "NounPhrase",
@@ -300,14 +232,8 @@
              {
               "type": "Word",
               "role": "head",
-              "span": [
-               74,
-               80
-              ],
-              "text": "Friday",
               "token": 21,
-              "pos": "PROPN",
-              "lemma": "Friday"
+              "text": "Friday"
              }
             ]
            }
@@ -317,12 +243,8 @@
        },
        {
         "type": "Punct",
-        "span": [
-         80,
-         81
-        ],
-        "text": ".",
-        "token": 22
+        "token": 22,
+        "text": "."
        }
       ]
      }
@@ -331,275 +253,239 @@
   ],
   "tokens": [
    {
-    "type": "Word",
+    "text": "So",
     "span": [
      0,
      2
     ],
-    "text": "So",
-    "token": 0,
     "pos": "ADV",
     "lemma": "so",
-    "why": "closed"
+    "rule": "closed"
    },
    {
-    "type": "Word",
+    "text": "um",
     "span": [
      3,
      5
     ],
-    "text": "um",
-    "token": 1,
     "pos": "INTJ",
     "lemma": "um",
-    "why": "closed"
+    "rule": "closed"
    },
    {
-    "type": "Word",
+    "text": "I",
     "span": [
      6,
      7
     ],
-    "text": "I",
-    "token": 2,
     "pos": "PRON",
     "lemma": "i",
-    "why": "closed"
+    "rule": "closed"
    },
    {
-    "type": "Word",
+    "text": "think",
     "span": [
      8,
      13
     ],
-    "text": "think",
-    "token": 3,
     "pos": "VERB",
     "lemma": "think",
     "form": "base",
-    "why": "subj-verb"
+    "rule": "subj-verb"
    },
    {
-    "type": "Word",
+    "text": "we",
     "span": [
      14,
      16
     ],
-    "text": "we",
-    "token": 4,
     "pos": "PRON",
     "lemma": "we",
-    "why": "closed"
+    "rule": "closed"
    },
    {
-    "type": "Word",
+    "text": "should",
     "span": [
      17,
      23
     ],
-    "text": "should",
-    "token": 5,
     "pos": "AUX",
     "lemma": "should",
     "form": "modal",
-    "why": "closed"
+    "rule": "closed"
    },
    {
-    "type": "Punct",
+    "text": ",",
     "span": [
      23,
      24
     ],
-    "text": ",",
-    "token": 6,
-    "why": "punct"
+    "pos": "PUNCT",
+    "lemma": ",",
+    "rule": "punct"
    },
    {
-    "type": "Word",
+    "text": "uh",
     "span": [
      25,
      27
     ],
-    "text": "uh",
-    "token": 7,
     "pos": "INTJ",
     "lemma": "uh",
-    "why": "closed"
+    "rule": "closed"
    },
    {
-    "type": "Punct",
+    "text": ",",
     "span": [
      27,
      28
     ],
-    "text": ",",
-    "token": 8,
-    "why": "punct"
+    "pos": "PUNCT",
+    "lemma": ",",
+    "rule": "punct"
    },
    {
-    "type": "Word",
+    "text": "send",
     "span": [
      29,
      33
     ],
-    "text": "send",
-    "token": 9,
     "pos": "VERB",
     "lemma": "send",
     "form": "base",
-    "why": "dictionary"
+    "rule": "dictionary"
    },
    {
-    "type": "Word",
+    "text": "the",
     "span": [
      34,
      37
     ],
-    "text": "the",
-    "token": 10,
     "pos": "DET",
     "lemma": "the",
-    "why": "closed"
+    "rule": "closed"
    },
    {
-    "type": "Word",
+    "text": "the",
     "span": [
      38,
      41
     ],
-    "text": "the",
-    "token": 11,
     "pos": "DET",
     "lemma": "the",
-    "why": "closed"
+    "rule": "closed"
    },
    {
-    "type": "Word",
+    "text": "report",
     "span": [
      42,
      48
     ],
-    "text": "report",
-    "token": 12,
     "pos": "NOUN",
     "lemma": "report",
-    "form": "sg",
-    "why": "her-verb"
+    "number": "singular",
+    "rule": "her-verb"
    },
    {
-    "type": "Word",
+    "text": "to",
     "span": [
      49,
      51
     ],
-    "text": "to",
-    "token": 13,
     "pos": "ADP",
     "lemma": "to",
-    "why": "to-prep"
+    "rule": "to-prep"
    },
    {
-    "type": "Word",
+    "text": "John",
     "span": [
      52,
      56
     ],
-    "text": "John",
-    "token": 14,
     "pos": "PROPN",
     "lemma": "John",
-    "why": "capital"
+    "rule": "capital"
    },
    {
-    "type": "Punct",
+    "text": ",",
     "span": [
      56,
      57
     ],
-    "text": ",",
-    "token": 15,
-    "why": "punct"
+    "pos": "PUNCT",
+    "lemma": ",",
+    "rule": "punct"
    },
    {
-    "type": "Word",
+    "text": "I",
     "span": [
      58,
      59
     ],
-    "text": "I",
-    "token": 16,
     "pos": "PRON",
     "lemma": "i",
-    "why": "closed"
+    "rule": "closed"
    },
    {
-    "type": "Word",
+    "text": "mean",
     "span": [
      60,
      64
     ],
-    "text": "mean",
-    "token": 17,
     "pos": "VERB",
     "lemma": "mean",
     "form": "base",
-    "why": "subj-verb"
+    "rule": "subj-verb"
    },
    {
-    "type": "Word",
+    "text": "Mary",
     "span": [
      65,
      69
     ],
-    "text": "Mary",
-    "token": 18,
     "pos": "PROPN",
     "lemma": "Mary",
-    "why": "capital"
+    "rule": "capital"
    },
    {
-    "type": "Punct",
+    "text": ",",
     "span": [
      69,
      70
     ],
-    "text": ",",
-    "token": 19,
-    "why": "punct"
+    "pos": "PUNCT",
+    "lemma": ",",
+    "rule": "punct"
    },
    {
-    "type": "Word",
+    "text": "by",
     "span": [
      71,
      73
     ],
-    "text": "by",
-    "token": 20,
     "pos": "ADP",
     "lemma": "by",
-    "why": "adp-rest"
+    "rule": "adp-rest"
    },
    {
-    "type": "Word",
+    "text": "Friday",
     "span": [
      74,
      80
     ],
-    "text": "Friday",
-    "token": 21,
     "pos": "PROPN",
     "lemma": "Friday",
-    "why": "capital"
+    "rule": "capital"
    },
    {
-    "type": "Punct",
+    "text": ".",
     "span": [
      80,
      81
     ],
-    "text": ".",
-    "token": 22,
-    "why": "punct"
+    "pos": "PUNCT",
+    "lemma": ".",
+    "rule": "punct"
    }
   ],
   "marks": [
@@ -608,8 +494,8 @@
     "tokens": [
      1
     ],
-    "rule": "filled-pause",
-    "certain": true
+    "certain": true,
+    "rule": "filled-pause"
    },
    {
     "kind": "filled_pause",
@@ -618,19 +504,19 @@
      7,
      8
     ],
-    "rule": "filled-pause",
-    "certain": true
+    "certain": true,
+    "rule": "filled-pause"
    },
    {
     "kind": "repetition",
     "tokens": [
      10
     ],
-    "rule": "repeat-1",
-    "certain": true,
-    "repair": [
+    "replaced_by": [
      11
-    ]
+    ],
+    "certain": true,
+    "rule": "repeat-1"
    },
    {
     "kind": "repair",
@@ -638,11 +524,11 @@
      14,
      15
     ],
-    "rule": "announced-correction",
-    "certain": false,
-    "repair": [
+    "replaced_by": [
      18
-    ]
+    ],
+    "certain": false,
+    "rule": "announced-correction"
    },
    {
     "kind": "editing_term",
@@ -651,8 +537,8 @@
      17,
      19
     ],
-    "rule": "editing-term",
-    "certain": false
+    "certain": false,
+    "rule": "editing-term"
    }
   ],
   "issues": [

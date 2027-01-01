@@ -17,7 +17,7 @@ class Mark:
     tokens: list        # token indices, including punctuation that only set it off
     rule: str
     certain: bool = True
-    repair: list = field(default_factory=list)      # token indices of what replaced it
+    replaced_by: list = field(default_factory=list)      # token indices of what replaced it
 
     @property
     def trivia(self):

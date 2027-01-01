@@ -1,0 +1,293 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "EngAST document, format 1",
+ "type": "object",
+ "properties": {
+  "type": {"const": "Document"},
+  "format": {"const": 1},
+  "offset_unit": {"enum": ["codepoint", "utf8", "utf16"]},
+  "span": {"$ref": "#/$defs/span"},
+  "children": {"type": "array", "items": {"$ref": "#/$defs/Sentence"}},
+  "tokens": {"type": "array", "items": {"$ref": "#/$defs/token"}},
+  "marks": {"type": "array", "items": {"$ref": "#/$defs/mark"}},
+  "issues": {"type": "array", "items": {"$ref": "#/$defs/issue"}}
+ },
+ "required": ["type", "format", "offset_unit", "span", "children", "tokens", "marks", "issues"],
+ "additionalProperties": false,
+ "$defs": {
+  "span": {"type": "array", "items": {"type": "integer", "minimum": 0}, "minItems": 2, "maxItems": 2},
+  "Sentence": {
+   "type": "object",
+   "properties": {
+    "type": {"const": "Sentence"},
+    "span": {"$ref": "#/$defs/span"},
+    "children": {"type": "array", "items": {"$ref": "#/$defs/child"}},
+    "mood": {"enum": ["declarative", "interrogative", "imperative", "fragment"]},
+    "split_rule": {"type": "string"},
+    "role": {"enum": ["content"]}
+   },
+   "required": ["type", "span", "children", "mood"],
+   "additionalProperties": false
+  },
+  "Clause": {
+   "type": "object",
+   "properties": {
+    "type": {"const": "Clause"},
+    "span": {"$ref": "#/$defs/span"},
+    "children": {"type": "array", "items": {"$ref": "#/$defs/child"}},
+    "mood": {"enum": ["declarative", "interrogative", "imperative", "fragment"]},
+    "role": {
+     "enum": [
+      "main",
+      "condition",
+      "time",
+      "place",
+      "reason",
+      "purpose",
+      "result",
+      "concession",
+      "contrast",
+      "comparison",
+      "manner",
+      "exception",
+      "complement",
+      "relative",
+      "infinitive",
+      "gerund",
+      "participle",
+      "subject"
+     ]
+    },
+    "marker": {"type": "string"},
+    "negated": {"const": true},
+    "inverted": {"const": true},
+    "joined_by": {"type": "string"},
+    "run_on": {"const": true},
+    "shared_subject": {"const": true},
+    "form": {"enum": ["infinitive", "gerund"]}
+   },
+   "required": ["type", "span", "children", "mood", "role"],
+   "additionalProperties": false
+  },
+  "NounPhrase": {
+   "type": "object",
+   "properties": {
+    "type": {"const": "NounPhrase"},
+    "span": {"$ref": "#/$defs/span"},
+    "children": {"type": "array", "items": {"$ref": "#/$defs/child"}},
+    "head": {"type": "string"},
+    "head_token": {"type": "integer", "minimum": 0},
+    "role": {
+     "enum": ["subject", "object", "indirect_object", "complement", "modifier", "topic", "expletive", "apposition", "conjunct", "loose"]
+    },
+    "number": {"enum": ["singular", "plural"]},
+    "definite": {"type": "boolean"},
+    "pronoun": {"const": true},
+    "question": {"const": true},
+    "coordination": {"type": "string"}
+   },
+   "required": ["type", "span", "children", "head", "head_token", "role"],
+   "additionalProperties": false
+  },
+  "VerbPhrase": {
+   "type": "object",
+   "properties": {
+    "type": {"const": "VerbPhrase"},
+    "span": {"$ref": "#/$defs/span"},
+    "children": {"type": "array", "items": {"$ref": "#/$defs/child"}},
+    "head": {"type": "string"},
+    "head_token": {"type": "integer", "minimum": 0},
+    "form": {"enum": ["finite", "base", "infinitive", "gerund", "participle"]},
+    "role": {"enum": ["predicate", "auxiliary"]},
+    "tense": {"enum": ["present", "past", "future"]},
+    "aspect": {"enum": ["perfect", "progressive", "perfect_progressive"]},
+    "voice": {"enum": ["passive"]},
+    "modal": {"type": "string"},
+    "particle": {"type": "string"}
+   },
+   "required": ["type", "span", "children", "head", "head_token", "form", "role"],
+   "additionalProperties": false
+  },
+  "PrepPhrase": {
+   "type": "object",
+   "properties": {
+    "type": {"const": "PrepPhrase"},
+    "span": {"$ref": "#/$defs/span"},
+    "children": {"type": "array", "items": {"$ref": "#/$defs/child"}},
+    "preposition": {"type": "string"},
+    "head": {"type": "string"},
+    "head_token": {"type": "integer", "minimum": 0},
+    "role": {"enum": ["modifier", "loose"]}
+   },
+   "required": ["type", "span", "children", "preposition", "head", "head_token", "role"],
+   "additionalProperties": false
+  },
+  "AdjPhrase": {
+   "type": "object",
+   "properties": {
+    "type": {"const": "AdjPhrase"},
+    "span": {"$ref": "#/$defs/span"},
+    "children": {"type": "array", "items": {"$ref": "#/$defs/child"}},
+    "head": {"type": "string"},
+    "head_token": {"type": "integer", "minimum": 0},
+    "role": {"enum": ["complement", "loose"]}
+   },
+   "required": ["type", "span", "children", "head", "head_token", "role"],
+   "additionalProperties": false
+  },
+  "AdvPhrase": {
+   "type": "object",
+   "properties": {
+    "type": {"const": "AdvPhrase"},
+    "span": {"$ref": "#/$defs/span"},
+    "children": {"type": "array", "items": {"$ref": "#/$defs/child"}},
+    "head": {"type": "string"},
+    "head_token": {"type": "integer", "minimum": 0},
+    "role": {"enum": ["modifier", "loose"]},
+    "question": {"const": true}
+   },
+   "required": ["type", "span", "children", "head", "head_token", "role"],
+   "additionalProperties": false
+  },
+  "ParticlePhrase": {
+   "type": "object",
+   "properties": {
+    "type": {"const": "ParticlePhrase"},
+    "span": {"$ref": "#/$defs/span"},
+    "children": {"type": "array", "items": {"$ref": "#/$defs/child"}},
+    "head": {"type": "string"},
+    "head_token": {"type": "integer", "minimum": 0},
+    "role": {"enum": ["particle"]}
+   },
+   "required": ["type", "span", "children", "head", "head_token", "role"],
+   "additionalProperties": false
+  },
+  "Quote": {
+   "type": "object",
+   "properties": {
+    "type": {"const": "Quote"},
+    "span": {"$ref": "#/$defs/span"},
+    "children": {"type": "array", "items": {"$ref": "#/$defs/child"}},
+    "head": {"type": "string"},
+    "head_token": {"type": "integer", "minimum": 0},
+    "role": {
+     "enum": ["subject", "object", "indirect_object", "complement", "modifier", "topic", "expletive", "apposition", "conjunct", "loose"]
+    }
+   },
+   "required": ["type", "span", "children", "head", "head_token", "role"],
+   "additionalProperties": false
+  },
+  "Word": {
+   "type": "object",
+   "properties": {
+    "type": {"const": "Word"},
+    "role": {
+     "enum": [
+      "head",
+      "determiner",
+      "quantity",
+      "possessor",
+      "possessive",
+      "modifier",
+      "preposition",
+      "coordinator",
+      "marker",
+      "auxiliary",
+      "modal",
+      "infinitive",
+      "negation",
+      "particle",
+      "stranded",
+      "interjection",
+      "loose"
+     ]
+    },
+    "token": {"type": "integer", "minimum": 0},
+    "text": {"type": "string"}
+   },
+   "required": ["type", "role", "token", "text"],
+   "additionalProperties": false
+  },
+  "Punct": {
+   "type": "object",
+   "properties": {"type": {"const": "Punct"}, "token": {"type": "integer", "minimum": 0}, "text": {"type": "string"}},
+   "required": ["type", "token", "text"],
+   "additionalProperties": false
+  },
+  "child": {
+   "oneOf": [
+    {"$ref": "#/$defs/Sentence"},
+    {"$ref": "#/$defs/Clause"},
+    {"$ref": "#/$defs/NounPhrase"},
+    {"$ref": "#/$defs/VerbPhrase"},
+    {"$ref": "#/$defs/PrepPhrase"},
+    {"$ref": "#/$defs/AdjPhrase"},
+    {"$ref": "#/$defs/AdvPhrase"},
+    {"$ref": "#/$defs/ParticlePhrase"},
+    {"$ref": "#/$defs/Quote"},
+    {"$ref": "#/$defs/Word"},
+    {"$ref": "#/$defs/Punct"}
+   ]
+  },
+  "token": {
+   "type": "object",
+   "properties": {
+    "text": {"type": "string"},
+    "span": {"$ref": "#/$defs/span"},
+    "pos": {
+     "enum": [
+      "ADJ",
+      "ADP",
+      "ADV",
+      "AUX",
+      "CCONJ",
+      "DET",
+      "INTJ",
+      "NOUN",
+      "NUM",
+      "PART",
+      "PRON",
+      "PROPN",
+      "PUNCT",
+      "SCONJ",
+      "SYM",
+      "VERB",
+      "X"
+     ]
+    },
+    "lemma": {"type": "string"},
+    "rule": {"type": "string"},
+    "number": {"enum": ["singular", "plural"]},
+    "form": {"enum": ["base", "finite", "participle", "gerund", "modal"]},
+    "tense": {"enum": ["present", "past"]},
+    "degree": {"enum": ["comparative", "superlative", "ordinal"]}
+   },
+   "required": ["text", "span", "pos", "lemma", "rule"],
+   "additionalProperties": false
+  },
+  "mark": {
+   "type": "object",
+   "properties": {
+    "kind": {
+     "enum": ["filled_pause", "cutoff", "repetition", "repair", "abandoned", "editing_term", "retraction", "discourse_marker", "hedge"]
+    },
+    "tokens": {"type": "array", "items": {"type": "integer", "minimum": 0}, "minItems": 1},
+    "certain": {"type": "boolean"},
+    "rule": {"type": "string"},
+    "replaced_by": {"type": "array", "items": {"type": "integer", "minimum": 0}, "minItems": 1}
+   },
+   "required": ["kind", "tokens", "certain", "rule"],
+   "additionalProperties": false
+  },
+  "issue": {
+   "type": "object",
+   "properties": {
+    "code": {"enum": ["fragment", "run_on", "attachment", "loose", "guessed_word"]},
+    "span": {"$ref": "#/$defs/span"},
+    "message": {"type": "string"}
+   },
+   "required": ["code", "span", "message"],
+   "additionalProperties": false
+  }
+ }
+}

@@ -3,7 +3,8 @@
  "clean": "Send it to Alice tomorrow.",
  "tree": {
   "type": "Document",
-  "version": "0.1",
+  "format": 1,
+  "offset_unit": "codepoint",
   "span": [
    0,
    56
@@ -15,7 +16,7 @@
      30,
      56
     ],
-    "kind": "imperative",
+    "mood": "imperative",
     "children": [
      {
       "type": "Clause",
@@ -40,15 +41,8 @@
          {
           "type": "Word",
           "role": "head",
-          "span": [
-           30,
-           34
-          ],
-          "text": "Send",
           "token": 8,
-          "pos": "VERB",
-          "lemma": "send",
-          "form": "base"
+          "text": "Send"
          }
         ]
        },
@@ -66,14 +60,8 @@
          {
           "type": "Word",
           "role": "head",
-          "span": [
-           35,
-           37
-          ],
-          "text": "it",
           "token": 9,
-          "pos": "PRON",
-          "lemma": "it"
+          "text": "it"
          }
         ]
        },
@@ -91,14 +79,8 @@
          {
           "type": "Word",
           "role": "preposition",
-          "span": [
-           38,
-           40
-          ],
-          "text": "to",
           "token": 10,
-          "pos": "ADP",
-          "lemma": "to"
+          "text": "to"
          },
          {
           "type": "NounPhrase",
@@ -113,14 +95,8 @@
            {
             "type": "Word",
             "role": "head",
-            "span": [
-             41,
-             46
-            ],
-            "text": "Alice",
             "token": 11,
-            "pos": "PROPN",
-            "lemma": "Alice"
+            "text": "Alice"
            }
           ]
          }
@@ -140,26 +116,15 @@
          {
           "type": "Word",
           "role": "head",
-          "span": [
-           47,
-           55
-          ],
-          "text": "tomorrow",
           "token": 12,
-          "pos": "NOUN",
-          "lemma": "tomorrow",
-          "form": "sg"
+          "text": "tomorrow"
          }
         ]
        },
        {
         "type": "Punct",
-        "span": [
-         55,
-         56
-        ],
-        "text": ".",
-        "token": 13
+        "token": 13,
+        "text": "."
        }
       ]
      }
@@ -168,170 +133,148 @@
   ],
   "tokens": [
    {
-    "type": "Word",
+    "text": "Send",
     "span": [
      0,
      4
     ],
-    "text": "Send",
-    "token": 0,
     "pos": "VERB",
     "lemma": "send",
     "form": "base",
-    "why": "dictionary"
+    "rule": "dictionary"
    },
    {
-    "type": "Word",
+    "text": "it",
     "span": [
      5,
      7
     ],
-    "text": "it",
-    "token": 1,
     "pos": "PRON",
     "lemma": "it",
-    "why": "closed"
+    "rule": "closed"
    },
    {
-    "type": "Word",
+    "text": "to",
     "span": [
      8,
      10
     ],
-    "text": "to",
-    "token": 2,
     "pos": "ADP",
     "lemma": "to",
-    "why": "to-prep"
+    "rule": "to-prep"
    },
    {
-    "type": "Word",
+    "text": "Bob",
     "span": [
      11,
      14
     ],
-    "text": "Bob",
-    "token": 3,
     "pos": "PROPN",
     "lemma": "Bob",
-    "why": "capital"
+    "rule": "capital"
    },
    {
-    "type": "Punct",
+    "text": ".",
     "span": [
      14,
      15
     ],
-    "text": ".",
-    "token": 4,
-    "why": "punct"
+    "pos": "PUNCT",
+    "lemma": ".",
+    "rule": "punct"
    },
    {
-    "type": "Word",
+    "text": "Scratch",
     "span": [
      16,
      23
     ],
-    "text": "Scratch",
-    "token": 5,
     "pos": "VERB",
     "lemma": "scratch",
     "form": "base",
-    "why": "imp-start"
+    "rule": "imp-start"
    },
    {
-    "type": "Word",
+    "text": "that",
     "span": [
      24,
      28
     ],
-    "text": "that",
-    "token": 6,
     "pos": "PRON",
     "lemma": "that",
-    "why": "that-pron"
+    "rule": "that-pron"
    },
    {
-    "type": "Punct",
+    "text": ".",
     "span": [
      28,
      29
     ],
-    "text": ".",
-    "token": 7,
-    "why": "punct"
+    "pos": "PUNCT",
+    "lemma": ".",
+    "rule": "punct"
    },
    {
-    "type": "Word",
+    "text": "Send",
     "span": [
      30,
      34
     ],
-    "text": "Send",
-    "token": 8,
     "pos": "VERB",
     "lemma": "send",
     "form": "base",
-    "why": "dictionary"
+    "rule": "dictionary"
    },
    {
-    "type": "Word",
+    "text": "it",
     "span": [
      35,
      37
     ],
-    "text": "it",
-    "token": 9,
     "pos": "PRON",
     "lemma": "it",
-    "why": "closed"
+    "rule": "closed"
    },
    {
-    "type": "Word",
+    "text": "to",
     "span": [
      38,
      40
     ],
-    "text": "to",
-    "token": 10,
     "pos": "ADP",
     "lemma": "to",
-    "why": "to-prep"
+    "rule": "to-prep"
    },
    {
-    "type": "Word",
+    "text": "Alice",
     "span": [
      41,
      46
     ],
-    "text": "Alice",
-    "token": 11,
     "pos": "PROPN",
     "lemma": "Alice",
-    "why": "capital"
+    "rule": "capital"
    },
    {
-    "type": "Word",
+    "text": "tomorrow",
     "span": [
      47,
      55
     ],
-    "text": "tomorrow",
-    "token": 12,
     "pos": "NOUN",
     "lemma": "tomorrow",
-    "form": "sg",
-    "why": "closed"
+    "number": "singular",
+    "rule": "closed"
    },
    {
-    "type": "Punct",
+    "text": ".",
     "span": [
      55,
      56
     ],
-    "text": ".",
-    "token": 13,
-    "why": "punct"
+    "pos": "PUNCT",
+    "lemma": ".",
+    "rule": "punct"
    }
   ],
   "marks": [
@@ -344,8 +287,8 @@
      3,
      4
     ],
-    "rule": "retracted",
-    "certain": true
+    "certain": true,
+    "rule": "retracted"
    },
    {
     "kind": "retraction",
@@ -354,8 +297,8 @@
      6,
      7
     ],
-    "rule": "retraction",
-    "certain": true
+    "certain": true,
+    "rule": "retraction"
    }
   ],
   "issues": [

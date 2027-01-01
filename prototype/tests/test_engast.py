@@ -22,7 +22,7 @@ def part(clause, role):
 class Tree(unittest.TestCase):
     def check(self, text, **want):
         c = main(text)
-        got = {k: c.attrs.get(k) if k in ("mood", "negated") else part(c, k.replace("_", "-")) for k in want}
+        got = {k: c.attrs.get(k) if k in ("mood", "negated") else part(c, k) for k in want}
         self.assertEqual(got, want, text)
 
     def test_basic_clause(self):
@@ -36,11 +36,12 @@ class Tree(unittest.TestCase):
 
     def test_two_objects(self):
         c = main("She gave the boy a book.")
-        self.assertEqual((part(c, "indirect-object"), part(c, "object")), ("the boy", "a book"))
+        self.assertEqual((part(c, "indirect_object"), part(c, "object")), ("the boy", "a book"))
 
     def test_verb_attributes(self):
-        v = main("The files have not been deleted.").child("predicate")
-        self.assertEqual((v.head, v.attrs["voice"], v.attrs["aspect"], v.attrs["negated"]),
+        c = main("The files have not been deleted.")
+        v = c.child("predicate")
+        self.assertEqual((v.head, v.attrs["voice"], v.attrs["aspect"], c.attrs["negated"]),
                          ("delete", "passive", "perfect", True))
 
     def test_subordinate_roles(self):
@@ -63,7 +64,7 @@ class Tree(unittest.TestCase):
     def test_run_on_is_split_and_flagged(self):
         doc = parse("i went to the store i bought some milk")
         self.assertEqual([c.child("predicate").head for c in doc.find("Clause", "main")], ["go", "buy"])
-        self.assertIn("run-on", [i[0] for i in doc.issues()])
+        self.assertIn("run_on", [i[0] for i in doc.issues()])
 
     def test_coordination(self):
         self.assertEqual(main("I saw John and Mary.").child("object").attrs["coordination"], "and")
@@ -177,6 +178,69 @@ class Dialects(unittest.TestCase):
         self.assertEqual(f[1].steps[2].table, [["title"]])
 
 
+SCHEMA = json.loads((CONFORMANCE / "format.schema.json").read_text(encoding="utf-8"))
+
+
+def misfit(x, rule, where="document"):
+    """First place x breaks the schema, or None. Covers the keywords our schema uses."""
+    if "$ref" in rule:
+        rule = SCHEMA["$defs"][rule["$ref"].rsplit("/", 1)[1]]
+    if "oneOf" in rule:
+        kind = next((o for o in rule["oneOf"] if o["$ref"].endswith("/" + x["type"])), None)
+        return misfit(x, kind, where) if kind else f"{where}: unknown type {x['type']}"
+    if "const" in rule and (x != rule["const"] or type(x) is not type(rule["const"])) or "enum" in rule and x not in rule["enum"]:
+        return f"{where}: {x!r}"
+    kinds = {"object": dict, "array": list, "string": str, "integer": int, "boolean": bool}
+    if "type" in rule and type(x) is not kinds[rule["type"]] or x.__class__ is int and x < rule.get("minimum", 0):
+        return f"{where}: {x!r} is not {rule['type']}"
+    if isinstance(x, dict):
+        odd = set(x) ^ set(rule["properties"]) - (set(rule["properties"]) - set(rule["required"]) - set(x))
+        if odd:
+            return f"{where}: missing or unknown {sorted(odd)}"
+        return next((m for k, v in x.items() if (m := misfit(v, rule["properties"][k], f"{where}.{k}"))), None)
+    if isinstance(x, list):
+        if not rule.get("minItems", 0) <= len(x) <= rule.get("maxItems", len(x)):
+            return f"{where}: {len(x)} items"
+        return next((m for n, v in enumerate(x) if (m := misfit(v, rule["items"], f"{where}[{n}]"))), None)
+
+
+class Format(unittest.TestCase):
+    def test_schema_check_catches_mistakes(self):
+        good = parse("Um, close the door.").to_dict()
+        self.assertIsNone(misfit(good, SCHEMA))
+        for path, value in ((("children", 0, "mood"), "angry"), (("tokens", 0, "span"), [0]), (("marks", 0, "extra"), 1),
+                            (("children", 0, "children", 0, "role"), "boss"), (("format",), "1")):
+            bad = json.loads(json.dumps(good))
+            at = bad
+            for k in path[:-1]:
+                at = at[k]
+            at[path[-1]] = value
+            self.assertIsNotNone(misfit(bad, SCHEMA), path)
+
+    def test_offsets_slice_in_every_unit(self):
+        text = "😀 Café owner called, um, Zoë."
+        for unit, code, width in (("codepoint", "utf-32-le", 4), ("utf8", "utf-8", 1), ("utf16", "utf-16-le", 2)):
+            d, raw = parse(text).to_dict(unit), text.encode(code)
+            self.assertEqual(d["offset_unit"], unit)
+            self.assertEqual(d["span"][1] * width, len(raw))
+            for t in d["tokens"]:
+                a, b = t["span"]
+                self.assertEqual(raw[a * width:b * width].decode(code), t["text"], unit)
+
+    def test_forms(self):
+        form = lambda text: main(text).child("predicate").attrs
+        self.assertEqual((form("They run.")["form"], form("They run.")["tense"]), ("finite", "present"))
+        self.assertEqual(form("Close the door."), {"head": "close", "head_token": 0, "form": "base"})
+
+    def test_every_word_has_a_role(self):
+        def leaves(n):
+            for c in n["children"]:
+                yield from leaves(c) if "children" in c else [c]
+        for text in ("He came, but she left up there.", "Well not only that, which one?", "Good, cheap and fast; or not."):
+            for w in leaves(parse(text).to_dict()):
+                self.assertEqual("role" in w, w["type"] == "Word", (text, w))
+
+
 class Guarantees(unittest.TestCase):
     """What a caller may rely on for any input at all."""
 
@@ -196,7 +260,7 @@ class Guarantees(unittest.TestCase):
         self.assertEqual(words - set(seen), set(), text)
         # source order
         self.assertEqual(seen, sorted(seen), text)
-        json.dumps(doc.to_dict())
+        self.assertIsNone(misfit(doc.to_dict(), SCHEMA), text)
         doc.clean()
         return doc
 
@@ -223,7 +287,7 @@ class Conformance(unittest.TestCase):
     """The files any other implementation has to reproduce byte for byte."""
 
     def test_all(self):
-        files = sorted(CONFORMANCE.glob("*.json"))
+        files = sorted(set(CONFORMANCE.glob("*.json")) - {CONFORMANCE / "format.schema.json"})
         self.assertTrue(files)
         for f in files:
             want = json.loads(f.read_text(encoding="utf-8"))

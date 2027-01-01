@@ -55,24 +55,25 @@ class Node:
             prev = t
         return out
 
-    def to_dict(self):
+    def to_dict(self, at=lambda n: n):
+        """Plain JSON data. at converts an offset to the wanted unit."""
         d = {"type": self.type}
         if self.role:
             d["role"] = self.role
-        d["span"] = [self.start, self.end]
+        d["span"] = [at(self.start), at(self.end)]
         d.update(self.attrs)
-        d["children"] = [c.to_dict() if isinstance(c, Node) else word_dict(c, self.roles.get(c.i, ""))
-                         for c in self.children]
+        d["children"] = [c.to_dict(at) if isinstance(c, Node) else leaf(c, self.roles.get(c.i)) for c in self.children]
         return d
 
 
-def word_dict(t, role=""):
+def leaf(t, role):
+    """A word in the tree. Its details are in the document's tokens, under its number."""
     d = {"type": "Punct" if t.pos == "PUNCT" else "Word"}
     if role:
         d["role"] = role
-    d.update(span=[t.start, t.end], text=t.text, token=t.i)
-    if t.pos != "PUNCT":
-        d.update(pos=t.pos, lemma=t.lemma)
-        if t.form:
-            d["form"] = t.form
+    d.update(token=t.i, text=t.text)
     return d
+
+
+def details(t, at):
+    return {"text": t.text, "span": [at(t.start), at(t.end)], "pos": t.pos, "lemma": t.lemma, **t.features, "rule": t.rule}

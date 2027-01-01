@@ -185,7 +185,7 @@ adj-after-be:  SELECT ADJ IF (0? ADJ) (0 NOUN|VERB.base|VERB.past|ADV) (0 !"sign
 adv-after-adj: SELECT ADJ IF (0? ADJ) (0 ADV) (1 NOUN) (-1 !VERB)
 
 # --- past tense or participle?
-part-named:    SELECT VERB.part IF (0 "called"|"named"|"titled"|"entitled"|"labeled"|"labelled") (-1 NOUN) (1 PROPN|NOUN|ADJ|"\"") (-2* VERB BARRIER PUNCT|SCONJ|CCONJ|PRON)
+part-named:    SELECT VERB.part IF (0 "called"|"named"|"titled"|"entitled"|"labeled"|"labelled") (-1 NOUN) (1 PROPN|NOUN|ADJ) (-2* VERB BARRIER PUNCT|SCONJ|CCONJ|PRON)
 # "the files created yesterday are gone": the real verb is still to come
 part-reduced:  SELECT VERB.part IF (0? VERB.past) (0? VERB.part) (-1 NOUN) (1* AUX.pres|AUX.past|AUX.modal|VERB.pres BARRIER PUNCT|CCONJ|SCONJ|PRON|VERB) (-2* BOS|PUNCT|SCONJ BARRIER VERB|AUX)
 noun-past:     SELECT VERB.past IF (0? VERB.past) (0? VERB.part) (-1 NOUN|PROPN|PRON|ADV) (-2 !AUX)

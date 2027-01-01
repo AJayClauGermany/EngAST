@@ -28,6 +28,9 @@ class Node:
     @property
     def head(self): return self.attrs.get("head")
 
+    def depth(self):
+        return 1 + max((c.depth() for c in self.children if isinstance(c, Node)), default=0)
+
     def walk(self):
         yield self
         for c in self.children:

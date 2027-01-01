@@ -49,7 +49,7 @@ counted, because languages index strings differently:
 | `utf8` | Rust, Go, C |
 
 A library returns its own language's unit. JSON can be asked for in any of them
-(`to_dict("utf16")`). The conformance files use `codepoint`. A node's span runs from its first
+(`to_dict("utf16")` in Python, `to_json(OffsetUnit::Utf16)` in Rust). The conformance files use `codepoint`. A node's span runs from its first
 word to its last, so it can include hidden words in between.
 
 ## Nodes
@@ -89,6 +89,9 @@ Every node has `type`, `span` and `children`, and all but a top-level `Sentence`
 Roles that need a word of explanation: `topic` is a noun phrase with no verb to belong to,
 `expletive` is the empty "there" or "it" of "there is a door", `apposition` renames the phrase
 before it, and `loose` means no rule had a place for it.
+
+Trees are at most 30 nodes deep (real text stays under 20), so the JSON has fewer than 64 levels,
+where some readers stop. Deeper sentences are cut, with the `split_rule` "too-long".
 
 ## Leaves
 

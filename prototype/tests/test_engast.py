@@ -269,7 +269,8 @@ class Guarantees(unittest.TestCase):
     def test_odd_input(self):
         for text in ("", " ", "\n\n", ".", "...", "?!", "um", "um uh", '"', '""', "'", "a", "- - -", "the the the",
                      "to to to to", "and and", "😀 ok", "naïve café", "1. Open it\n2. Close it", "I mean", "scratch that",
-                     "if if if", "who who", "x" * 500, "C:\\temp\\a.txt", "a@b.co http://x.y/z?q=1.", "\t\u00a0hi"):
+                     "if if if", "who who", "x" * 500, "C:\\temp\\a.txt", "a@b.co http://x.y/z?q=1.", "\t\u00a0hi",
+                     "cannot? yesterday can users' we've actually", "\u0130.w"):
             self.verify(text)
 
     def test_word_salad(self):
@@ -287,6 +288,7 @@ class Guarantees(unittest.TestCase):
             began = time.process_time()
             self.verify(text)
             self.assertLess(time.process_time() - began, 15, text[:40])
+            self.assertLessEqual(parse(text).depth(), 31, text[:40])      # the document, and 30 below it
 
     def test_deterministic(self):
         text = "If the door is, um, open then close it, I mean lock it, before you go to the to the car."

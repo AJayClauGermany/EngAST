@@ -10,6 +10,8 @@ from .split import Splitter
 from .tree import Node, details
 
 LONGEST = 400       # tokens in one sentence
+STRETCH = 2000      # tokens without a sentence end that the speech rules look at together
+DEEPEST = 30        # nodes inside each other; many JSON readers stop at 64 levels, and a node takes two
 FORMAT = 1          # of to_dict(); docs/format.md says what may change without raising it
 # what clean() removes by default; hedges carry meaning, so they stay
 DROP = frozenset({"filled_pause", "cutoff", "repetition", "repair", "editing_term", "retraction", "discourse_marker"})
@@ -90,7 +92,7 @@ class Document(Node):
                         out.append(("loose", t.start, t.end, f'"{t.text}" fits no rule here'))
                     elif not isinstance(t, Node) and not t.known:
                         out.append(("guessed_word", t.start, t.end, f'"{t.text}" is not in the dictionary, read as {t.pos}'))
-        return sorted(set(out), key=lambda x: (x[1], x[0]))
+        return sorted(set(out), key=lambda x: (x[1], x[0], x[2], x[3]))
 
     def to_dict(self, offset_unit="codepoint"):
         """Plain JSON data, as described in docs/format.md. Offsets count code points, as Python
@@ -113,10 +115,10 @@ def _unpunctuated(toks):
     return not any(t.kind == "punct" and t.text in {".", "!", "?", ",", ";", ":"} for t in toks)
 
 
-def _bounded(toks, rule):
-    """Cut a stretch of over LONGEST tokens, so that time and nesting stay within limits."""
-    while len(toks) > LONGEST:
-        at = next((n for n in range(LONGEST, LONGEST // 2, -1) if toks[n - 1].text in (",", ";", ":")), LONGEST)
+def _bounded(toks, rule, most):
+    """Cut a stretch of over `most` tokens, so that time and nesting stay within limits."""
+    while len(toks) > most:
+        at = next((n for n in range(most, most // 2, -1) if toks[n - 1].text in (",", ";", ":")), most)
         yield toks[:at], rule
         toks, rule = toks[at:], "too-long"
     yield toks, rule
@@ -129,10 +131,10 @@ def parse(text, speech=True):
     """
     lx, sp, cut, ps = _engine()
     toks = tokenize(text, lx.sets["abbrev"])
-    sents, marks = sentences(text, toks), []
+    sents, marks = [x for s in sentences(text, toks) for x in _bounded(s, "", STRETCH)], []
     fluent = lambda s: [t for t in s if not (t.mark and t.mark.trivia)]
     previous = []
-    for s in sents:
+    for s, _ in sents:
         lx.tag(s)
         if speech:
             marks += sp.lexical(s)
@@ -140,17 +142,27 @@ def parse(text, speech=True):
             marks += sp.grammatical(s, previous)
             lx.tag(fluent(s))
         previous = s
-    pieces = [piece for s in sents for piece in (cut.split(s) if speech and _unpunctuated(s) else [(s, "")])]
-    pieces = [cut for piece in pieces for cut in _bounded(*piece)]
+    pieces = []
+    for s, rule in sents:
+        parts = cut.split(s) if speech and _unpunctuated(s) else [(s, "")]
+        parts[0] = (parts[0][0], rule)
+        pieces += [x for part in parts for x in _bounded(*part, LONGEST)]
     nodes = []
     for s, rule in pieces:
-        f = fluent(s)
-        if any(t.kind != "punct" for t in f):
+        todo = [(fluent(s), rule)]
+        while todo:
+            f, rule = todo.pop(0)
+            if all(t.kind == "punct" for t in f):
+                continue
             if len(f) < len(s) or rule or len(pieces) > len(sents):
                 lx.tag(f)
-            nodes.append(ps.sentence(f))
+            node = ps.sentence(f)
+            if node.depth() > DEEPEST:
+                todo[:0] = _bounded(f, rule, (len(f) + 1) // 2)
+                continue
+            nodes.append(node)
             if rule:
-                nodes[-1].attrs["split_rule"] = rule
+                node.attrs["split_rule"] = rule
     doc = Document(text, toks, nodes, sorted(marks, key=lambda m: m.tokens))
     doc._sentence_tokens = [s for s, _ in pieces]
     return doc

@@ -1,5 +1,6 @@
 """Word readings: closed class list, dictionary, inflection, then suffix guesses."""
 import pathlib
+import re
 
 from .lexer import Reading
 from .rules import load_rules
@@ -142,7 +143,7 @@ class Lexicon:
             head = w.rsplit("-", 1)[1]
             if head.endswith(("ed", "en", "free", "like", "based", "time", "level", "term", "class")):
                 return [Reading("ADJ", w), Reading("NOUN", w, "sg")], "suffix"
-            if all(p in self.sets["numword"] for p in w.split("-")) or w.split("-")[0].isdigit():
+            if all(p in self.sets["numword"] for p in w.split("-")) or re.fullmatch("[0-9]+", w.split("-")[0]):
                 return [Reading("NUM", w)], "number"
         for suf, pos in SUFFIXES:
             if w.endswith(suf) and len(w) > len(suf) + 2:

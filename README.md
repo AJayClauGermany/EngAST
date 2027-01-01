@@ -22,7 +22,40 @@ Sentence  mood=imperative
 
 What you do with the tree is up to you. EngAST does not execute or interpret it.
 
-## Try it
+There are two engines with the same rules and the same output:
+
+| | Use it for | Speed on one core |
+|---|---|---|
+| **Rust** (`engine/`) | your own projects | about 230,000 tokens a second |
+| **Python** (`prototype/`) | trying out rule changes | about 3,800 tokens a second |
+
+## Try it in Rust
+
+Not on crates.io yet, so point Cargo at the repository. No other dependencies come with it.
+
+```bash
+cargo add engast --git https://github.com/AJayClauGermany/EngAST
+```
+
+```rust
+use engast::{parse, Role};
+
+let doc = parse("When the user logs in, the system shall send an email.");
+let main = doc.sentences().next().unwrap().child(Role::Main).unwrap();
+main.child(Role::Subject).unwrap().head();      // Some("system")
+doc.clean();                                    // fluent text
+doc.to_json(engast::OffsetUnit::Utf16);         // positions for JavaScript
+```
+
+Or from the command line:
+
+```bash
+echo "Send it to John, I mean Mary, by Friday." | cargo run --release -- clean
+```
+
+More in [engine/README.md](engine/README.md).
+
+## Try it in Python
 
 Python 3.10+, no dependencies. Run from `prototype/`:
 
@@ -53,14 +86,16 @@ doc.to_dict()                        # plain JSON; to_dict("utf16") for JavaScri
 
 ## What you can rely on
 
-Checked by the tests on random word salad, and by `eval/verify.py` on about 5,000 treebank
-sentences:
+Checked by the tests of both engines on random word salad, and by `eval/verify.py` on about
+5,000 treebank sentences:
 
 - **It never fails.** Words with no place in the grammar are kept under the role `loose`.
 - **It loses nothing.** Tokens plus whitespace rebuild the source exactly. Fillers are
   marked, not deleted.
 - **It stays fast.** Time grows in step with the length of the text, whatever the text is. A
-  sentence is cut at 400 tokens, so nesting has a limit too.
+  sentence is cut at 400 tokens, and a tree is at most 30 nodes deep.
+- **It is the same everywhere.** `eval/compare.py` runs both engines over 18,500 texts and
+  finds no difference.
 - **It is deterministic**, and tagging always terminates: a rule can only remove options.
 
 ## How accurate it is
@@ -130,6 +165,7 @@ something in about one web sentence in 70, often a real typo or a real "Well,".
 | Path | What it is |
 |---|---|
 | `data/` | The language itself: word lists, tagging rules, phrase patterns, clause markers. Shared by every implementation. |
+| `engine/` | Rust engine: library and command line |
 | `prototype/` | Python engine, for trying ideas quickly |
 | `prototype/engast/dialects/` | EARS and Gherkin readers, built on the tree |
 | `conformance/` | Input and exact expected output, for checking another implementation. `everyday.txt` lists 333 plain sentences with their structure |
@@ -139,6 +175,10 @@ something in about one web sentence in 70, often a real typo or a real "Well,".
 | `docs/research.md` | What was borrowed from linguistics and other projects, and other use cases |
 
 ## Working on it
+
+```bash
+cargo test
+```
 
 ```bash
 python3 -m unittest discover -s prototype/tests -t prototype
@@ -156,7 +196,17 @@ python3 eval/evaluate_speech.py
 python3 eval/evaluate_splits.py
 ```
 
-After a deliberate behaviour change, run `python3 conformance/generate.py` and review the diff.
+Files in `data/` are shared, so a change there reaches both engines. A change to the code of one
+has to be made in the other. After a deliberate change, regenerate the expected trees, review
+the diff, then check that the engines still agree:
+
+```bash
+python3 conformance/generate.py
+```
+
+```bash
+cargo build --release --example bulk && python3 eval/compare.py
+```
 
 ## Licence
 

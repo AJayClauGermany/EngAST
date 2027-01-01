@@ -44,8 +44,8 @@ FEATURES = {
 
 _TOKEN = re.compile(r"""
     (?P<url>(?:https?://|www\.)[^\s<>"]*[^\s<>".,;:!?)\]'] | [\w.+-]+@[\w-]+(?:\.[\w-]+)+)
-  | (?P<number>[$£€]?\d+(?:[.,:/]\d+)*(?:%|st\b|nd\b|rd\b|th\b|s\b|[ap]m\b|k\b)?)
-  | (?P<abbr>(?:[A-Za-z]\.){2,}|[A-Z]\.[A-Z]\b)
+  | (?P<number>[$£€]?[0-9]+(?:[.,:/][0-9]+)*(?:%|st\b|nd\b|rd\b|th\b|s\b|[ap]m\b|k\b)?)
+  | (?P<abbr>(?-i:(?:[A-Za-z]\.){2,}|[A-Za-z]\.[A-Za-z]\b))
   | (?P<word>[^\W_]+(?:[-'’_][^\W_]+)*(?:-(?=[\s,.—–]|$))?)
   | (?P<clitic>['’](?:s|m|re|ve|ll|d|em|cause|til)\b)
   | (?P<punct>\.{2,}|-{2,}|[!?]+|[^\w\s])
@@ -72,7 +72,7 @@ def tokenize(text, abbrev=()):
             # "Dr." and "e.g." keep their full stop
             if kind == "word" and text[e:e + 1] == "." and text[s:e + 1].lower() in abbrev \
                     and not (text[s:e].lower() in ("no", "sun", "mar", "jan", "fig", "max", "min", "est", "st", "co", "may")
-                             and not re.match(r"\.\s+[\dA-Z]", text[e:])):
+                             and not re.match(r"\.\s+[0-9A-Z]", text[e:])):
                 e = pos = e + 1
             word = text[s:e]
             cuts = []
@@ -110,7 +110,7 @@ def sentences(text, toks):
         if cur:
             gap = text[toks[k - 1].end:t.start]
             if re.search(r"\n\s*\n", gap) or ("\n" in gap and (t.text in "-*•#" or
-                                              re.match(r"\d+[.)]\s", text[t.start:t.start + 5]))):
+                                              re.match(r"[0-9]+[.)]\s", text[t.start:t.start + 5]))):
                 out.append(cur)
                 cur = []
             elif "\n" in gap and t.text[:1].isupper():

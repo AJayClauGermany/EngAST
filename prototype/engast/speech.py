@@ -257,7 +257,7 @@ class Speech:
             paused = any(g.mark and g.mark.kind == "filled_pause" for g in gap)
             unfinished = live[n - 1].pos == "AUX" and n + 1 < len(live) and live[n + 1].pos == "AUX"
             if any(live[n - 1].norm in self.sets[s] and live[n].norm in self.sets[s] for s in ("weekday", "month")) \
-                    and paused or paused and all(len(t.text) == 4 and t.text.isdigit() for t in live[n - 1:n + 1]):
+                    and paused or paused and all(len(t.text) == 4 and t.text.isascii() and t.text.isdigit() for t in live[n - 1:n + 1]):
                 yield n, n, 1, False            # "in 2011 erm 2009"
             elif paused and n > 1 and n + 1 < len(live) and live[n - 1].norm == live[n + 1].norm and \
                     live[n].pos == live[n - 2].pos and live[n].pos in ("ADJ", "NOUN", "PROPN", "NUM") and \

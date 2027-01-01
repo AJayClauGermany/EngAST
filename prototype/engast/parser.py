@@ -370,7 +370,7 @@ class Parser:
         bump = self.p
 
         def last_np():
-            tail = [x for x in c.children if isinstance(x, Node) or x.text not in QUOTES]
+            tail = [x for x in c.children if isinstance(x, Node) or x.pos != "PUNCT" or x.text not in QUOTES]
             x = tail[-1] if tail else None
             if isinstance(x, Node):
                 while x.type == "PrepPhrase":

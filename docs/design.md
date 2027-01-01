@@ -8,12 +8,12 @@ text -> lexer -> tagger -> speech -> splitter -> tagger again -> chunker -> clau
 
 | Stage | Does | Rules live in |
 |---|---|---|
-| Lexer | Splits words, punctuation, contractions (`don't` = `do` + `n't`) and sentences. Keeps offsets. | `lexer.py` |
+| Lexer | Splits words, punctuation, contractions (`don't` = `do` + `n't`) and sentences. Keeps offsets. | `lexer` (`token` in Rust) |
 | Tagger | Lists every class a word could have, then rules strike out the impossible ones | `closed.tsv`, `lexicon.tsv`, `modern.tsv`, `irregular.tsv`, `tagger.rules` |
-| Speech | Marks fillers, repeats, corrections and retractions | `disfluency.tsv`, `speech.py` |
-| Splitter | Finds sentence ends, only in text that has no punctuation | `sets.tsv`, `split.py` |
+| Speech | Marks fillers, repeats, corrections and retractions | `disfluency.tsv`, `speech` |
+| Splitter | Finds sentence ends, only in text that has no punctuation | `sets.tsv`, `split` |
 | Chunker | Groups words into simple phrases; longest match wins | `chunks.rules` |
-| Clause parser | One left-to-right pass that gives phrases a role and nests clauses | `markers.tsv`, `phrasal.tsv`, `parser.py` |
+| Clause parser | One left-to-right pass that gives phrases a role and nests clauses | `markers.tsv`, `phrasal.tsv`, `parser` |
 
 Three ideas carry most of the weight.
 
@@ -25,8 +25,8 @@ noun or name costs little, because its neighbours already say what it is.
 grammar. Fillers and corrected words get the same treatment, so "we uh need the the um report"
 and "we need the report" give the same tree, and the marks still say what was hidden.
 
-**Rules are data.** An engine in another language loads the same files. Today the clause
-parser, speech and splitting rules are still code, so a port has to translate those.
+**Rules are data.** Both engines load the same files. The clause parser, speech and splitting
+rules are still code, so those are written once per engine.
 
 ## The tree
 
@@ -82,19 +82,28 @@ handles lines and keywords, and parses each step as English.
 - Splitting is all or nothing per passage: one comma or full stop turns it off for the stretch
   up to the next sentence end.
 - Objects are the weakest grammatical role, mostly because of verb or noun confusion.
-- A sentence of over 400 tokens is cut, and a rule looks at most 50 words away.
+- A sentence of over 400 tokens, or nested over 30 nodes deep, is cut. A tagging rule looks at most
+  50 words away, and the speech rules see at most 2,000 tokens at a time.
 - Short noun-or-verb sentences can go the wrong way: "Time flies", "Order pizza".
 - Paired constructions are only half understood: "either you go or I go", "the more, the better".
 - Pronouns are not resolved, and meaning is not represented: "bank" is just a noun.
 - Newspaper-style headlines and text with every word capitalised tag poorly.
 
-## Next: the production engine
+## Two engines
 
-Proposed: Rust, as one dependency-free core that builds for native, WebAssembly, Python and C.
-The conformance files define "done", and the treebank scores should match.
+Python came first and is where rules are tried out. Rust is the one to build on: no dependencies,
+no unsafe code, about 60 times faster. Both read the same files in `data/`, and the modules have
+the same names, so a change is easy to carry over.
 
-The tree format is settled as version 1. Each language gets positions in its own unit, and the
-Rust core converts from its internal bytes.
+`conformance/` defines what correct means. `eval/compare.py` goes further and compares the two on
+treebanks, unpunctuated passages and random input. The first run found two bugs in the Python
+version, which is the best argument for keeping it.
 
-Still open: whether speech, splitting and clause rules move into the rule files, so that no
-grammar lives in code. Until then a port has to translate them.
+The Rust core counts bytes and converts when it writes JSON, so each language can get positions
+in its own unit.
+
+Not done yet:
+
+- Packages for JavaScript (WebAssembly), Python and C on top of the Rust core.
+- Moving speech, splitting and clause rules into rule files, so that no grammar lives in code.
+  Until then each such rule exists twice.

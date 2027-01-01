@@ -55,12 +55,25 @@ the 17 Universal Dependencies tags.
 | `cutoff` | `th-` the boss |
 | `repetition` | the the |
 | `repair` | words that were replaced; `repair` lists what replaced them |
+| `abandoned` | a start that was dropped for something else: "the, we saw it". Hidden from the grammar, kept by `clean()` because its words may be the only mention |
 | `editing_term` | no wait, I mean |
 | `retraction` | scratch that |
 | `discourse_marker` | , you know, / , like, |
 | `hedge` | sort of, basically. Labelled only: kept in the tree and by `clean()` |
 
 `certain` is false when a mark depends on context that can mislead.
+
+How corrections are found:
+
+1. **Announced.** Neighbouring editing terms and pauses form one cue, and each term has a
+   strength in `disfluency.tsv`. "No wait" is enough by itself. "Actually" or "I mean" also
+   needs something to swap: a repeated word, a number, a name, or the same kinds of word on
+   both sides. A question word after the cue restarts the whole question.
+2. **Unannounced.** A repeated run of up to six words, or a fragment no clause can end on
+   ("it's, I think ...", "the my").
+
+Whether a word like "no" or "like" is a cue or plain English is decided from the words next
+to it. When both readings are possible, the words stay.
 
 ## Ambiguity
 
@@ -87,9 +100,12 @@ handles lines and keywords, and parses each step as English.
 
 ## Known limits
 
-- At best half of self-corrections are caught. Ones with no dash, pause or "I mean" are
-  mostly invisible without audio.
-- Transcripts with no punctuation at all rely on run-on splitting, which has not been scored.
+- About four in ten words that a speaker takes back are missed. Most are rephrasings with no
+  cue ("they spent, they spend"), which are hard to tell from plain English without audio.
+- With "X or Y", the rules cannot tell a correction from a choice, so both stay.
+- A correction that refers back to an earlier word is swapped in where it was said, not
+  where it belongs: "in the 19th century, sorry, Ottoman society".
+- Cleaning transcripts with no punctuation is scored; splitting them into sentences is not.
 - Objects are the weakest grammatical role, mostly because of verb or noun confusion.
 - Pronouns are not resolved, and meaning is not represented: "bank" is just a noun.
 - Newspaper-style headlines and text with every word capitalised tag poorly.

@@ -97,11 +97,26 @@ class SpeechLayer(unittest.TestCase):
         self.clean("It was -- he wrestled well.", "He wrestled well.")
         self.clean("If the alarm rings, uh, close the door.", "If the alarm rings, close the door.")
         self.clean("Send it to th- the boss.", "Send it to the boss.")
+        self.clean("In what year, no sorry, where was he born?", "Where was he born?")
+        self.clean("The first law, uh, third law of motion.", "The third law of motion.")
+
+    def test_removed_without_punctuation(self):
+        self.clean("well you know i think we should we should cancel it", "i think we should cancel it")
+        self.clean("the meeting is on tuesday sorry wednesday at three", "the meeting is on wednesday at three")
+        self.clean("turn off the lights in the kitchen i mean the bathroom", "turn off the lights in the bathroom")
+        self.clean("what did uh when did they leave", "when did they leave")
+        self.clean("where did or no make that when did they leave", "when did they leave")
+        self.clean("i think it was a it was an adult book", "i think it was an adult book")
 
     def test_kept(self):
         for text in ("I like pizza.", "It looks like rain.", "You know that I mean it.", "She had had enough.",
                      "It was very, very cold.", "He said that that was fine.", "Do you know John?",
-                     "We need pre- and post-war data.", "I actually like it.", "No, I am sorry about that."):
+                     "We need pre- and post-war data.", "I actually like it.", "No, I am sorry about that.",
+                     "If you push it, it will break.", "We have no desk, no chair, no help.", "It went on and on and on.",
+                     "We met face to face to talk.", "All of the above terms apply.", "I would like more detail.",
+                     "He did it all as well.", "Did he forget that he already has one?", "Great service- high class.",
+                     "I know how well you know the answer.", "No data is lost.", "There is no reason to wait for me.",
+                     "do you know if she left", "i like two of them", "that's how i do it", "it was a long long day"):
             self.clean(text, text)
 
     def test_drop_is_selectable(self):

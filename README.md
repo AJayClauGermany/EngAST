@@ -30,6 +30,11 @@ Python 3.10+, no dependencies. Run from `prototype/`:
 echo "Send it to John, I mean Mary, by Friday." | python3 -m engast clean
 ```
 
+```
+$ echo "yeah well you know it's it's like i was i was telling her the the other day um we can't wait" | python3 -m engast clean
+yeah it's like i was telling her the other day we can't wait
+```
+
 Modes are `tree`, `json`, `clean` and `issues`.
 
 ```python
@@ -59,21 +64,44 @@ sentences:
 ## How accurate it is
 
 Scored against human-annotated [Universal Dependencies](https://universaldependencies.org)
-treebanks. Rules were tuned on the dev splits only, except that the speech rules also had
-one round of fixes based on GUM train.
+treebanks, on text the grammar rules were not tuned on.
 
-| F1 unless noted | EWT test (web text) | GUM test (mixed genres) | GUM train, every 4th |
-|---|---|---|---|
-| word class (accuracy) | 91.4% | 94.1% | 93.7% |
-| main verb (accuracy) | 86.6% | 85.4% | 84.8% |
-| subject of a verb | 82.2% | 82.3% | 82.2% |
-| object of a verb | 74.2% | 76.9% | 72.0% |
-| words taken back by a speaker | n/a | 50.6% | 60.9% |
+| F1 unless noted | EWT test (web text) | GUM test (mixed genres) |
+|---|---|---|
+| word class (accuracy) | 91.4% | 94.1% |
+| main verb (accuracy) | 86.6% | 85.2% |
+| subject of a verb | 82.2% | 82.2% |
+| object of a verb | 74.2% | 77.0% |
 
 Trained neural parsers score well above this. Short, plain sentences parse far more
-reliably than long ones. Self-corrections are the weakest part: about three in four of the
-words it marks are right, but it misses half or more. On edited prose use
-`parse(text, speech=False)`, since there is nothing there to clean.
+reliably than long ones.
+
+### Cleaning transcripts
+
+Words removed, compared with what human annotators removed. Precision is how often a removed
+word should have gone; recall is how much of what should go was found.
+
+| | Precision | Recall | F1 | F1 before this round |
+|---|---|---|---|---|
+| Phone calls, punctuated | 95.3% | 79.7% | 86.8% | 81.3% |
+| Phone calls, no punctuation or capitals | 94.4% | 78.0% | 85.5% | 67.7% |
+| Meetings | 71.3% | 66.8% | 69.0% | 67.5% |
+
+- **Calls** are 2,000 Switchboard utterances kept apart from tuning. **Meetings** (AMI) were
+  never used for tuning at all, so they are the fairest guess for new material.
+- Meetings score lower partly because of what counts as removable: in AMI's annotation almost
+  every "oh" and most cut-off words stay, and EngAST removes both.
+- Within calls, um and uh are near perfect, "you know" and "well" are good, and words taken
+  back are the weak part: about nine in ten of those removed are right, and about four in
+  ten are missed.
+
+On [Disfl-QA](https://github.com/google-research-datasets/Disfl-QA), where every question
+contains a deliberate correction, 41% of 3,630 held-out questions come out word for word
+as the human version. Many of the others are fine but worded differently, because the
+humans also rephrased.
+
+On edited prose use `parse(text, speech=False)`. With cleaning left on, it marks
+something in about one web sentence in 70, often a real typo or a real "Well,".
 
 ## Layout
 
@@ -83,7 +111,7 @@ words it marks are right, but it misses half or more. On edited prose use
 | `prototype/` | Python engine, for trying ideas quickly |
 | `prototype/engast/dialects/` | EARS and Gherkin readers, built on the tree |
 | `conformance/` | Input and exact expected output, for checking another implementation |
-| `eval/` | Treebank scoring |
+| `eval/` | Scoring on treebanks and speech corpora |
 | `docs/design.md` | How it works, the tree format, known limits |
 | `docs/research.md` | What was borrowed from linguistics and other projects, and other use cases |
 
@@ -97,10 +125,14 @@ python3 -m unittest discover -s prototype/tests -t prototype
 eval/fetch.sh && python3 eval/evaluate.py en_gum-dev
 ```
 
+```bash
+python3 eval/evaluate_speech.py
+```
+
 After a deliberate behaviour change, run `python3 conformance/generate.py` and review the diff.
 
 ## Licence
 
 EPL-2.0. `data/lexicon.tsv` and `data/phrasal.tsv` derive from WordNet 3.0; see `data/NOTICE`.
-The treebanks are downloaded for scoring only and nothing from them is included here.
+The treebanks and speech corpora are downloaded for scoring only and nothing from them is included here.
 GUM is licensed for non-commercial use.

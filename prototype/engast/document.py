@@ -15,7 +15,7 @@ DROP = frozenset({"filled_pause", "cutoff", "repetition", "repair", "editing_ter
 @functools.lru_cache(maxsize=1)
 def _engine():
     lx = Lexicon()
-    return lx, Speech(lx.sets), Parser(lx)
+    return lx, Speech(lx), Parser(lx)
 
 
 class Document(Node):

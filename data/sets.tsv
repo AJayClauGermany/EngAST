@@ -30,3 +30,19 @@ tightparticle	up out off down away back
 looseparticle	turn switch take carry try bring hand fill log
 # words that open a clause and so promise a verb
 opener	if when whenever while until unless because although though whereas before after once since where
+# before "you know" / "i mean": the words are meant literally ("do you know", "what I mean")
+knowbefore	do did does don't didn't if as let what all things people how who would might must should will can n't not to least when than everything anything everyone anyone
+# before "well": an adverb ("as well", "very well", "works well")
+wellbefore	as very real really pretty fairly quite too how be do does doing did done go goes going went gone work works worked feel feels sleep
+# before "like": a real preposition or verb ("things like", "sounds like")
+likebefore	feel felt look looks looked looking sound sounds sounded seem seems seemed act acts taste tastes smell smells thing things something anything nothing stuff someone people places more much just that's is
+# finite verbs that end in an apostrophe form: no clause can stop on one
+clitic	's 're 'm 've 'll 'd
+# a doubled word from this list is a stutter even across a comma ("in, in")
+stutter	in on at to by for of from with as if when where how why what who about over into through than because just and but or is was are were be do does did have has
+# prepositions that also stand between "the" and a noun ("the above terms", "an inside job")
+adjprep	like past on off in above over under outside inside down up through following near opposite then after by plus beyond
+# "on and on and on", "again and again": repeated on purpose
+andon	on over again more up down round around out through
+# words that may follow a contracted verb in a dropped start ("it's just, I ...")
+midverb	just really probably basically actually still also always never not n't very a the

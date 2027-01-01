@@ -345,10 +345,7 @@
      4
     ],
     "rule": "retracted",
-    "certain": true,
-    "repair": [
-     7
-    ]
+    "certain": true
    },
    {
     "kind": "retraction",

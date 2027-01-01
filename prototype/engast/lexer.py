@@ -35,7 +35,7 @@ class Token:
 _TOKEN = re.compile(r"""
     (?P<url>(?:https?://|www\.)[^\s<>"]*[^\s<>".,;:!?)\]'] | [\w.+-]+@[\w-]+(?:\.[\w-]+)+)
   | (?P<number>[$£€]?\d+(?:[.,:/]\d+)*(?:%|st\b|nd\b|rd\b|th\b|s\b|[ap]m\b|k\b)?)
-  | (?P<abbr>(?:[A-Za-z]\.){2,})
+  | (?P<abbr>(?:[A-Za-z]\.){2,}|[A-Z]\.[A-Z]\b)
   | (?P<word>[^\W_]+(?:[-'’_][^\W_]+)*(?:-(?=[\s,.—–]|$))?)
   | (?P<clitic>['’](?:s|m|re|ve|ll|d|em|cause|til)\b)
   | (?P<punct>\.{2,}|-{2,}|[!?]+|[^\w\s])

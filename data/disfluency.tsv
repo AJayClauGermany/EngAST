@@ -1,4 +1,4 @@
-# kind<TAB>phrase<TAB>strength
+# kind<TAB>phrase<TAB>strength or position
 # filled_pause  never carries meaning in running speech
 filled_pause	uh
 filled_pause	um
@@ -6,45 +6,86 @@ filled_pause	uhm
 filled_pause	umm
 filled_pause	uhh
 filled_pause	er
+filled_pause	err
+filled_pause	errr
 filled_pause	erm
+filled_pause	ugh
+filled_pause	doh
 filled_pause	mm
 filled_pause	hmm
 filled_pause	hm
 filled_pause	mhm
-# editing_term  announces a correction. strong: always; weak: only next to a like-for-like swap
-editing_term	no wait	strong
-editing_term	no no wait	strong
-editing_term	wait no	strong
-editing_term	oh wait	strong
-editing_term	i mean	weak
-editing_term	or rather	strong
-editing_term	make that	strong
-editing_term	i meant	strong
-editing_term	i should say	strong
-editing_term	correction	weak
-editing_term	actually no	strong
-editing_term	sorry	weak
-editing_term	no sorry	strong
-editing_term	excuse me	weak
-editing_term	actually	weak
-editing_term	wait	weak
-editing_term	no	weak
-# retraction  withdraws everything said since the last sentence break
+# editing_term  announces a correction. Neighbouring terms form one cue and their
+# strengths add up: 2 or more is a correction by itself, 1 needs a like-for-like swap,
+# 0 only counts next to another term.
+editing_term	no wait	2
+editing_term	wait no	2
+editing_term	or wait	2
+editing_term	oh wait	2
+editing_term	hold on	2
+editing_term	or rather	2
+editing_term	make that	2
+editing_term	i meant	2
+editing_term	i meant to say	2
+editing_term	i should say	2
+editing_term	should say	2
+editing_term	let me say	2
+editing_term	let me rephrase	2
+editing_term	or better yet	2
+editing_term	no sorry	2
+editing_term	no no	2
+editing_term	let me ask	2
+editing_term	i want to know	1
+editing_term	i meant to ask	2
+editing_term	forget that	2
+editing_term	not that	1
+editing_term	instead	1
+editing_term	neigh	1
+editing_term	nah	1
+editing_term	sorry no	2
+editing_term	oh sorry	2
+editing_term	i 'm sorry	2
+editing_term	oops	1
+editing_term	whoops	1
+editing_term	disregard that	2
+editing_term	change that to	2
+editing_term	no rather	2
+editing_term	oh no	2
+editing_term	actually no	2
+editing_term	no actually	2
+editing_term	my mistake	2
+editing_term	scratch that	2
+editing_term	strike that	2
+editing_term	i mean	1
+editing_term	correction	1
+editing_term	sorry	1
+editing_term	excuse me	1
+editing_term	actually	1
+editing_term	rather	1
+editing_term	wait	1
+editing_term	no	1
+editing_term	nope	1
+editing_term	better yet	1
+editing_term	or	0
+editing_term	oh	0
+editing_term	well	0
+editing_term	tell me	0
+editing_term	and tell me	0
+# retraction  with nothing to swap, withdraws everything since the last sentence break
 retraction	scratch that
 retraction	strike that
-retraction	no scratch that
-retraction	actually scratch that
-# discourse_marker  filler only in certain positions; see speech.py
+# discourse_marker  filler unless the words around it say otherwise; see speech.py
 discourse_marker	you know
 discourse_marker	i mean
 discourse_marker	like
-discourse_marker	you see
-discourse_marker	you know what i mean
-discourse_marker	well	initial
-discourse_marker	okay so	initial
-discourse_marker	ok so	initial
-discourse_marker	so yeah	initial
-discourse_marker	anyway	initial
+discourse_marker	you see	set-off
+discourse_marker	you know what i mean	set-off
+discourse_marker	well	well
+discourse_marker	oh	opening
+discourse_marker	okay so	opening
+discourse_marker	ok so	opening
+discourse_marker	so yeah	opening
+discourse_marker	anyway	opening
 # hedge  kept in the grammar, only labelled
 hedge	kind of
 hedge	sort of
@@ -62,19 +103,19 @@ double	yes
 double	yeah
 double	bye
 double	ha
-double	that
 double	had
 double	many
 double	long
 double	far
 double	way
 double	much
-double	well
+double	again
 double	knock
 double	blah
-double	her
 double	okay
 double	now
 double	never
 double	please
 double	wow
+double	right
+double	true

@@ -638,7 +638,7 @@
      14,
      15
     ],
-    "rule": "explicit-correction",
+    "rule": "announced-correction",
     "certain": false,
     "repair": [
      18

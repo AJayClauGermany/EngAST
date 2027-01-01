@@ -41,6 +41,26 @@ An exporter to nlcst would let existing retext plugins run on EngAST output.
 | [UD English EWT](https://github.com/UniversalDependencies/UD_English-EWT) | CC BY-SA 4.0 | Scoring only |
 | [UD English GUM](https://github.com/UniversalDependencies/UD_English-GUM) | CC BY-NC-SA 4.0 | Scoring only, including its speech repairs |
 
+| [DisfluencySpeech](https://huggingface.co/datasets/amaai-lab/DisfluencySpeech) (Switchboard utterances, annotated) | Apache-2.0 | Tuning and scoring the speech rules |
+| [Disfl-QA](https://github.com/google-research-datasets/Disfl-QA) | CC BY 4.0 | Tuning and scoring corrections |
+| [AMI meeting corpus](https://groups.inf.ed.ac.uk/ami/corpus/) annotations | CC BY 4.0 | Scoring only |
+
+The full annotated Switchboard treebank is sold by the LDC and was not used.
+
+## How others handle disfluencies
+
+| Work | Approach | What was taken from it |
+|---|---|---|
+| Shriberg 1994 | The reparandum, editing term, repair model | The mark kinds |
+| Heeman and Allen 1994 | Word-match patterns with distance limits, no grammar | A repeated word counts only within a few words, more when the next word matches too |
+| Bear, Dowding and Shriberg 1992 | Pattern matching, then a parser to reject false hits | Repeats are checked against word classes |
+| [Disfl-QA](https://arxiv.org/abs/2106.04016) (2021) | Trained models on questions with corrections | Its categories: restarted questions, swapped names, swapped adjectives |
+| [DRES](https://arxiv.org/abs/2509.20321) (2025) | Language models on Switchboard, scored by removed words | The scoring method |
+
+For scale, DRES reports F1 around the mid 70s for GPT-4o-mini as it comes and the mid 90s
+after fine-tuning. That is the same kind of score on a different selection of Switchboard, so
+it gives a rough idea only and is not a ranking.
+
 ## Where else this could be useful
 
 | Use | What the tree gives it |

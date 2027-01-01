@@ -218,6 +218,9 @@ python3 eval/evaluate_speech.py
 python3 eval/evaluate_splits.py
 ```
 
+GitHub runs all tests on every pull request, and checks that the engines agree
+(`.github/workflows/check.yml`).
+
 Files in `data/` are shared, so a change there reaches both engines. A change to the code of one
 has to be made in the other. After a deliberate change, regenerate the expected trees, review
 the diff, then check that the engines still agree:

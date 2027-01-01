@@ -365,7 +365,7 @@
     "lemma": "ring",
     "form": "finite",
     "tense": "present",
-    "rule": "clause-needs-v"
+    "rule": "det-n-verb"
    },
    {
     "text": ".",

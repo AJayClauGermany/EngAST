@@ -5,7 +5,7 @@
 #
 # pos    offset from the word: 0, -1, 1 ... Add ? to match any remaining reading
 #        (default: the current best one), C to require that every reading matches,
-#        * to scan outward to the first match. BARRIER test stops a scan.
+#        * to scan outward to the first match, at most 50 words. BARRIER test stops a scan.
 # test   alternatives joined by |, a leading ! negates all of it
 #        POS  POS.form  "word"  <lemma>  $set  BOS  EOS  CAP
 #        a&b inside an alternative needs both: $do&AUX
@@ -22,6 +22,7 @@ inf-after-to:  SELECT VERB.base|AUX.base IF (-1 PART) (-1 "to"|"ta"|"na")
 inf-to-adv:    SELECT VERB.base|AUX.base IF (-1 ADV) (-2 PART) (-2 "to")
 
 # --- possessive / contracted 's
+lets-we:       SELECT PRON IF (0 "'s") (-1 "let") (-2 BOS|PUNCT|CCONJ|INTJ|SCONJ|ADV) (1 !DET|PUNCT|EOS)
 s-pron-is:     SELECT AUX IF (0 "'s") (-1 PRON|ADV|"there"|"here"|"let")
 s-has:         SELECT AUX.pres IF (0 "'s") (1 VERB.ing|DET|"not")
 s-poss:        SELECT PART IF (0 "'s")
@@ -39,12 +40,17 @@ do-aux-inv:    SELECT AUX IF (0 $do) (1 $subjpron|"you"|"it") (2? VERB.base|AUX.
 do-aux-np:     SELECT AUX IF (0 "does"|"did"|"do") (-1 BOS|$wh) (1 DET|NOUN|PROPN|PRON)
 do-aux-emph:   SELECT AUX IF (0 $do) (1 VERB.base)
 do-main:       SELECT VERB IF (0 $do)
-can-noun:      SELECT NOUN IF (0 "can"|"will"|"might") (-1 DET|ADJ)
+can-noun:      SELECT NOUN IF (0 "can"|"will"|"might") (-1 DET|ADJ) (-2 !"how")
 can-modal:     SELECT AUX IF (0 "can"|"will"|"might")
-# "what will your memoirs say", "does the door open"
-inv-np:        SELECT VERB.base IF (0? VERB.base) (-1 NOUN|PROPN|ADJ) (-2* $modal&AUX|$do&AUX BARRIER VERB|PUNCT|CCONJ|SCONJ|ADP) (1 !NOUN|AUX|VERB)
 
 # --- have / be
+# "has the mail come", "had Kim left"
+have-inv-np:   SELECT AUX IF (0 "has"|"had") (-1 BOS|$wh) (1 DET|$poss) (2? NOUN) (3? VERB.part|AUX.part)
+have-inv-name: SELECT AUX IF (0 "has"|"had"|"have") (-1 BOS|$wh) (1 PROPN) (2? VERB.part|AUX.part)
+have-part-np:  SELECT VERB.part|AUX.part IF (0? VERB.part|AUX.part) (-1 NOUN|PROPN) (-2* "has"&AUX|"had"&AUX|"have"&AUX BARRIER VERB|PUNCT|ADP)
+have-better:   SELECT AUX IF (0 "had"|"'d") (1 "better") (2? VERB.base|AUX.base)
+better-adv:    SELECT ADV IF (0 "better") (-1 "had"|"'d")
+better-base:   SELECT VERB.base|AUX.base IF (-1 "better") (-2 "had"|"'d") (-2 AUX)
 have-aux-adv:  SELECT AUX IF (0 $have) (1 ADV|"not"|"n't") (2? VERB.part|AUX.part)
 have-aux:      SELECT AUX IF (0 $have) (1? VERB.part|AUX.part) (1 !DET|ADJ|NUM|NOUN.sg)
 have-aux-inv:  SELECT AUX IF (0 $have) (1 $subjpron|"you"|"it") (2? VERB.part|AUX.part)
@@ -61,27 +67,39 @@ that-rel:      SELECT PRON IF (0 "that") (-1 NOUN|PROPN) (1 VERB|AUX|ADV)
 that-comp:     SELECT SCONJ IF (0 "that") (1 DET|PRON|PROPN|NOUN.pl|ADJ|NUM|"there"|SCONJ)
 that-comp-v:   SELECT SCONJ IF (0 "that") (-1 $clausal|ADJ) (1 !PUNCT|EOS|AUX|VERB|ADP|ADV|CCONJ)
 that-pron:     SELECT PRON IF (0 "that")
+this-verb:     SELECT VERB.pres IF (-1 "this") (0? VERB.pres) (0? NOUN.pl) (1 !NOUN)
+that-verb:     SELECT VERB.pres IF (-1 "that") (-2 BOS|PUNCT|CCONJ) (0? VERB.pres) (0? NOUN.pl) (1 !NOUN)
+do-this-verb:  SELECT VERB.base IF (0? VERB.base) (-1 "this"|"that") (-2 $do) (-2 AUX) (1 PUNCT|EOS|ADP|ADV)
 dem-pron:      SELECT PRON IF (0 "this"|"these"|"those") (1 AUX|VERB.pres|VERB.past|VERB.base|PUNCT|EOS|ADP|CCONJ|SCONJ|PART|ADV|PRON) (1? !NOUN)
 all-adv:       REMOVE ADV IF (0 "all"|"both"|"either"|"half")
 no-intj:       SELECT INTJ IF (0 "no") (1 PUNCT|EOS|PRON|INTJ)
 no-det:        SELECT DET IF (0 "no")
-what-det:      SELECT DET IF (0 "what"|"which"|"whatever") (1 NOUN|ADJ) (1 !EOS)
-there-expl:    SELECT PRON IF (0 "there") (1 <be>|<exist>|$modal|"'s")
+what-det:      SELECT DET IF (0 "what"|"which"|"whatever") (1 NOUN|ADJ|"one") (1 !EOS)
+there-expl:    SELECT PRON IF (0 "there") (1 <be>|<exist>|<seem>|<appear>|$modal|"'s") (-1 !VERB.ing|VERB.part)
 there-expl-q:  SELECT PRON IF (0 "there") (-1 <be>) (-2 BOS|PUNCT|$wh)
 there-adv:     SELECT ADV IF (0 "there")
+that-noun-rel: SELECT PRON IF (0 "that") (-1 NOUN|PROPN) (-1 !$factnoun) (1 PRON|DET|PROPN)
 so-sconj:      SELECT SCONJ IF (0 "so") (1 "that")
 like-verb-inf: SELECT VERB IF (0 "like") (-1 $subjpron|"you"|"to"|"n't"|"not"|$modal|"would"|"really"|"also")
+like-verb-pl:  SELECT VERB IF (0 "like") (-1 NOUN.pl) (-1 !$likebefore) (-2 BOS|"the"|$poss) (1* EOS BARRIER VERB|AUX)
+like-inv:      SELECT VERB IF (0 "like") (-2* $do&AUX|$modal&AUX BARRIER VERB|PUNCT|ADP|SCONJ|CCONJ)
+like-verb-of:  SELECT VERB IF (0 "like") (-1 NOUN.pl) (-2 "of"|"most"|"many"|"some"|"all") (-4* BOS BARRIER VERB|AUX|PUNCT) (1* EOS BARRIER VERB|AUX)
 like-prep:     SELECT ADP IF (0 "like")
 after-sconj:   SELECT SCONJ IF (0 "after"|"before"|"since"|"until"|"till") (1 $subjpron|"it"|"you"|"there")
 after-sconj-n: SELECT SCONJ IF (0 "after"|"before"|"until"|"since"|"once"|"till") (1 DET) (2 NOUN) (3 VERB.pres|VERB.past|AUX)
 after-adp:     SELECT ADP IF (0 "after"|"before"|"since"|"until"|"till") (1 NOUN|NUM|PROPN|DET|PRON|ADJ)
 before-adv:    SELECT ADV IF (0 "before") (1 PUNCT|EOS)
+because-of:    SELECT ADP IF (0 "because") (1 "of")
+as-sconj:      SELECT SCONJ IF (0 "as") (1 $subjpron|"you"|"it"|"there"|VERB|AUX|SCONJ)
 as-adv:        SELECT ADV IF (0 "as") (1 ADJ|ADV) (2 "as"|ADJ|NOUN)
 as-adp:        SELECT ADP IF (0 "as") (1 DET|NOUN|PROPN|ADJ) (2* !VERB|AUX BARRIER PUNCT)
 once-sconj:    SELECT SCONJ IF (0 "once") (1 PRON|DET)
+than-sconj:    SELECT SCONJ IF (0 "than") (1 $subjpron|"you"|"it") (2 VERB|AUX)
+due-to:        SELECT ADP IF (0 "due") (1 "to") (2 !VERB.base|AUX.base)
 for-adp:       SELECT ADP IF (0 "for"|"than"|"without"|"except")
-one-pron:      SELECT NOUN IF (0 "one") (-1 DET|ADJ|$dem)
+one-pron:      SELECT NOUN IF (0 "one") (-1 DET|ADJ|$dem|$wh)
 one-num:       SELECT NUM IF (0 "one")
+how-long:      SELECT ADV IF (0 "long"|"far"|"fast"|"hard"|"late"|"early") (-1 "how") (1 AUX|VERB|PRON) (1 !<be>)
 early-adv:     SELECT ADV IF (0 "early"|"late"|"fast"|"hard"|"long"|"far"|"straight") (-1 VERB) (1 !NOUN)
 well-intj:     SELECT INTJ IF (0 "well") (-1 BOS|PUNCT) (1 PUNCT|PRON|DET|INTJ)
 well-adv:      SELECT ADV IF (0 "well")
@@ -91,15 +109,20 @@ more-adv-end:  SELECT ADV IF (0 "more"|"most"|"less"|"least"|"much"|"enough") (-
 much-very:     SELECT ADV IF (0 "much") (-1 "very") (1 VERB|PUNCT|EOS)
 much-adv:      SELECT ADV IF (0 "much") (1 ADJ|ADV)
 much-deg:      SELECT ADV IF (0 "much") (-1 "very"|"so") (-2 VERB|PRON|NOUN)
-adj-only:      SELECT ADJ IF (0 "only"|"very"|"next"|"first"|"past"|"last") (-1 DET|PRON) (1 NOUN|ADJ|NUM)
+very-adj:      SELECT ADJ IF (0 "very") (-1 "the"|$poss) (1 NOUN)
+adj-only:      SELECT ADJ IF (0 "only"|"next"|"first"|"past"|"last") (-1 DET|PRON) (1 NOUN|ADJ|NUM)
 only-adv:      SELECT ADV IF (0 "only"|"very"|"just"|"even"|"still")
 past-adp:      SELECT ADP IF (0 "past") (-1 VERB|NUM)
 next-adv:      SELECT ADV IF (0 "next") (1 PUNCT|EOS)
-first-adv:     SELECT ADV IF (0 "first") (-1 VERB|BOS) (1 PUNCT|EOS|VERB)
+enough-adv:    SELECT ADV IF (0 "enough") (-1 ADJ|ADV)
+right-adv:     SELECT ADV IF (0 "right") (1 ADV|ADP|SCONJ) (-1 !DET|$poss|AUX)
+home-adv:      SELECT ADV IF (0 "home") (-1 VERB|"back"|"way"|$objpron) (-1 !<have>|<buy>|<build>|<own>|<sell>|<leave>|<find>) (1 PUNCT|EOS|ADP|ADV|CCONJ|SCONJ|NOUN)
+first-adv:     SELECT ADV IF (0 "first") (-1 VERB|BOS|PRON|PUNCT|CCONJ) (1 PUNCT|EOS|VERB)
 second-noun:   SELECT NOUN IF (0 "second") (-1 NUM)
 back-adv:      SELECT ADV IF (0 "back") (-1 VERB|PRON|ADV)
 back-noun:     SELECT NOUN IF (0 "back") (-1 DET|PRON) (1 !NOUN)
 while-noun:    SELECT NOUN IF (0 "while") (-1 DET)
+left-part:     SELECT VERB.part IF (0 "left") (-1 NOUN|PRON) (-2* "there" BARRIER VERB|PUNCT)
 may-month:     SELECT PROPN IF (0 "may") (-1 ADP) (1 NUM|PUNCT|EOS)
 let-base:      SELECT VERB.base IF (0 "let") (-1 BOS|PUNCT|CCONJ|AUX|INTJ)
 please-verb:   SELECT VERB.base IF (-1 "please"|"let's") (0? VERB.base)
@@ -108,9 +131,18 @@ fewer-adj:     SELECT ADJ IF (0 "few"|"little"|"several"|"many"|"own"|"other"|"s
 
 # --- verb or noun?
 poss-noun:     REMOVE VERB|AUX IF (-1 $poss|"'s") (-1 PRON|PART) (0? NOUN|ADJ|PROPN)
+which-noun:    SELECT NOUN IF (-1 "which") (-2 BOS) (0? NOUN) (0? VERB) (1 VERB|AUX)
 her-verb:      REMOVE VERB.base|VERB.pres IF (-1 DET) (0? NOUN|ADJ|PROPN|NUM)
+# "the price drops.", "I think the plan works": said as a whole sentence, so this is the verb
+det-n-verb:    SELECT VERB.pres IF (0? VERB.pres) (-1 NOUN.sg) (-2 DET|$poss) (-3 BOS|"that"|"then"|$opener) (1 ".")
+det-n-verb-0:  SELECT VERB.pres IF (0? VERB.pres) (-1 NOUN.sg) (-2 DET|$poss) (-3 "then") (1 EOS)
+det-n-verb-2:  SELECT VERB.pres IF (0? VERB.pres) (-1 NOUN.sg) (-2 DET|$poss) (-3 "think"|"hope"|"guess"|"believe"|"suppose"|"say"|"says"|"said") (1 "."|EOS)
+det-n-verb-3:  SELECT VERB.pres IF (0? VERB.pres) (-1 NOUN.sg) (-2 DET|$poss) (-3 ",") (-4* $opener BARRIER PUNCT) (1 "."|EOS)
 det-verb-past: REMOVE VERB.past IF (-1 DET|$poss) (0? VERB.part|ADJ)
 det-adj-noun:  REMOVE VERB IF (-1 ADJ) (-2 DET|$poss|ADP) (0? NOUN)
+# "what will your memoirs say", "does the door open", "let the door close"
+inv-np:        SELECT VERB.base IF (0? VERB.base) (-1 NOUN|PROPN|ADJ) (-2* $modal&AUX|$do&AUX BARRIER VERB|PUNCT|CCONJ|SCONJ|ADP) (1 !NOUN|AUX|VERB)
+let-np:        SELECT VERB.base IF (0? VERB.base) (-1 NOUN|PROPN) (-2* <let> BARRIER VERB|PUNCT|CCONJ|SCONJ|ADP) (1 !NOUN|AUX|VERB)
 adj-noun:      REMOVE VERB.base|VERB.pres IF (-1 ADJ|NUM) (0? NOUN) (1 !DET|PRON)
 prep-noun:     REMOVE VERB.base|VERB.pres|VERB.past IF (-1 ADP) (-1 !"like"|"than"|"out"|"up"|"off"|"down") (0? NOUN|ADJ|VERB.part)
 subj-verb:     SELECT VERB|AUX IF (-1 $subjpron) (0? VERB|AUX)
@@ -121,20 +153,28 @@ be-noun:       REMOVE VERB.base|VERB.pres|VERB.past IF (-1 <be>) (0? NOUN|ADJ|VE
 be-part-adj:   SELECT ADJ IF (-1 <be>|$degree) (0 ADJ)
 be-part-by:    SELECT VERB.part IF (-1 <be>) (1 "by") (0? VERB.part)
 be-adv-part:   REMOVE VERB.past IF (-1 ADV|"not"|"n't") (-2 <be>) (0? VERB.part|ADJ)
+ing-adj:       SELECT ADJ IF (0 $ingadj) (0? ADJ) (-1 <be>|<look>|<seem>|$degree|ADV|DET) (1 !DET|PRON|PROPN)
 be-ing:        SELECT VERB.ing|AUX.ing IF (-1 <be>) (0? VERB.ing)
 be-adv-ing:    SELECT VERB.ing IF (-1 ADV|"not"|"n't"|PRON) (-2 <be>) (0? VERB.ing)
 get-part:      REMOVE VERB.past IF (-1 <get>|<have>) (0? VERB.part)
 imp-start:     SELECT VERB.base IF (-1 BOS) (0? VERB.base) (1 DET|$poss|$objpron|"it"|"this"|"that"|"up") (0 !ADP|SCONJ|CCONJ|AUX|ADV)
+imp-name:      SELECT VERB.base IF (-1 BOS) (0? VERB.base) (1 PROPN) (2 SCONJ|DET|$poss|$objpron|$subjpron|"you"|"it") (0 !ADP|SCONJ|CCONJ|AUX|ADV)
+imp-num:       SELECT VERB.base IF (-1 BOS) (0? VERB.base) (1 NUM) (2 NOUN.pl) (1* EOS BARRIER VERB|AUX) (0 !ADP|SCONJ|CCONJ|AUX|ADV)
 imp-please:    SELECT VERB.base IF (-1 INTJ|PUNCT|CCONJ|"then") (0? VERB.base) (1 DET|$poss|$objpron|"it") (0 !ADP|SCONJ|CCONJ|AUX|ADV|PRON)
 noun-verb-obj: SELECT VERB.pres|VERB.past IF (-1 NOUN|PROPN) (0? VERB.pres|VERB.past) (1 DET|$poss|$objpron|"it"|"that") (0 !ADP|ADJ)
 pl-verb-obj:   SELECT VERB.base IF (-1 NOUN.pl) (0? VERB.base) (1 DET|$poss|$objpron|"it") (0 !ADP|ADJ)
+verb-verb-pl:  REMOVE VERB.pres IF (-1 VERB) (0? NOUN.pl)
+verb-name-pl:  REMOVE VERB.pres IF (-1 PROPN|NOUN) (-2 VERB) (-2 !$clausal) (0? NOUN.pl) (1 PUNCT|EOS)
 verb-verb:     REMOVE VERB.base IF (-1 VERB) (-1 !$bareinf|<go>|<come>|"help"|"let") (0? NOUN|ADJ)
 # "if the door opens, ...": the clause still needs its verb, so this is it
 clause-needs-v: SELECT VERB.pres IF (0? VERB.pres) (-1 NOUN.sg|PROPN) (-1* $opener BARRIER VERB|AUX|PUNCT) (1* PUNCT|EOS BARRIER VERB|AUX|CCONJ)
+# nothing else in the sentence can be its verb: "dogs bark", "the phone costs 500 dollars"
+only-verb-pl:  SELECT VERB.base IF (0? VERB.base) (-1 NOUN.pl) (-1* BOS BARRIER VERB|AUX|PUNCT|SCONJ) (1* EOS BARRIER VERB|AUX)
+only-verb-sg:  SELECT VERB.pres IF (0? VERB.pres) (-1 NOUN.sg|PROPN) (-1* BOS BARRIER VERB|AUX|PUNCT|SCONJ) (1* EOS BARRIER VERB|AUX) (1 !EOS|PUNCT|"of"|NOUN|CCONJ)
 noun-noun-end: REMOVE VERB.pres|VERB.base IF (-1 NOUN.sg|DET|ADJ) (0? NOUN) (1 PUNCT|EOS|AUX)
 noun-aux:      REMOVE VERB.base|VERB.pres IF (0? NOUN) (1 AUX) (-1 !PRON|NOUN)
 ing-noun:      SELECT NOUN IF (0? NOUN) (0 VERB.ing) (-1 DET|ADJ) (1 PUNCT|EOS|ADP|AUX)
-base-3sg:      REMOVE VERB.base IF (-1 NOUN.sg|PROPN) (0? VERB.past|NOUN|ADJ) (-3* !$do|$modal|$bareinf BARRIER PUNCT)
+base-3sg:      REMOVE VERB.base IF (-1 NOUN.sg|PROPN) (0? VERB.past|NOUN|ADJ) (-2* BOS|PUNCT|SCONJ BARRIER $do|$modal|$bareinf)
 part-by:       REMOVE VERB.past IF (0? VERB.part) (1 "by") (-1 NOUN)
 
 # --- adjective, adverb or noun?
@@ -145,13 +185,16 @@ adj-after-be:  SELECT ADJ IF (0? ADJ) (0 NOUN|VERB.base|VERB.past|ADV) (0 !"sign
 adv-after-adj: SELECT ADJ IF (0? ADJ) (0 ADV) (1 NOUN) (-1 !VERB)
 
 # --- past tense or participle?
+part-named:    SELECT VERB.part IF (0 "called"|"named"|"titled"|"entitled"|"labeled"|"labelled") (-1 NOUN) (1 PROPN|NOUN|ADJ|"\"") (-2* VERB BARRIER PUNCT|SCONJ|CCONJ|PRON)
+# "the files created yesterday are gone": the real verb is still to come
+part-reduced:  SELECT VERB.part IF (0? VERB.past) (0? VERB.part) (-1 NOUN) (1* AUX.pres|AUX.past|AUX.modal|VERB.pres BARRIER PUNCT|CCONJ|SCONJ|PRON|VERB) (-2* BOS|PUNCT|SCONJ BARRIER VERB|AUX)
 noun-past:     SELECT VERB.past IF (0? VERB.past) (0? VERB.part) (-1 NOUN|PROPN|PRON|ADV) (-2 !AUX)
 
 # --- particles and prepositions
 # "come in", "the lights are out": nothing follows that it could govern
 adv-final:     SELECT ADV IF (0? ADV) (0 ADP) (1 PUNCT|EOS|CCONJ|SCONJ) (-1 VERB|AUX|PRON|NOUN)
 about-num:     SELECT ADV IF (0 "about"|"over"|"around") (1 NUM)
-adp-rest:      SELECT ADP IF (0? ADP)
+adp-rest:      SELECT ADP IF (0? ADP) (0 !"because")
 
 # --- nationality words: "Israeli troops" but "the Israeli left"
 cap-adj:       SELECT ADJ IF (0 CAP) (0? ADJ) (0? PROPN) (1 NOUN|ADJ)

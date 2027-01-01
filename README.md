@@ -59,6 +59,8 @@ sentences:
 - **It never fails.** Words with no place in the grammar are kept under the role `loose`.
 - **It loses nothing.** Tokens plus whitespace rebuild the source exactly. Fillers are
   marked, not deleted.
+- **It stays fast.** Time grows in step with the length of the text, whatever the text is. A
+  sentence is cut at 400 tokens, so nesting has a limit too.
 - **It is deterministic**, and tagging always terminates: a rule can only remove options.
 
 ## How accurate it is
@@ -68,10 +70,10 @@ treebanks, on text the grammar rules were not tuned on.
 
 | F1 unless noted | EWT test (web text) | GUM test (mixed genres) |
 |---|---|---|
-| word class (accuracy) | 91.4% | 94.1% |
-| main verb (accuracy) | 86.6% | 85.2% |
-| subject of a verb | 82.2% | 82.2% |
-| object of a verb | 74.2% | 77.0% |
+| word class (accuracy) | 91.6% | 94.4% |
+| main verb (accuracy) | 87.6% | 86.3% |
+| subject of a verb | 83.2% | 83.2% |
+| object of a verb | 74.6% | 77.9% |
 
 Trained neural parsers score well above this. Short, plain sentences parse far more
 reliably than long ones.
@@ -83,9 +85,9 @@ word should have gone; recall is how much of what should go was found.
 
 | | Precision | Recall | F1 | F1 before this round |
 |---|---|---|---|---|
-| Phone calls, punctuated | 95.3% | 79.7% | 86.8% | 81.3% |
-| Phone calls, no punctuation or capitals | 94.4% | 78.0% | 85.5% | 67.7% |
-| Meetings | 71.3% | 66.8% | 69.0% | 67.5% |
+| Phone calls, punctuated | 95.3% | 79.8% | 86.8% | 81.3% |
+| Phone calls, no punctuation or capitals | 94.6% | 77.9% | 85.5% | 67.7% |
+| Meetings | 71.4% | 66.6% | 68.9% | 67.5% |
 
 - **Calls** are 2,000 Switchboard utterances kept apart from tuning. **Meetings** (AMI) were
   never used for tuning at all, so they are the fairest guess for new material.
@@ -108,15 +110,15 @@ text whose punctuation was removed first:
 
 | | Splits at real punctuation | Sentence ends found | Both, before this step |
 |---|---|---|---|
-| Phone calls | 74.8% | 34.7% | 44.1% / 15.1% |
-| Spoken genres of GUM | 80.8% | 31.8% | 44.0% / 12.2% |
-| Web text | 77.1% | 22.4% | 40.4% / 12.4% |
-| Meetings, never used for tuning | 74.1% | 31.4% | 42.0% / 6.3% |
+| Phone calls | 74.7% | 34.6% | 44.1% / 15.1% |
+| Spoken genres of GUM | 81.0% | 32.2% | 44.0% / 12.2% |
+| Web text | 77.2% | 22.4% | 40.4% / 12.4% |
+| Meetings, never used for tuning | 74.0% | 31.4% | 42.0% / 6.3% |
 
 It prefers too few splits to wrong ones, so two thirds of sentence ends are still missed.
 Many of those are a lone "yeah" or "okay", or sentences that open with "and". If your
-recogniser can add punctuation, keep it on: subjects score 82% F1 on GUM test with
-punctuation and 77% without.
+recogniser can add punctuation, keep it on: subjects score 83% F1 on GUM test with
+punctuation and 78% without.
 
 ### Edited prose
 
@@ -130,7 +132,7 @@ something in about one web sentence in 70, often a real typo or a real "Well,".
 | `data/` | The language itself: word lists, tagging rules, phrase patterns, clause markers. Shared by every implementation. |
 | `prototype/` | Python engine, for trying ideas quickly |
 | `prototype/engast/dialects/` | EARS and Gherkin readers, built on the tree |
-| `conformance/` | Input and exact expected output, for checking another implementation |
+| `conformance/` | Input and exact expected output, for checking another implementation. `everyday.txt` lists 333 plain sentences with their structure |
 | `eval/` | Scoring on treebanks and speech corpora |
 | `docs/format.md` | The tree format: every type, role and attribute, and what may change |
 | `docs/design.md` | How it works, known limits |

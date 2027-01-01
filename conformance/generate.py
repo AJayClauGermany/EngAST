@@ -6,6 +6,7 @@ import sys
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "prototype"))
 from engast import parse
+from engast.shape import shape
 
 CASES = {
     "requirement": "When the user clicks the save button, the system shall store the file and send an email.",
@@ -23,3 +24,8 @@ for name, text in CASES.items():
     doc = parse(text)
     (HERE / f"{name}.json").write_text(json.dumps(
         {"text": text, "clean": doc.clean(), "tree": doc.to_dict()}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+
+# everyday.txt: a sentence, a tab, its shape. Add a sentence on a line of its own and run this.
+everyday = HERE / "everyday.txt"
+lines = [line.split("\t")[0] for line in everyday.read_text(encoding="utf-8").splitlines()]
+everyday.write_text("".join(f"{x}\t{shape(parse(x))}\n" for x in lines), encoding="utf-8")

@@ -131,15 +131,14 @@
             ]
            },
            {
-            "type": "NounPhrase",
-            "role": "complement",
+            "type": "AdvPhrase",
+            "role": "modifier",
             "span": [
              20,
              24
             ],
             "head": "home",
             "head_token": 5,
-            "number": "singular",
             "children": [
              {
               "type": "Word",
@@ -455,10 +454,9 @@
      20,
      24
     ],
-    "pos": "NOUN",
+    "pos": "ADV",
     "lemma": "home",
-    "number": "singular",
-    "rule": "verb-verb"
+    "rule": "home-adv"
    },
    {
     "text": "the",

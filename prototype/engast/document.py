@@ -9,6 +9,7 @@ from .speech import SOFT, Speech
 from .split import Splitter
 from .tree import Node, details
 
+LONGEST = 400       # tokens in one sentence
 FORMAT = 1          # of to_dict(); docs/format.md says what may change without raising it
 # what clean() removes by default; hedges carry meaning, so they stay
 DROP = frozenset({"filled_pause", "cutoff", "repetition", "repair", "editing_term", "retraction", "discourse_marker"})
@@ -112,6 +113,15 @@ def _unpunctuated(toks):
     return not any(t.kind == "punct" and t.text in {".", "!", "?", ",", ";", ":"} for t in toks)
 
 
+def _bounded(toks, rule):
+    """Cut a stretch of over LONGEST tokens, so that time and nesting stay within limits."""
+    while len(toks) > LONGEST:
+        at = next((n for n in range(LONGEST, LONGEST // 2, -1) if toks[n - 1].text in (",", ";", ":")), LONGEST)
+        yield toks[:at], rule
+        toks, rule = toks[at:], "too-long"
+    yield toks, rule
+
+
 def parse(text, speech=True):
     """Parse any English text. Never fails: what is not understood is kept and flagged.
 
@@ -131,6 +141,7 @@ def parse(text, speech=True):
             lx.tag(fluent(s))
         previous = s
     pieces = [piece for s in sents for piece in (cut.split(s) if speech and _unpunctuated(s) else [(s, "")])]
+    pieces = [cut for piece in pieces for cut in _bounded(*piece)]
     nodes = []
     for s, rule in pieces:
         f = fluent(s)

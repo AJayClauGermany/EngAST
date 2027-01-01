@@ -110,7 +110,7 @@ ai	AUX.pres:be
 've	AUX.base:have
 'll	AUX.modal:will
 'd	AUX.modal:would AUX.past:have
-'s	PART AUX.pres:be AUX.pres:have
+'s	PART AUX.pres:be AUX.pres:have PRON:we
 '	PART PUNCT
 not	PART
 n't	PART:not
@@ -188,7 +188,9 @@ plus	CCONJ ADP NOUN
 yet	ADV CCONJ
 so	ADV SCONJ
 if	SCONJ
-because	SCONJ
+according	ADP
+due	ADJ ADP
+because	SCONJ ADP
 cuz	SCONJ:because
 although	SCONJ
 though	SCONJ ADV
@@ -226,7 +228,7 @@ almost	ADV
 already	ADV
 soon	ADV
 ever	ADV
-else	ADJ
+else	ADV
 away	ADV
 back	ADV NOUN ADJ VERB.base
 today	NOUN

@@ -3,6 +3,9 @@ import re
 from dataclasses import dataclass
 
 
+REACH = 50          # how far a "*" condition looks, in words
+
+
 @dataclass(frozen=True)
 class Term:
     kind: str       # pos, word, lemma, set, bos, eos, cap, and
@@ -64,6 +67,8 @@ class Condition:
             return self._at(toks, j)
         step = 1 if self.offset > 0 else -1
         while 0 <= j < len(toks):
+            if abs(j - i) > REACH:
+                return False
             if self.test.match(toks[j], self.mode):
                 return True
             if self.barrier and self.barrier.match(toks[j]):

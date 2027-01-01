@@ -64,7 +64,7 @@ Every node has `type`, `span` and `children`, and all but a top-level `Sentence`
 | `NounPhrase` | `subject`, `object`, `indirect_object`, `complement`, `modifier`, `topic`, `expletive`, `apposition`, `conjunct`, `loose` | `head`, `head_token` | `number`, `definite`, `pronoun`, `question`, `coordination` |
 | `VerbPhrase` | `predicate`, `auxiliary` | `head`, `head_token`, `form` | `tense`, `aspect`, `voice`, `modal`, `particle` |
 | `PrepPhrase` | `modifier`, `loose` | `preposition`, `head`, `head_token` | |
-| `AdjPhrase` | `complement`, `loose` | `head`, `head_token` | |
+| `AdjPhrase` | `complement`, `loose` | `head`, `head_token` | `question` |
 | `AdvPhrase` | `modifier`, `loose` | `head`, `head_token` | `question` |
 | `ParticlePhrase` | `particle` | `head`, `head_token` | |
 | `Quote` | as `NounPhrase` | `head`, `head_token` | |
@@ -84,7 +84,7 @@ Every node has `type`, `span` and `children`, and all but a top-level `Sentence`
 | `tense`, `aspect`, `voice` | `present`, `past`, `future`; `perfect`, `progressive`, `perfect_progressive`; `passive` |
 | `modal`, `particle`, `preposition` | the word itself: "must", "up" in "pick up", "out of" |
 | `coordination` | the word that joins the parts of a list: "and" |
-| `question` | a question word: "who", "where" |
+| `question` | a question word, alone or opening the phrase: "who", "which one", "how old" |
 
 Roles that need a word of explanation: `topic` is a noun phrase with no verb to belong to,
 `expletive` is the empty "there" or "it" of "there is a door", `apposition` renames the phrase

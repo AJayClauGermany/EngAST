@@ -1,10 +1,8 @@
 """Chunks, then clauses. One left-to-right pass, no backtracking, no failure:
 anything the grammar has no place for is kept under the role "loose"."""
-import re
-
+from .chunks import Chunks
 from .lexer import Token
 from .lexicon import DATA, rows
-from .rules import parse_test
 from .tree import Node
 
 TYPES = {"NP": "NounPhrase", "VP": "VerbPhrase", "AP": "AdjPhrase", "ADVP": "AdvPhrase", "PP": "PrepPhrase"}
@@ -16,46 +14,17 @@ SEPARATORS = {";", ":", "-", "–", "—", "--", "...", "…"}
 class Parser:
     def __init__(self, lexicon):
         self.lx, self.sets = lexicon, lexicon.sets
-        self._load_chunks()
+        self.chunks = Chunks((DATA / "chunks.rules").read_text(encoding="utf-8").splitlines(), self.sets)
         self.markers = {}
         for phrase, role, *cond in rows("markers.tsv"):
             self.markers[tuple(phrase.split())] = (role, bool(cond))
 
     # -- chunking ---------------------------------------------------------
-    def _load_chunks(self):
-        self.symbols, self.patterns, codes, lets = [], [], {}, {}
-
-        def compile_(src):
-            src = re.sub(r"[A-Z]+", lambda m: codes.get(m[0]) or lets[m[0]], src.replace("( ", "(?: "))
-            return src.replace(" ", "")
-
-        for line in (DATA / "chunks.rules").read_text().splitlines():
-            if not line or line.startswith("#"):
-                continue
-            kind, name, body = line.split(None, 2)
-            if kind == "symbol":
-                codes.setdefault(name, chr(0xE000 + len(codes)))
-                self.symbols.append((name, codes[name], [parse_test(t, self.sets) for t in body.split()]))
-            elif kind == "let":
-                lets[name] = "(?:" + compile_(body) + ")"
-            else:
-                self.patterns.append((name, re.compile(compile_(body))))
-
-    def _symbol(self, t):
-        for name, code, tests in self.symbols:
-            if all(x.match(t) for x in tests):
-                return name, code
-        return "PUNCT", "\uF8FF"
-
     def chunk(self, toks):
-        names, codes = zip(*(self._symbol(t) for t in toks)) if toks else ((), ())
-        line, items, i = "".join(codes), [], 0
+        names = [self.chunks.symbol(t) for t in toks]
+        items, i = [], 0
         while i < len(toks):
-            best, end = None, i
-            for name, pat in self.patterns:
-                m = pat.match(line, i)
-                if m and m.end() > end:
-                    best, end = name, m.end()
+            best, end = self.chunks.longest(names, i)
             if best is None or best in ("TO", "WH"):
                 items.append(toks[i])
                 toks[i].sym = best or names[i]
@@ -83,18 +52,26 @@ class Parser:
                 "ART": "determiner", "DET": "determiner", "DEM": "determiner", "PREDET": "determiner",
                 "WHDET": "determiner", "PPOSS": "possessor", "POSS": "possessive", "NUM": "quantity",
                 "CC": "coordinator"}.get(s, "modifier")
+            if t.norm == "whose":
+                n.roles[t.i] = "possessor"
+        if names[0] in ("HOW", "WHDET"):
+            n.attrs["question"] = True
         if n.children[0].norm in self.sets["art"]:
             n.attrs["definite"] = n.children[0].norm == "the"
 
     def _ap(self, n, names):
         head = [t for t in n.children if t.pos == "ADJ"][-1]
         n.attrs.update(head=head.lemma, head_token=head.i)
+        if names[0] == "HOW":
+            n.attrs["question"] = True
         n.roles = {t.i: "head" if t is head else "negation" if s == "NEG" else "modifier"
                    for t, s in zip(n.children, names) if t.pos != "PUNCT"}
 
     def _advp(self, n, names):
         head = n.children[-1]
         n.attrs.update(head=head.lemma, head_token=head.i)
+        if names[0] == "HOW":
+            n.attrs["question"] = True
         n.roles = {t.i: "head" if t is head else "negation" if t.norm in ("not", "n't") else "modifier"
                    for t in n.children if t.pos != "PUNCT"}
 
@@ -332,9 +309,10 @@ class Parser:
         return bool(np.attrs.get("coordination")) or word.form == "pl" or word.norm in (
             "i", "you", "we", "they", "who", "that", "which", "these", "those", "people", "all", "some", "many")
 
-    def _marker(self):
+    def _marker(self, at=None):
         """A subordinating phrase at the cursor: (role, number of items), or None."""
-        words, k = [], self.p
+        at = self.p if at is None else at
+        words, k = [], at
         flat = []
         while k < len(self.items) and len(flat) < 5:
             x = self.items[k]
@@ -347,9 +325,9 @@ class Parser:
             hit = self.markers.get(tuple(words))
             if hit:
                 best = hit[0], n, hit[1]
-        if best and best[0] == "result" and self.p == 0:
+        if best and best[0] == "result" and at == 0:
             return None                     # "So I went": nothing for it to be the result of
-        if best and best[2] and not self._opens_clause(self.p + best[1]):
+        if best and best[2] and not self._opens_clause(at + best[1]):
             return None
         return best and best[:2]
 
@@ -405,6 +383,9 @@ class Parser:
             s = sym(x)
             if s in ("COMMA", "PUNCT"):
                 nxt = self._peek(1)
+                if not sub and pred is not None and s == "COMMA" and self._marker(self.p + 1):
+                    self._take(c)           # "it rained, so we stayed home": belongs to this clause
+                    continue
                 ahead = nxt is not None and (self._opens_clause(self.p + 1) or (
                     sym(nxt) == "VP" and finite(nxt)) or (isinstance(nxt, Node) and nxt.head == "then"))
                 if sub and pred is not None and (ahead or role == "relative" or nxt is None):
@@ -474,6 +455,11 @@ class Parser:
                 if pred is not None and not (isinstance(x, Node)):
                     self._sub(c, "complement")
                     continue
+                if c.role == "main" and subj is None and pred is None and word.pos != "SCONJ" and \
+                        self._opens_clause(self.p + 1) and self._finite_later(self.p + 1, 2):
+                    subj = self._sub(c, "complement")       # "what he did was wrong"
+                    subj.role = "subject"
+                    continue
                 # question word, or the wh-word heading this clause
                 n = loose(word, "NounPhrase" if word.pos in ("PRON", "DET") else "AdvPhrase", "")
                 n.sym = "NP" if word.pos in ("PRON", "DET") else "ADVP"
@@ -485,6 +471,23 @@ class Parser:
                     subj = self._take(c, "subject")
                 else:
                     self._take(c, "object" if n.sym == "NP" else "modifier")
+                continue
+
+            if isinstance(x, Node) and x.attrs.get("question") and (lead(x).norm != "whose" or last_np() is None):
+                nxt = self._peek(1)
+                if pred is not None and nxt is not None and (self._opens_clause(self.p + 1) or s == "NP" and sym(nxt) == "VP" and finite(nxt)):
+                    self._sub(c, "complement")      # "I know which one you want"
+                    continue
+                if s == "NP" and pred is None and subj is None and nxt is not None and (
+                        sym(nxt) == "VP" and nxt.lone_aux and self._peek(2) is not None and sym(self._peek(2)) == "NP"
+                        or self._opens_clause(self.p + 1)):
+                    be = sym(nxt) == "VP" and nxt.head == "be"
+                    self._take(c, "modifier" if self._is_time(x) and not be else "object")      # "which one do you want"
+                    continue
+
+            if s == "NP" and lead(x).norm == "whose" and len(x.children) > 1 and last_np() is not None and \
+                    self.p != bump and not last_np().attrs.get("pronoun"):
+                self._sub(c, "relative", host=last_np())        # "the man whose car broke"
                 continue
 
             if s == "VP":
@@ -539,6 +542,9 @@ class Parser:
 
             if s == "NP":
                 opens = self._opens_clause(self.p)
+                if c.role == "relative" and pred is not None and self._is_time(x):
+                    self._take(c, "modifier")       # "the film I saw last night was good"
+                    continue
                 if pred is None:
                     if subj is None:
                         if self._is_time(x) and self._np_after(self.p + 1):
@@ -547,11 +553,11 @@ class Parser:
                             subj = self._take(c, "subject")
                     elif conj:
                         self._take(c, conj)
-                    elif opens and self._gapped(self.p) and last_np() is subj and not subj.attrs.get("pronoun") and \
+                    elif opens and self._gapped(self.p) and last_np() is subj and self._describable(subj) and \
                             self._finite_later(self.p + 1, 2):
                         self._sub(c, "relative", host=subj)
                     else:
-                        subj.role = "topic"
+                        subj.role = "complement" if subj.type == "Clause" else "topic"
                         subj = self._take(c, "subject")
                     conj = None
                     continue
@@ -560,13 +566,17 @@ class Parser:
                         subj.role = "expletive"
                     subj = self._take(c, "subject")
                     continue
+                if subj is None and obj is None and pred.head in ("come", "go") and isinstance(c.children[0], Node) \
+                        and c.children[0].head in ("here", "there"):
+                    subj = self._take(c, "subject")         # "here comes the bus"
+                    continue
                 if opens:
                     np = last_np()
                     plain = c.role in ("gerund", "infinitive") and pred.head not in self.sets["clausal"]
                     if obj is None and np is None and pred.head != "be" and not plain or pred.head in self.sets["clausal"] and np is obj:
                         self._sub(c, "complement")
                         continue
-                    if np is not None and not np.attrs.get("pronoun") and not (sub and role != "relative") and \
+                    if np is not None and self._describable(np) and not (sub and role != "relative") and \
                             self._gapped(self.p) and not lead(x).norm in self.sets["art"]:
                         self._sub(c, "relative", host=np)
                         continue
@@ -612,7 +622,9 @@ class Parser:
         if pred is None:
             c.attrs["mood"] = "fragment"
             if subj is not None:
-                subj.role = "topic"
+                subj.role = "complement" if subj.type == "Clause" else "topic"
+        elif "inverted" in c.attrs and self._fronted(c):
+            c.attrs["mood"] = "declarative"
         elif "inverted" in c.attrs or c.role == "main" and any(
                 isinstance(k, Node) and k.attrs.get("question") for k in c.children[:2]):
             c.attrs["mood"] = "interrogative"
@@ -627,6 +639,8 @@ class Parser:
             for k in c.children:
                 if isinstance(k, Node) and k.role == "object" and k.attrs.get("question"):
                     k.role = "complement"       # "what is the time"
+        if pred is not None and subj is not None and subj.head == "there" and subj.role == "subject":
+            subj.role = "expletive"             # "there seems to be a problem"
         for v in (pred, aux):
             if v is not None and v.attrs.pop("negated", False):
                 c.attrs["negated"] = True
@@ -635,6 +649,20 @@ class Parser:
                 pred.attrs["form"] = "finite"           # "they run": looks like the base form, but is not
             else:
                 pred.attrs.pop("tense", None)
+
+    def _fronted(self, c):
+        """Is the verb before its subject because of what comes first, and not to ask?
+        "here is your order", "on the table is a book", "never have I seen it"."""
+        at = next(n for n, k in enumerate(c.children) if isinstance(k, Node) and k.type == "VerbPhrase")
+        first = c.children[at - 1] if at else None
+        return isinstance(first, Node) and not first.attrs.get("question") and (
+            first.type == "PrepPhrase" and lead(first).norm not in self.sets["wh"] and
+            not any(t.norm in self.sets["wh"] for t in first.tokens()) or
+            first.type == "AdvPhrase" and first.head in ("here", "there", "never", "rarely", "seldom", "nor", "neither"))
+
+    def _describable(self, np):
+        """Can a clause follow that describes it? "the man I saw", "everything I saw", not "him I saw"."""
+        return not np.attrs.get("pronoun") or np.head in self.sets["headpron"]
 
     def _coordinates(self, k):
         """Does a new clause (or a second verb for the same subject) start at item k?"""
@@ -647,10 +675,7 @@ class Parser:
         x = self.items[k]
         if sym(x) == "VP":
             return finite(x)
-        keep, self.p = self.p, k
-        m = self._marker()
-        self.p = keep
-        return bool(m)
+        return bool(self._marker(k))
 
     def _finite_later(self, k, count=1):
         for x in self.items[k:]:

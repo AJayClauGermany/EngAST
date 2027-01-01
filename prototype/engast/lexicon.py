@@ -40,7 +40,7 @@ class Lexicon:
                 rs.append(Reading(pos, lemma or word, form or ("sg" if pos == "NOUN" else "")))
             self.closed[word] = rs
         self.open = {}
-        for lemma, spec in rows("lexicon.tsv"):
+        for lemma, spec in (*rows("lexicon.tsv"), *rows("modern.tsv")):      # the second file overrides
             self.open[lemma] = [(CODE[c[0]], int(c[2:])) for c in spec.split()]
         self.irregular = {}
         for kind, lemma, forms in rows("irregular.tsv"):
@@ -81,10 +81,10 @@ class Lexicon:
             verb([w[:-3] + "y", w[:-1]], "past", "part")
         elif w.endswith("ed") and len(w) > 3:
             s = w[:-2]
-            verb([s[:-1]] * doubles(s) + [w[:-1], s], "past", "part")
+            verb([s[:-1]] * doubles(s) + [w[:-1], s] + [s[:-1]] * s.endswith("ll"), "past", "part")
         if w.endswith("ing") and len(w) > 4:
             s = w[:-3]
-            verb([s[:-1]] * doubles(s) + [s, s + "e"] + ([s[:-1] + "ie"] if s[-1] == "y" else []), "ing")
+            verb([s[:-1]] * doubles(s) + [s, s + "e"] + [s[:-1]] * s.endswith("ll") + ([s[:-1] + "ie"] if s[-1] == "y" else []), "ing")
         for suf, form in (("er", "cmp"), ("est", "sup")):
             if w.endswith(suf) and len(w) > len(suf) + 2:
                 s = w[:-len(suf)]

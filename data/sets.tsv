@@ -58,6 +58,8 @@ leadsin	cause because besides like than especially unless until if when while wh
 # verbs that need an object, so without one the object came earlier: "the steps they took" (by lemma)
 needsobject	have get make take do want need see like love buy find call use give bring face put say mean own build enjoy prefer hear hate pick choose create carry hold keep send raise cover discuss develop receive offer present describe mention provide
 # adjectives that take a clause ("sure it works")
+ingadj	boring interesting exciting amazing surprising confusing annoying disappointing tiring charming promising disturbing embarrassing frustrating overwhelming relaxing satisfying shocking touching worrying outstanding willing
+factnoun	fact idea belief doubt finding conclusion mind statement impression argument point assumption sign news concern reminder reason consensus sense possibility notion message hope feeling chance danger perception likelihood condition assertion evidence claim view proof theory risk word thought suggestion requirement
 clausaladj	sure glad afraid sorry happy surprised amazed
 # nouns and pronouns usually followed by a clause about them ("the way I see it")
 relhead	way time reason thing kind place day one year

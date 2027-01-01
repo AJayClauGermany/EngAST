@@ -130,7 +130,8 @@
     "children": {"type": "array", "items": {"$ref": "#/$defs/child"}},
     "head": {"type": "string"},
     "head_token": {"type": "integer", "minimum": 0},
-    "role": {"enum": ["complement", "loose"]}
+    "role": {"enum": ["complement", "loose"]},
+    "question": {"const": true}
    },
    "required": ["type", "span", "children", "head", "head_token", "role"],
    "additionalProperties": false

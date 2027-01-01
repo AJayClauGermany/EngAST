@@ -44,9 +44,6 @@ for lemma, c in sorted(counts.items()):
             c["P"] = n
         elif not c:
             continue
-    # Nouns are the fallback class, so rare noun-only lemmas add nothing.
-    if set(c) == {"N"} and c["N"] == 0:
-        continue
     order = sorted(c.items(), key=lambda kv: (-kv[1], "NVARP".index(kv[0])))
     rows.append(lemma + "\t" + " ".join(f"{k}:{v}" for k, v in order))
 

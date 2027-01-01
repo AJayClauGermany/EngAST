@@ -9,7 +9,7 @@ text -> lexer -> tagger -> speech -> splitter -> tagger again -> chunker -> clau
 | Stage | Does | Rules live in |
 |---|---|---|
 | Lexer | Splits words, punctuation, contractions (`don't` = `do` + `n't`) and sentences. Keeps offsets. | `lexer.py` |
-| Tagger | Lists every class a word could have, then rules strike out the impossible ones | `closed.tsv`, `lexicon.tsv`, `irregular.tsv`, `tagger.rules` |
+| Tagger | Lists every class a word could have, then rules strike out the impossible ones | `closed.tsv`, `lexicon.tsv`, `modern.tsv`, `irregular.tsv`, `tagger.rules` |
 | Speech | Marks fillers, repeats, corrections and retractions | `disfluency.tsv`, `speech.py` |
 | Splitter | Finds sentence ends, only in text that has no punctuation | `sets.tsv`, `split.py` |
 | Chunker | Groups words into simple phrases; longest match wins | `chunks.rules` |
@@ -82,6 +82,9 @@ handles lines and keywords, and parses each step as English.
 - Splitting is all or nothing per passage: one comma or full stop turns it off for the stretch
   up to the next sentence end.
 - Objects are the weakest grammatical role, mostly because of verb or noun confusion.
+- A sentence of over 400 tokens is cut, and a rule looks at most 50 words away.
+- Short noun-or-verb sentences can go the wrong way: "Time flies", "Order pizza".
+- Paired constructions are only half understood: "either you go or I go", "the more, the better".
 - Pronouns are not resolved, and meaning is not represented: "bank" is just a noun.
 - Newspaper-style headlines and text with every word capitalised tag poorly.
 

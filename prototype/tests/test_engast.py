@@ -2,10 +2,12 @@
 import json
 import pathlib
 import random
+import time
 import unittest
 
 from engast import Node, parse
 from engast.dialects import ears, gherkin
+from engast.shape import shape
 
 CONFORMANCE = pathlib.Path(__file__).resolve().parents[2] / "conformance"
 
@@ -278,6 +280,14 @@ class Guarantees(unittest.TestCase):
         for _ in range(1500):
             self.verify(" ".join(rng.choices(words, k=rng.randint(1, 18))))
 
+    def test_awkward_input_stays_fast_and_shallow(self):
+        adjectives = "red old big small good bad hot cold new young happy sad rich poor tall short wide narrow deep".split()
+        for text in ("It is the " + " ".join(adjectives * 3) + " and.", "I think that he said that we know that " * 200,
+                     "the man who saw the dog that bit " * 200, "word " * 1500, "um " * 1500):
+            began = time.process_time()
+            self.verify(text)
+            self.assertLess(time.process_time() - began, 15, text[:40])
+
     def test_deterministic(self):
         text = "If the door is, um, open then close it, I mean lock it, before you go to the to the car."
         self.assertEqual(json.dumps(parse(text).to_dict()), json.dumps(parse(text).to_dict()))
@@ -293,6 +303,11 @@ class Conformance(unittest.TestCase):
             want = json.loads(f.read_text(encoding="utf-8"))
             self.assertEqual(parse(want["text"]).to_dict(), want["tree"], f.name)
             self.assertEqual(parse(want["text"]).clean(), want["clean"], f.name)
+
+    def test_everyday(self):
+        for line in (CONFORMANCE / "everyday.txt").read_text(encoding="utf-8").splitlines():
+            text, want = line.split("\t")
+            self.assertEqual(shape(parse(text)), want, text)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,11 @@
+eval/.cache/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+/target/
+/js/lib/engast.wasm
+/js/LICENSE
+/js/NOTICE
+/js/*.tgz
+node_modules/

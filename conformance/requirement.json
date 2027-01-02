@@ -1,0 +1,490 @@
+{
+ "text": "When the user clicks the save button, the system shall store the file and send an email.",
+ "clean": "When the user clicks the save button, the system shall store the file and send an email.",
+ "tree": {
+  "type": "Document",
+  "format": 1,
+  "offset_unit": "codepoint",
+  "span": [
+   0,
+   88
+  ],
+  "children": [
+   {
+    "type": "Sentence",
+    "span": [
+     0,
+     88
+    ],
+    "mood": "declarative",
+    "children": [
+     {
+      "type": "Clause",
+      "role": "main",
+      "span": [
+       0,
+       69
+      ],
+      "mood": "declarative",
+      "children": [
+       {
+        "type": "Clause",
+        "role": "time",
+        "span": [
+         0,
+         36
+        ],
+        "mood": "declarative",
+        "marker": "when",
+        "children": [
+         {
+          "type": "Word",
+          "role": "marker",
+          "token": 0,
+          "text": "When"
+         },
+         {
+          "type": "NounPhrase",
+          "role": "subject",
+          "span": [
+           5,
+           13
+          ],
+          "head": "user",
+          "head_token": 2,
+          "number": "singular",
+          "definite": true,
+          "children": [
+           {
+            "type": "Word",
+            "role": "determiner",
+            "token": 1,
+            "text": "the"
+           },
+           {
+            "type": "Word",
+            "role": "head",
+            "token": 2,
+            "text": "user"
+           }
+          ]
+         },
+         {
+          "type": "VerbPhrase",
+          "role": "predicate",
+          "span": [
+           14,
+           20
+          ],
+          "head": "click",
+          "head_token": 3,
+          "form": "finite",
+          "tense": "present",
+          "children": [
+           {
+            "type": "Word",
+            "role": "head",
+            "token": 3,
+            "text": "clicks"
+           }
+          ]
+         },
+         {
+          "type": "NounPhrase",
+          "role": "object",
+          "span": [
+           21,
+           36
+          ],
+          "head": "button",
+          "head_token": 6,
+          "number": "singular",
+          "definite": true,
+          "children": [
+           {
+            "type": "Word",
+            "role": "determiner",
+            "token": 4,
+            "text": "the"
+           },
+           {
+            "type": "Word",
+            "role": "modifier",
+            "token": 5,
+            "text": "save"
+           },
+           {
+            "type": "Word",
+            "role": "head",
+            "token": 6,
+            "text": "button"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "Punct",
+        "token": 7,
+        "text": ","
+       },
+       {
+        "type": "NounPhrase",
+        "role": "subject",
+        "span": [
+         38,
+         48
+        ],
+        "head": "system",
+        "head_token": 9,
+        "number": "singular",
+        "definite": true,
+        "children": [
+         {
+          "type": "Word",
+          "role": "determiner",
+          "token": 8,
+          "text": "the"
+         },
+         {
+          "type": "Word",
+          "role": "head",
+          "token": 9,
+          "text": "system"
+         }
+        ]
+       },
+       {
+        "type": "VerbPhrase",
+        "role": "predicate",
+        "span": [
+         49,
+         60
+        ],
+        "head": "store",
+        "head_token": 11,
+        "form": "finite",
+        "modal": "shall",
+        "tense": "future",
+        "children": [
+         {
+          "type": "Word",
+          "role": "modal",
+          "token": 10,
+          "text": "shall"
+         },
+         {
+          "type": "Word",
+          "role": "head",
+          "token": 11,
+          "text": "store"
+         }
+        ]
+       },
+       {
+        "type": "NounPhrase",
+        "role": "object",
+        "span": [
+         61,
+         69
+        ],
+        "head": "file",
+        "head_token": 13,
+        "number": "singular",
+        "definite": true,
+        "children": [
+         {
+          "type": "Word",
+          "role": "determiner",
+          "token": 12,
+          "text": "the"
+         },
+         {
+          "type": "Word",
+          "role": "head",
+          "token": 13,
+          "text": "file"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "Word",
+      "role": "coordinator",
+      "token": 14,
+      "text": "and"
+     },
+     {
+      "type": "Clause",
+      "role": "main",
+      "span": [
+       74,
+       88
+      ],
+      "mood": "declarative",
+      "joined_by": "and",
+      "shared_subject": true,
+      "children": [
+       {
+        "type": "VerbPhrase",
+        "role": "predicate",
+        "span": [
+         74,
+         78
+        ],
+        "head": "send",
+        "head_token": 15,
+        "form": "base",
+        "children": [
+         {
+          "type": "Word",
+          "role": "head",
+          "token": 15,
+          "text": "send"
+         }
+        ]
+       },
+       {
+        "type": "NounPhrase",
+        "role": "object",
+        "span": [
+         79,
+         87
+        ],
+        "head": "email",
+        "head_token": 17,
+        "number": "singular",
+        "definite": false,
+        "children": [
+         {
+          "type": "Word",
+          "role": "determiner",
+          "token": 16,
+          "text": "an"
+         },
+         {
+          "type": "Word",
+          "role": "head",
+          "token": 17,
+          "text": "email"
+         }
+        ]
+       },
+       {
+        "type": "Punct",
+        "token": 18,
+        "text": "."
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "tokens": [
+   {
+    "text": "When",
+    "span": [
+     0,
+     4
+    ],
+    "pos": "ADV",
+    "lemma": "when",
+    "rule": "closed"
+   },
+   {
+    "text": "the",
+    "span": [
+     5,
+     8
+    ],
+    "pos": "DET",
+    "lemma": "the",
+    "rule": "closed"
+   },
+   {
+    "text": "user",
+    "span": [
+     9,
+     13
+    ],
+    "pos": "NOUN",
+    "lemma": "user",
+    "number": "singular",
+    "rule": "dictionary"
+   },
+   {
+    "text": "clicks",
+    "span": [
+     14,
+     20
+    ],
+    "pos": "VERB",
+    "lemma": "click",
+    "form": "finite",
+    "tense": "present",
+    "rule": "noun-verb-obj"
+   },
+   {
+    "text": "the",
+    "span": [
+     21,
+     24
+    ],
+    "pos": "DET",
+    "lemma": "the",
+    "rule": "closed"
+   },
+   {
+    "text": "save",
+    "span": [
+     25,
+     29
+    ],
+    "pos": "NOUN",
+    "lemma": "save",
+    "number": "singular",
+    "rule": "her-verb"
+   },
+   {
+    "text": "button",
+    "span": [
+     30,
+     36
+    ],
+    "pos": "NOUN",
+    "lemma": "button",
+    "number": "singular",
+    "rule": "noun-noun-end"
+   },
+   {
+    "text": ",",
+    "span": [
+     36,
+     37
+    ],
+    "pos": "PUNCT",
+    "lemma": ",",
+    "rule": "punct"
+   },
+   {
+    "text": "the",
+    "span": [
+     38,
+     41
+    ],
+    "pos": "DET",
+    "lemma": "the",
+    "rule": "closed"
+   },
+   {
+    "text": "system",
+    "span": [
+     42,
+     48
+    ],
+    "pos": "NOUN",
+    "lemma": "system",
+    "number": "singular",
+    "rule": "dictionary"
+   },
+   {
+    "text": "shall",
+    "span": [
+     49,
+     54
+    ],
+    "pos": "AUX",
+    "lemma": "shall",
+    "form": "modal",
+    "rule": "closed"
+   },
+   {
+    "text": "store",
+    "span": [
+     55,
+     60
+    ],
+    "pos": "VERB",
+    "lemma": "store",
+    "form": "base",
+    "rule": "after-modal"
+   },
+   {
+    "text": "the",
+    "span": [
+     61,
+     64
+    ],
+    "pos": "DET",
+    "lemma": "the",
+    "rule": "closed"
+   },
+   {
+    "text": "file",
+    "span": [
+     65,
+     69
+    ],
+    "pos": "NOUN",
+    "lemma": "file",
+    "number": "singular",
+    "rule": "her-verb"
+   },
+   {
+    "text": "and",
+    "span": [
+     70,
+     73
+    ],
+    "pos": "CCONJ",
+    "lemma": "and",
+    "rule": "closed"
+   },
+   {
+    "text": "send",
+    "span": [
+     74,
+     78
+    ],
+    "pos": "VERB",
+    "lemma": "send",
+    "form": "base",
+    "rule": "dictionary"
+   },
+   {
+    "text": "an",
+    "span": [
+     79,
+     81
+    ],
+    "pos": "DET",
+    "lemma": "an",
+    "rule": "closed"
+   },
+   {
+    "text": "email",
+    "span": [
+     82,
+     87
+    ],
+    "pos": "NOUN",
+    "lemma": "email",
+    "number": "singular",
+    "rule": "her-verb"
+   },
+   {
+    "text": ".",
+    "span": [
+     87,
+     88
+    ],
+    "pos": "PUNCT",
+    "lemma": ".",
+    "rule": "punct"
+   }
+  ],
+  "marks": [],
+  "issues": []
+ }
+}

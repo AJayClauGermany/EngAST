@@ -1,0 +1,45 @@
+# Words that open a subordinate clause. phrase<TAB>role<TAB>start-only?
+# Longest phrase wins. "clause" in column 3: only when a subject and verb follow.
+if	condition
+if and only if	condition
+only if	condition
+even if	concession
+unless	condition
+provided that	condition
+provided	condition	clause
+providing	condition	clause
+as long as	condition	clause
+in case	condition	clause
+assuming	condition	clause
+when	time
+whenever	time
+while	time
+whilst	time
+as	time	clause
+as soon as	time	clause
+once	time	clause
+after	time	clause
+before	time	clause
+until	time	clause
+till	time	clause
+since	time	clause
+by the time	time	clause
+every time	time	clause
+each time	time	clause
+where	place
+wherever	place
+because	reason
+given that	reason
+now that	reason	clause
+so that	purpose
+in order that	purpose
+so	result	clause
+although	concession
+even though	concession
+though	concession	clause
+whereas	contrast
+as if	manner
+as though	manner
+than	comparison	clause
+like	manner	clause
+except that	exception

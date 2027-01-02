@@ -1,0 +1,384 @@
+{
+ "text": "Turn off the lights and let me know if the alarm rings.",
+ "clean": "Turn off the lights and let me know if the alarm rings.",
+ "tree": {
+  "type": "Document",
+  "format": 1,
+  "offset_unit": "codepoint",
+  "span": [
+   0,
+   55
+  ],
+  "children": [
+   {
+    "type": "Sentence",
+    "span": [
+     0,
+     55
+    ],
+    "mood": "imperative",
+    "children": [
+     {
+      "type": "Clause",
+      "role": "main",
+      "span": [
+       0,
+       19
+      ],
+      "mood": "imperative",
+      "children": [
+       {
+        "type": "VerbPhrase",
+        "role": "predicate",
+        "span": [
+         0,
+         8
+        ],
+        "head": "turn",
+        "head_token": 0,
+        "form": "base",
+        "particle": "off",
+        "children": [
+         {
+          "type": "Word",
+          "role": "head",
+          "token": 0,
+          "text": "Turn"
+         },
+         {
+          "type": "Word",
+          "role": "particle",
+          "token": 1,
+          "text": "off"
+         }
+        ]
+       },
+       {
+        "type": "NounPhrase",
+        "role": "object",
+        "span": [
+         9,
+         19
+        ],
+        "head": "light",
+        "head_token": 3,
+        "number": "plural",
+        "definite": true,
+        "children": [
+         {
+          "type": "Word",
+          "role": "determiner",
+          "token": 2,
+          "text": "the"
+         },
+         {
+          "type": "Word",
+          "role": "head",
+          "token": 3,
+          "text": "lights"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "Word",
+      "role": "coordinator",
+      "token": 4,
+      "text": "and"
+     },
+     {
+      "type": "Clause",
+      "role": "main",
+      "span": [
+       24,
+       55
+      ],
+      "mood": "imperative",
+      "joined_by": "and",
+      "children": [
+       {
+        "type": "VerbPhrase",
+        "role": "predicate",
+        "span": [
+         24,
+         27
+        ],
+        "head": "let",
+        "head_token": 5,
+        "form": "base",
+        "children": [
+         {
+          "type": "Word",
+          "role": "head",
+          "token": 5,
+          "text": "let"
+         }
+        ]
+       },
+       {
+        "type": "NounPhrase",
+        "role": "object",
+        "span": [
+         28,
+         30
+        ],
+        "head": "i",
+        "head_token": 6,
+        "pronoun": true,
+        "children": [
+         {
+          "type": "Word",
+          "role": "head",
+          "token": 6,
+          "text": "me"
+         }
+        ]
+       },
+       {
+        "type": "Clause",
+        "role": "complement",
+        "span": [
+         31,
+         54
+        ],
+        "mood": "declarative",
+        "children": [
+         {
+          "type": "VerbPhrase",
+          "role": "predicate",
+          "span": [
+           31,
+           35
+          ],
+          "head": "know",
+          "head_token": 7,
+          "form": "base",
+          "children": [
+           {
+            "type": "Word",
+            "role": "head",
+            "token": 7,
+            "text": "know"
+           }
+          ]
+         },
+         {
+          "type": "Clause",
+          "role": "condition",
+          "span": [
+           36,
+           54
+          ],
+          "mood": "declarative",
+          "marker": "if",
+          "children": [
+           {
+            "type": "Word",
+            "role": "marker",
+            "token": 8,
+            "text": "if"
+           },
+           {
+            "type": "NounPhrase",
+            "role": "subject",
+            "span": [
+             39,
+             48
+            ],
+            "head": "alarm",
+            "head_token": 10,
+            "number": "singular",
+            "definite": true,
+            "children": [
+             {
+              "type": "Word",
+              "role": "determiner",
+              "token": 9,
+              "text": "the"
+             },
+             {
+              "type": "Word",
+              "role": "head",
+              "token": 10,
+              "text": "alarm"
+             }
+            ]
+           },
+           {
+            "type": "VerbPhrase",
+            "role": "predicate",
+            "span": [
+             49,
+             54
+            ],
+            "head": "ring",
+            "head_token": 11,
+            "form": "finite",
+            "tense": "present",
+            "children": [
+             {
+              "type": "Word",
+              "role": "head",
+              "token": 11,
+              "text": "rings"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "Punct",
+        "token": 12,
+        "text": "."
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "tokens": [
+   {
+    "text": "Turn",
+    "span": [
+     0,
+     4
+    ],
+    "pos": "VERB",
+    "lemma": "turn",
+    "form": "base",
+    "rule": "dictionary"
+   },
+   {
+    "text": "off",
+    "span": [
+     5,
+     8
+    ],
+    "pos": "ADP",
+    "lemma": "off",
+    "rule": "adp-rest"
+   },
+   {
+    "text": "the",
+    "span": [
+     9,
+     12
+    ],
+    "pos": "DET",
+    "lemma": "the",
+    "rule": "closed"
+   },
+   {
+    "text": "lights",
+    "span": [
+     13,
+     19
+    ],
+    "pos": "NOUN",
+    "lemma": "light",
+    "number": "plural",
+    "rule": "her-verb"
+   },
+   {
+    "text": "and",
+    "span": [
+     20,
+     23
+    ],
+    "pos": "CCONJ",
+    "lemma": "and",
+    "rule": "closed"
+   },
+   {
+    "text": "let",
+    "span": [
+     24,
+     27
+    ],
+    "pos": "VERB",
+    "lemma": "let",
+    "form": "base",
+    "rule": "let-base"
+   },
+   {
+    "text": "me",
+    "span": [
+     28,
+     30
+    ],
+    "pos": "PRON",
+    "lemma": "i",
+    "rule": "closed"
+   },
+   {
+    "text": "know",
+    "span": [
+     31,
+     35
+    ],
+    "pos": "VERB",
+    "lemma": "know",
+    "form": "base",
+    "rule": "lets-verb"
+   },
+   {
+    "text": "if",
+    "span": [
+     36,
+     38
+    ],
+    "pos": "SCONJ",
+    "lemma": "if",
+    "rule": "closed"
+   },
+   {
+    "text": "the",
+    "span": [
+     39,
+     42
+    ],
+    "pos": "DET",
+    "lemma": "the",
+    "rule": "closed"
+   },
+   {
+    "text": "alarm",
+    "span": [
+     43,
+     48
+    ],
+    "pos": "NOUN",
+    "lemma": "alarm",
+    "number": "singular",
+    "rule": "her-verb"
+   },
+   {
+    "text": "rings",
+    "span": [
+     49,
+     54
+    ],
+    "pos": "VERB",
+    "lemma": "ring",
+    "form": "finite",
+    "tense": "present",
+    "rule": "det-n-verb"
+   },
+   {
+    "text": ".",
+    "span": [
+     54,
+     55
+    ],
+    "pos": "PUNCT",
+    "lemma": ".",
+    "rule": "punct"
+   }
+  ],
+  "marks": [],
+  "issues": []
+ }
+}

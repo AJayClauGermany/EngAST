@@ -1,0 +1,337 @@
+{
+ "text": "Where did, no sorry, when did the Normans settle in Italy?",
+ "clean": "When did the Normans settle in Italy?",
+ "tree": {
+  "type": "Document",
+  "format": 1,
+  "offset_unit": "codepoint",
+  "span": [
+   0,
+   58
+  ],
+  "children": [
+   {
+    "type": "Sentence",
+    "span": [
+     21,
+     58
+    ],
+    "mood": "interrogative",
+    "children": [
+     {
+      "type": "Clause",
+      "role": "main",
+      "span": [
+       21,
+       58
+      ],
+      "inverted": true,
+      "mood": "interrogative",
+      "children": [
+       {
+        "type": "AdvPhrase",
+        "role": "modifier",
+        "span": [
+         21,
+         25
+        ],
+        "head": "when",
+        "head_token": 6,
+        "question": true,
+        "children": [
+         {
+          "type": "Word",
+          "role": "head",
+          "token": 6,
+          "text": "when"
+         }
+        ]
+       },
+       {
+        "type": "VerbPhrase",
+        "role": "auxiliary",
+        "span": [
+         26,
+         29
+        ],
+        "head": "do",
+        "head_token": 7,
+        "form": "finite",
+        "tense": "past",
+        "children": [
+         {
+          "type": "Word",
+          "role": "head",
+          "token": 7,
+          "text": "did"
+         }
+        ]
+       },
+       {
+        "type": "NounPhrase",
+        "role": "subject",
+        "span": [
+         30,
+         41
+        ],
+        "head": "Normans",
+        "head_token": 9,
+        "definite": true,
+        "children": [
+         {
+          "type": "Word",
+          "role": "determiner",
+          "token": 8,
+          "text": "the"
+         },
+         {
+          "type": "Word",
+          "role": "head",
+          "token": 9,
+          "text": "Normans"
+         }
+        ]
+       },
+       {
+        "type": "VerbPhrase",
+        "role": "predicate",
+        "span": [
+         42,
+         48
+        ],
+        "head": "settle",
+        "head_token": 10,
+        "form": "finite",
+        "tense": "past",
+        "children": [
+         {
+          "type": "Word",
+          "role": "head",
+          "token": 10,
+          "text": "settle"
+         }
+        ]
+       },
+       {
+        "type": "PrepPhrase",
+        "role": "modifier",
+        "span": [
+         49,
+         57
+        ],
+        "preposition": "in",
+        "head": "Italy",
+        "head_token": 12,
+        "children": [
+         {
+          "type": "Word",
+          "role": "preposition",
+          "token": 11,
+          "text": "in"
+         },
+         {
+          "type": "NounPhrase",
+          "role": "object",
+          "span": [
+           52,
+           57
+          ],
+          "head": "Italy",
+          "head_token": 12,
+          "children": [
+           {
+            "type": "Word",
+            "role": "head",
+            "token": 12,
+            "text": "Italy"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "Punct",
+        "token": 13,
+        "text": "?"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "tokens": [
+   {
+    "text": "Where",
+    "span": [
+     0,
+     5
+    ],
+    "pos": "ADV",
+    "lemma": "where",
+    "rule": "closed"
+   },
+   {
+    "text": "did",
+    "span": [
+     6,
+     9
+    ],
+    "pos": "VERB",
+    "lemma": "do",
+    "form": "finite",
+    "tense": "past",
+    "rule": "do-main"
+   },
+   {
+    "text": ",",
+    "span": [
+     9,
+     10
+    ],
+    "pos": "PUNCT",
+    "lemma": ",",
+    "rule": "punct"
+   },
+   {
+    "text": "no",
+    "span": [
+     11,
+     13
+    ],
+    "pos": "DET",
+    "lemma": "no",
+    "rule": "no-det"
+   },
+   {
+    "text": "sorry",
+    "span": [
+     14,
+     19
+    ],
+    "pos": "ADJ",
+    "lemma": "sorry",
+    "rule": "closed"
+   },
+   {
+    "text": ",",
+    "span": [
+     19,
+     20
+    ],
+    "pos": "PUNCT",
+    "lemma": ",",
+    "rule": "punct"
+   },
+   {
+    "text": "when",
+    "span": [
+     21,
+     25
+    ],
+    "pos": "ADV",
+    "lemma": "when",
+    "rule": "closed"
+   },
+   {
+    "text": "did",
+    "span": [
+     26,
+     29
+    ],
+    "pos": "AUX",
+    "lemma": "do",
+    "form": "finite",
+    "tense": "past",
+    "rule": "do-aux-np"
+   },
+   {
+    "text": "the",
+    "span": [
+     30,
+     33
+    ],
+    "pos": "DET",
+    "lemma": "the",
+    "rule": "closed"
+   },
+   {
+    "text": "Normans",
+    "span": [
+     34,
+     41
+    ],
+    "pos": "PROPN",
+    "lemma": "Normans",
+    "rule": "capital"
+   },
+   {
+    "text": "settle",
+    "span": [
+     42,
+     48
+    ],
+    "pos": "VERB",
+    "lemma": "settle",
+    "form": "base",
+    "rule": "inv-np"
+   },
+   {
+    "text": "in",
+    "span": [
+     49,
+     51
+    ],
+    "pos": "ADP",
+    "lemma": "in",
+    "rule": "adp-rest"
+   },
+   {
+    "text": "Italy",
+    "span": [
+     52,
+     57
+    ],
+    "pos": "PROPN",
+    "lemma": "Italy",
+    "rule": "capital"
+   },
+   {
+    "text": "?",
+    "span": [
+     57,
+     58
+    ],
+    "pos": "PUNCT",
+    "lemma": "?",
+    "rule": "punct"
+   }
+  ],
+  "marks": [
+   {
+    "kind": "repair",
+    "tokens": [
+     0,
+     1,
+     2
+    ],
+    "replaced_by": [
+     6,
+     7
+    ],
+    "certain": true,
+    "rule": "announced-correction"
+   },
+   {
+    "kind": "editing_term",
+    "tokens": [
+     3,
+     4,
+     5
+    ],
+    "certain": true,
+    "rule": "editing-term"
+   }
+  ],
+  "issues": []
+ }
+}

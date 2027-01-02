@@ -1,0 +1,329 @@
+{
+ "text": "The book that I bought yesterday is on the table.",
+ "clean": "The book that I bought yesterday is on the table.",
+ "tree": {
+  "type": "Document",
+  "format": 1,
+  "offset_unit": "codepoint",
+  "span": [
+   0,
+   49
+  ],
+  "children": [
+   {
+    "type": "Sentence",
+    "span": [
+     0,
+     49
+    ],
+    "mood": "declarative",
+    "children": [
+     {
+      "type": "Clause",
+      "role": "main",
+      "span": [
+       0,
+       49
+      ],
+      "mood": "declarative",
+      "children": [
+       {
+        "type": "NounPhrase",
+        "role": "subject",
+        "span": [
+         0,
+         32
+        ],
+        "head": "book",
+        "head_token": 1,
+        "number": "singular",
+        "definite": true,
+        "children": [
+         {
+          "type": "Word",
+          "role": "determiner",
+          "token": 0,
+          "text": "The"
+         },
+         {
+          "type": "Word",
+          "role": "head",
+          "token": 1,
+          "text": "book"
+         },
+         {
+          "type": "Clause",
+          "role": "relative",
+          "span": [
+           9,
+           32
+          ],
+          "mood": "declarative",
+          "marker": "that",
+          "children": [
+           {
+            "type": "Word",
+            "role": "marker",
+            "token": 2,
+            "text": "that"
+           },
+           {
+            "type": "NounPhrase",
+            "role": "subject",
+            "span": [
+             14,
+             15
+            ],
+            "head": "i",
+            "head_token": 3,
+            "pronoun": true,
+            "children": [
+             {
+              "type": "Word",
+              "role": "head",
+              "token": 3,
+              "text": "I"
+             }
+            ]
+           },
+           {
+            "type": "VerbPhrase",
+            "role": "predicate",
+            "span": [
+             16,
+             22
+            ],
+            "head": "buy",
+            "head_token": 4,
+            "form": "finite",
+            "tense": "past",
+            "children": [
+             {
+              "type": "Word",
+              "role": "head",
+              "token": 4,
+              "text": "bought"
+             }
+            ]
+           },
+           {
+            "type": "NounPhrase",
+            "role": "modifier",
+            "span": [
+             23,
+             32
+            ],
+            "head": "yesterday",
+            "head_token": 5,
+            "number": "singular",
+            "children": [
+             {
+              "type": "Word",
+              "role": "head",
+              "token": 5,
+              "text": "yesterday"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "VerbPhrase",
+        "role": "predicate",
+        "span": [
+         33,
+         35
+        ],
+        "head": "be",
+        "head_token": 6,
+        "form": "finite",
+        "tense": "present",
+        "children": [
+         {
+          "type": "Word",
+          "role": "head",
+          "token": 6,
+          "text": "is"
+         }
+        ]
+       },
+       {
+        "type": "PrepPhrase",
+        "role": "modifier",
+        "span": [
+         36,
+         48
+        ],
+        "preposition": "on",
+        "head": "table",
+        "head_token": 9,
+        "children": [
+         {
+          "type": "Word",
+          "role": "preposition",
+          "token": 7,
+          "text": "on"
+         },
+         {
+          "type": "NounPhrase",
+          "role": "object",
+          "span": [
+           39,
+           48
+          ],
+          "head": "table",
+          "head_token": 9,
+          "number": "singular",
+          "definite": true,
+          "children": [
+           {
+            "type": "Word",
+            "role": "determiner",
+            "token": 8,
+            "text": "the"
+           },
+           {
+            "type": "Word",
+            "role": "head",
+            "token": 9,
+            "text": "table"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "Punct",
+        "token": 10,
+        "text": "."
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "tokens": [
+   {
+    "text": "The",
+    "span": [
+     0,
+     3
+    ],
+    "pos": "DET",
+    "lemma": "the",
+    "rule": "closed"
+   },
+   {
+    "text": "book",
+    "span": [
+     4,
+     8
+    ],
+    "pos": "NOUN",
+    "lemma": "book",
+    "number": "singular",
+    "rule": "her-verb"
+   },
+   {
+    "text": "that",
+    "span": [
+     9,
+     13
+    ],
+    "pos": "SCONJ",
+    "lemma": "that",
+    "rule": "that-comp"
+   },
+   {
+    "text": "I",
+    "span": [
+     14,
+     15
+    ],
+    "pos": "PRON",
+    "lemma": "i",
+    "rule": "closed"
+   },
+   {
+    "text": "bought",
+    "span": [
+     16,
+     22
+    ],
+    "pos": "VERB",
+    "lemma": "buy",
+    "form": "finite",
+    "tense": "past",
+    "rule": "pron-past"
+   },
+   {
+    "text": "yesterday",
+    "span": [
+     23,
+     32
+    ],
+    "pos": "NOUN",
+    "lemma": "yesterday",
+    "number": "singular",
+    "rule": "closed"
+   },
+   {
+    "text": "is",
+    "span": [
+     33,
+     35
+    ],
+    "pos": "AUX",
+    "lemma": "be",
+    "form": "finite",
+    "tense": "present",
+    "rule": "closed"
+   },
+   {
+    "text": "on",
+    "span": [
+     36,
+     38
+    ],
+    "pos": "ADP",
+    "lemma": "on",
+    "rule": "adp-rest"
+   },
+   {
+    "text": "the",
+    "span": [
+     39,
+     42
+    ],
+    "pos": "DET",
+    "lemma": "the",
+    "rule": "closed"
+   },
+   {
+    "text": "table",
+    "span": [
+     43,
+     48
+    ],
+    "pos": "NOUN",
+    "lemma": "table",
+    "number": "singular",
+    "rule": "her-verb"
+   },
+   {
+    "text": ".",
+    "span": [
+     48,
+     49
+    ],
+    "pos": "PUNCT",
+    "lemma": ".",
+    "rule": "punct"
+   }
+  ],
+  "marks": [],
+  "issues": []
+ }
+}

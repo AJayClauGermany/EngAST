@@ -1,0 +1,597 @@
+{
+ "text": "if it rains we stay home the milk i bought was sour what do you think",
+ "clean": "if it rains we stay home the milk i bought was sour what do you think",
+ "tree": {
+  "type": "Document",
+  "format": 1,
+  "offset_unit": "codepoint",
+  "span": [
+   0,
+   69
+  ],
+  "children": [
+   {
+    "type": "Sentence",
+    "span": [
+     0,
+     24
+    ],
+    "mood": "fragment",
+    "children": [
+     {
+      "type": "Clause",
+      "role": "main",
+      "span": [
+       0,
+       24
+      ],
+      "mood": "fragment",
+      "children": [
+       {
+        "type": "Clause",
+        "role": "condition",
+        "span": [
+         0,
+         24
+        ],
+        "mood": "declarative",
+        "marker": "if",
+        "children": [
+         {
+          "type": "Word",
+          "role": "marker",
+          "token": 0,
+          "text": "if"
+         },
+         {
+          "type": "NounPhrase",
+          "role": "subject",
+          "span": [
+           3,
+           5
+          ],
+          "head": "it",
+          "head_token": 1,
+          "pronoun": true,
+          "children": [
+           {
+            "type": "Word",
+            "role": "head",
+            "token": 1,
+            "text": "it"
+           }
+          ]
+         },
+         {
+          "type": "VerbPhrase",
+          "role": "predicate",
+          "span": [
+           6,
+           11
+          ],
+          "head": "rain",
+          "head_token": 2,
+          "form": "finite",
+          "tense": "present",
+          "children": [
+           {
+            "type": "Word",
+            "role": "head",
+            "token": 2,
+            "text": "rains"
+           }
+          ]
+         },
+         {
+          "type": "Clause",
+          "role": "complement",
+          "span": [
+           12,
+           24
+          ],
+          "mood": "declarative",
+          "children": [
+           {
+            "type": "NounPhrase",
+            "role": "subject",
+            "span": [
+             12,
+             14
+            ],
+            "head": "we",
+            "head_token": 3,
+            "pronoun": true,
+            "children": [
+             {
+              "type": "Word",
+              "role": "head",
+              "token": 3,
+              "text": "we"
+             }
+            ]
+           },
+           {
+            "type": "VerbPhrase",
+            "role": "predicate",
+            "span": [
+             15,
+             19
+            ],
+            "head": "stay",
+            "head_token": 4,
+            "form": "finite",
+            "tense": "present",
+            "children": [
+             {
+              "type": "Word",
+              "role": "head",
+              "token": 4,
+              "text": "stay"
+             }
+            ]
+           },
+           {
+            "type": "AdvPhrase",
+            "role": "modifier",
+            "span": [
+             20,
+             24
+            ],
+            "head": "home",
+            "head_token": 5,
+            "children": [
+             {
+              "type": "Word",
+              "role": "head",
+              "token": 5,
+              "text": "home"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "Sentence",
+    "span": [
+     25,
+     51
+    ],
+    "mood": "declarative",
+    "split_rule": "new-subject",
+    "children": [
+     {
+      "type": "Clause",
+      "role": "main",
+      "span": [
+       25,
+       51
+      ],
+      "mood": "declarative",
+      "children": [
+       {
+        "type": "NounPhrase",
+        "role": "subject",
+        "span": [
+         25,
+         42
+        ],
+        "head": "milk",
+        "head_token": 7,
+        "number": "singular",
+        "definite": true,
+        "children": [
+         {
+          "type": "Word",
+          "role": "determiner",
+          "token": 6,
+          "text": "the"
+         },
+         {
+          "type": "Word",
+          "role": "head",
+          "token": 7,
+          "text": "milk"
+         },
+         {
+          "type": "Clause",
+          "role": "relative",
+          "span": [
+           34,
+           42
+          ],
+          "mood": "declarative",
+          "children": [
+           {
+            "type": "NounPhrase",
+            "role": "subject",
+            "span": [
+             34,
+             35
+            ],
+            "head": "i",
+            "head_token": 8,
+            "pronoun": true,
+            "children": [
+             {
+              "type": "Word",
+              "role": "head",
+              "token": 8,
+              "text": "i"
+             }
+            ]
+           },
+           {
+            "type": "VerbPhrase",
+            "role": "predicate",
+            "span": [
+             36,
+             42
+            ],
+            "head": "buy",
+            "head_token": 9,
+            "form": "finite",
+            "tense": "past",
+            "children": [
+             {
+              "type": "Word",
+              "role": "head",
+              "token": 9,
+              "text": "bought"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "VerbPhrase",
+        "role": "predicate",
+        "span": [
+         43,
+         46
+        ],
+        "head": "be",
+        "head_token": 10,
+        "form": "finite",
+        "tense": "past",
+        "children": [
+         {
+          "type": "Word",
+          "role": "head",
+          "token": 10,
+          "text": "was"
+         }
+        ]
+       },
+       {
+        "type": "AdjPhrase",
+        "role": "complement",
+        "span": [
+         47,
+         51
+        ],
+        "head": "sour",
+        "head_token": 11,
+        "children": [
+         {
+          "type": "Word",
+          "role": "head",
+          "token": 11,
+          "text": "sour"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "Sentence",
+    "span": [
+     52,
+     69
+    ],
+    "mood": "interrogative",
+    "split_rule": "new-question",
+    "children": [
+     {
+      "type": "Clause",
+      "role": "main",
+      "span": [
+       52,
+       69
+      ],
+      "inverted": true,
+      "mood": "interrogative",
+      "children": [
+       {
+        "type": "NounPhrase",
+        "role": "object",
+        "span": [
+         52,
+         56
+        ],
+        "head": "what",
+        "head_token": 12,
+        "question": true,
+        "children": [
+         {
+          "type": "Word",
+          "role": "head",
+          "token": 12,
+          "text": "what"
+         }
+        ]
+       },
+       {
+        "type": "VerbPhrase",
+        "role": "auxiliary",
+        "span": [
+         57,
+         59
+        ],
+        "head": "do",
+        "head_token": 13,
+        "form": "base",
+        "tense": "present",
+        "children": [
+         {
+          "type": "Word",
+          "role": "head",
+          "token": 13,
+          "text": "do"
+         }
+        ]
+       },
+       {
+        "type": "NounPhrase",
+        "role": "subject",
+        "span": [
+         60,
+         63
+        ],
+        "head": "you",
+        "head_token": 14,
+        "pronoun": true,
+        "children": [
+         {
+          "type": "Word",
+          "role": "head",
+          "token": 14,
+          "text": "you"
+         }
+        ]
+       },
+       {
+        "type": "VerbPhrase",
+        "role": "predicate",
+        "span": [
+         64,
+         69
+        ],
+        "head": "think",
+        "head_token": 15,
+        "form": "finite",
+        "tense": "present",
+        "children": [
+         {
+          "type": "Word",
+          "role": "head",
+          "token": 15,
+          "text": "think"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "tokens": [
+   {
+    "text": "if",
+    "span": [
+     0,
+     2
+    ],
+    "pos": "SCONJ",
+    "lemma": "if",
+    "rule": "closed"
+   },
+   {
+    "text": "it",
+    "span": [
+     3,
+     5
+    ],
+    "pos": "PRON",
+    "lemma": "it",
+    "rule": "closed"
+   },
+   {
+    "text": "rains",
+    "span": [
+     6,
+     11
+    ],
+    "pos": "VERB",
+    "lemma": "rain",
+    "form": "finite",
+    "tense": "present",
+    "rule": "subj-verb-you"
+   },
+   {
+    "text": "we",
+    "span": [
+     12,
+     14
+    ],
+    "pos": "PRON",
+    "lemma": "we",
+    "rule": "closed"
+   },
+   {
+    "text": "stay",
+    "span": [
+     15,
+     19
+    ],
+    "pos": "VERB",
+    "lemma": "stay",
+    "form": "base",
+    "rule": "subj-verb"
+   },
+   {
+    "text": "home",
+    "span": [
+     20,
+     24
+    ],
+    "pos": "ADV",
+    "lemma": "home",
+    "rule": "home-adv"
+   },
+   {
+    "text": "the",
+    "span": [
+     25,
+     28
+    ],
+    "pos": "DET",
+    "lemma": "the",
+    "rule": "closed"
+   },
+   {
+    "text": "milk",
+    "span": [
+     29,
+     33
+    ],
+    "pos": "NOUN",
+    "lemma": "milk",
+    "number": "singular",
+    "rule": "her-verb"
+   },
+   {
+    "text": "i",
+    "span": [
+     34,
+     35
+    ],
+    "pos": "PRON",
+    "lemma": "i",
+    "rule": "closed"
+   },
+   {
+    "text": "bought",
+    "span": [
+     36,
+     42
+    ],
+    "pos": "VERB",
+    "lemma": "buy",
+    "form": "finite",
+    "tense": "past",
+    "rule": "pron-past"
+   },
+   {
+    "text": "was",
+    "span": [
+     43,
+     46
+    ],
+    "pos": "AUX",
+    "lemma": "be",
+    "form": "finite",
+    "tense": "past",
+    "rule": "closed"
+   },
+   {
+    "text": "sour",
+    "span": [
+     47,
+     51
+    ],
+    "pos": "ADJ",
+    "lemma": "sour",
+    "rule": "be-part-adj"
+   },
+   {
+    "text": "what",
+    "span": [
+     52,
+     56
+    ],
+    "pos": "PRON",
+    "lemma": "what",
+    "rule": "closed"
+   },
+   {
+    "text": "do",
+    "span": [
+     57,
+     59
+    ],
+    "pos": "AUX",
+    "lemma": "do",
+    "form": "base",
+    "rule": "do-aux-inv"
+   },
+   {
+    "text": "you",
+    "span": [
+     60,
+     63
+    ],
+    "pos": "PRON",
+    "lemma": "you",
+    "rule": "closed"
+   },
+   {
+    "text": "think",
+    "span": [
+     64,
+     69
+    ],
+    "pos": "VERB",
+    "lemma": "think",
+    "form": "base",
+    "rule": "do-inv"
+   }
+  ],
+  "marks": [],
+  "issues": [
+   {
+    "code": "fragment",
+    "span": [
+     0,
+     24
+    ],
+    "message": "no predicate found"
+   },
+   {
+    "code": "run_on",
+    "span": [
+     25,
+     51
+    ],
+    "message": "no punctuation before this sentence; split by rule"
+   },
+   {
+    "code": "run_on",
+    "span": [
+     52,
+     69
+    ],
+    "message": "no punctuation before this sentence; split by rule"
+   }
+  ]
+ }
+}

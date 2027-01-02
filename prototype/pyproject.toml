@@ -1,0 +1,9 @@
+[project]
+name = "engast-prototype"
+version = "0.1.0"
+description = "English text to a syntax tree: deterministic, rule-based, no model"
+requires-python = ">=3.10"
+license = { text = "EPL-2.0" }
+dependencies = []
+
+# Run from a checkout: the prototype reads the shared rule files in ../data.

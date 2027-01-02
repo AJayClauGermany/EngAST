@@ -1,0 +1,125 @@
+# Words that WordNet 3.0 (2006) lacks or knows only in an older sense, by hand.
+# Same format as lexicon.tsv, and replaces the entry there. Counts only rank the classes.
+admin	N:5
+anytime	R:5
+api	N:5
+app	N:5
+autocomplete	N:2 V:2
+autosave	N:2 V:2
+backend	N:3
+backup	N:5
+barcode	N:3
+binge-watch	V:2
+bitcoin	N:3
+blog	N:5 V:2
+blogger	N:3
+bluetooth	N:3
+caregiver	N:3
+chatbot	N:3
+checkbox	N:3
+checkout	N:5
+codebase	N:3
+commit	V:20 N:3
+config	N:3
+covid	N:3
+crowdfund	V:3
+crowdfunding	N:3
+cryptocurrency	N:3
+dataset	N:3
+deadline	N:5
+debug	V:5
+deploy	V:5
+download	N:4 V:4
+drone	N:5
+dropdown	N:3
+e-mail	N:5 V:4
+eco-friendly	A:3
+email	N:5 V:4
+emoji	N:3
+endpoint	N:5
+freelancer	N:3
+fridge	N:5
+frontend	N:3
+geolocation	N:2
+gluten-free	A:3
+google	V:3 P:3
+hashtag	N:3
+healthcare	N:5
+hotspot	N:3
+impactful	A:3
+inbox	N:5
+info	N:5
+internet	N:5
+json	N:5
+laptop	N:5
+livestream	N:3 V:2
+localhost	N:2
+lockdown	N:3
+login	N:5
+logout	N:5
+meme	N:3
+merge	V:8 N:3
+metadata	N:3
+middleware	N:2
+mom	N:5
+multitask	V:3
+mum	N:3
+offline	A:3 R:3
+onboard	A:2 R:2 V:1
+ongoing	A:5
+online	A:3 R:3
+overall	A:4 R:3
+passcode	N:3
+pickup	N:5
+playlist	N:3
+plugin	N:3
+podcast	N:5
+popup	N:3
+preheat	V:3
+preorder	N:2 V:2
+proactive	A:3
+quinoa	N:3
+reboot	V:4 N:2
+rebrand	V:2 N:1
+recap	V:2 N:2
+refactor	V:4 N:1
+reload	V:5 N:2
+repo	N:3
+restart	V:5 N:2
+ringtone	N:2
+rollback	N:3
+router	N:3
+runtime	N:3
+screenshot	N:5 V:1
+scroll	V:5 N:4
+selfie	N:3
+signup	N:5
+smartphone	N:5
+stakeholder	N:3
+startup	N:5
+streaming	N:3 A:1
+swipe	V:5 N:2
+tablet	N:5
+takeaway	N:3
+tap	V:16 N:4
+timeout	N:5
+timestamp	N:3 V:1
+touchscreen	N:3
+unfollow	V:3
+unsubscribe	V:5
+upcycle	V:2
+upload	N:3 V:4
+url	N:5
+user-friendly	A:3
+username	N:5
+vegan	A:3 N:3
+vlog	N:3 V:2
+voicemail	N:5
+voiceover	N:2
+webpage	N:3
+website	N:5
+wifi	N:5
+workflow	N:3
+workforce	N:3
+workspace	N:3
+worldwide	A:3 R:3

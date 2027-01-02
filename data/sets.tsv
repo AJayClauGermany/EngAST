@@ -1,0 +1,66 @@
+# Named word lists used by the rule files as $name. Matched on the lower-cased token.
+be	be am is are was were been being 'm 're ai
+have	have has had having 've
+do	do does did
+modal	can ca could will wo would shall sha should may might must ought 'll 'd
+subjpron	i we he she they
+objpron	me us him them
+poss	my your his her its our their whose
+wh	what which who whom whose when where why how whatever whichever whoever whenever wherever
+relpron	that which who whom whose
+art	the a an
+dem	this that these those
+degree	very too so quite rather pretty really extremely fairly almost more most less least as
+numword	zero one two three four five six seven eight nine ten eleven twelve twenty thirty forty fifty hundred thousand million
+weekday	monday tuesday wednesday thursday friday saturday sunday
+month	january february march april may june july august september october november december
+timenoun	today tomorrow yesterday tonight morning afternoon evening night week month year day time hour minute moment monday tuesday wednesday thursday friday saturday sunday weekend noon midnight
+# verbs whose object is commonly a whole clause (by lemma)
+clausal	think know say tell believe hope guess suppose mean feel see hear find show suggest ensure assume realize notice remember forget decide wish bet swear claim agree understand imagine figure expect explain confirm verify check note
+# verbs that take a complement rather than an object (by lemma)
+linking	be seem become appear look sound feel remain stay get smell taste
+# verbs that take two objects (by lemma)
+ditransitive	give send tell show offer ask teach buy bring lend pay make get hand sell owe write read pass promise grant leave find call cost save wish
+# verbs that take a bare infinitive or participle after their object (by lemma)
+bareinf	let make help see hear watch have feel
+abbrev	mr. mrs. ms. dr. prof. st. vs. etc. e.g. i.e. no. inc. ltd. co. corp. jr. sr. u.s. u.k. a.m. p.m. jan. feb. mar. apr. jun. jul. aug. sep. sept. oct. nov. dec. fig. approx. dept. est. min. max.
+# particles that join their verb even before an object ("pick up the box")
+tightparticle	up out off down away back
+# verbs that also take on/in/over as a particle before an object ("turn on the light")
+looseparticle	turn switch take carry try bring hand fill log
+# words that open a clause and so promise a verb
+opener	if when whenever while until unless because although though whereas before after once since where
+# before "you know" / "i mean": the words are meant literally ("do you know", "what I mean")
+knowbefore	do did does don't didn't if as let what all things people how who would might must should will can n't not to least when than everything anything everyone anyone
+# before "well": an adverb ("as well", "very well", "works well")
+wellbefore	as very real really pretty fairly quite too how be do does doing did done go goes going went gone work works worked feel feels sleep
+# before "like": a real preposition or verb ("things like", "sounds like")
+likebefore	feel felt look looks looked looking sound sounds sounded seem seems seemed act acts taste tastes smell smells thing things something anything nothing stuff someone people places more much just that's is
+# finite verbs that end in an apostrophe form: no clause can stop on one
+clitic	's 're 'm 've 'll 'd
+# a doubled word from this list is a stutter even across a comma ("in, in")
+stutter	in on at to by for of from with as if when where how why what who about over into through than because just and but or is was are were be do does did have has
+# prepositions that also stand between "the" and a noun ("the above terms", "an inside job")
+adjprep	like past on off in above over under outside inside down up through following near opposite then after by plus beyond
+# "on and on and on", "again and again": repeated on purpose
+andon	on over again more up down round around out through
+# words that may follow a contracted verb in a dropped start ("it's just, I ...")
+midverb	just really probably basically actually still also always never not n't very a the
+# -- sentence splitting, for text with no punctuation
+# words that open a new statement by themselves
+opening	yeah yes yep okay ok alright oh uh-huh huh wow thanks hello hi hey bye goodbye gosh gee
+# adverbs that belong to the clause after them ("then I went")
+fronted	no otherwise then now maybe actually sometimes usually basically obviously unfortunately hopefully anyway also first finally plus
+# words that promise a second, main clause when a statement starts with them
+fronting	if when whenever while until unless although though whereas before after once since as what whatever whoever wherever whichever however
+# words no statement ends on, because they lead into the next clause
+leadsin	cause because besides like than especially unless until if when while whether although as every the more less think
+# verbs that need an object, so without one the object came earlier: "the steps they took" (by lemma)
+needsobject	have get make take do want need see like love buy find call use give bring face put say mean own build enjoy prefer hear hate pick choose create carry hold keep send raise cover discuss develop receive offer present describe mention provide
+# adjectives that take a clause ("sure it works")
+ingadj	boring interesting exciting amazing surprising confusing annoying disappointing tiring charming promising disturbing embarrassing frustrating overwhelming relaxing satisfying shocking touching worrying outstanding willing
+factnoun	fact idea belief doubt finding conclusion mind statement impression argument point assumption sign news concern reminder reason consensus sense possibility notion message hope feeling chance danger perception likelihood condition assertion evidence claim view proof theory risk word thought suggestion requirement
+clausaladj	sure glad afraid sorry happy surprised amazed
+# nouns and pronouns usually followed by a clause about them ("the way I see it")
+relhead	way time reason thing kind place day one year
+headpron	everything anything nothing something everyone anyone someone everybody anybody somebody all one

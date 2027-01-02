@@ -4,6 +4,7 @@ import { createRequire } from "node:module";
 import { test } from "node:test";
 import { child, parse, walk } from "engast";
 import { load } from "engast/load";
+import { connect } from "../lib/core.js";
 
 const conformance = new URL("../../conformance/", import.meta.url);
 const read = (name) => readFileSync(new URL(name, conformance), "utf8");
@@ -73,13 +74,17 @@ test("any input is accepted", () => {
   for (const wrong of [undefined, null, 3, ["a"]]) assert.throws(() => parse(wrong), TypeError);
 });
 
-test("memory use levels off", () => {
+test("the engine gives back the memory it uses", () => {
+  // its own memory only: what Node holds as well depends on when it collects garbage
+  const bytes = readFileSync(new URL("../lib/engast.wasm", import.meta.url));
+  const instance = new WebAssembly.Instance(new WebAssembly.Module(bytes));
+  const engine = connect(instance);
   const text = "Send it to John, I mean Mary, by Friday. ".repeat(500);
-  const used = () => process.memoryUsage().external;
-  for (let n = 0; n < 5; n++) parse(text);
-  const before = used();
-  for (let n = 0; n < 30; n++) parse(text);
-  assert.ok(used() - before < 20e6, `${used() - before} bytes more`);
+  const round = () => engine.parse(text).clean((mark) => mark.certain);
+  round();
+  const before = instance.exports.memory.buffer.byteLength;
+  for (let n = 0; n < 30; n++) round();
+  assert.equal(instance.exports.memory.buffer.byteLength, before);
 });
 
 test("can be loaded by hand, and with require", async () => {
